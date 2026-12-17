@@ -514,3 +514,8 @@ progress{height:9px;width:62%;accent-color:#d9401a}
 .entry-points a{display:block;font-weight:600;line-height:1.4;padding:11px 0}
 .entry-points a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:620px){.hero h1{font-size:clamp(36px,10.6vw,57px)}.hero img{max-height:88px}.hero small{max-width:60%}}
+.weekly .check-link{margin-top:0;text-decoration:none}
+.weekly .privacy{font-size:15px;color:#56574f}
+.weekly section{border-block:1px solid #bdbeb5;padding:30px 0;margin-top:35px}
+.weekly section h2{margin-top:12px}
+.weekly blockquote{margin:22px 0;padding:16px 21px;border-left:3px solid #e94820;background:#f1eee5}

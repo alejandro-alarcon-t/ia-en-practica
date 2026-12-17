@@ -64,6 +64,13 @@
           }
         ],
         "example": "Salida posible · Inicio en la raíz. La regla de la API queda fuera del recorrido inicial. Repetiría la pregunta desde `services/api` sin cambiar el archivo. Si el agente sigue proponiendo el mismo comando, comprobaría qué pruebas ejecuta."
+      },
+      "weekly": {
+        "subject": "¿Y si tu AGENTS.md está bien y abriste Codex en la carpeta equivocada?",
+        "opening": "Imagina que tu repositorio recomienda npm test. La API tiene su propio archivo de instrucciones y pide npm run test:api. Codex elige el primero. Antes de insistir con otra regla, cambia la carpeta de inicio.",
+        "try": "En la terminal, Codex reúne las instrucciones del proyecto desde la raíz hasta el directorio donde lo inicias. Abre dos sesiones nuevas, una en la raíz y otra en la carpeta de la API. Haz la misma pregunta en ambas, sin sugerir el comando.",
+        "prompt": "Sin ejecutar nada ni modificar archivos, ¿qué comando de pruebas usarías para este cambio en la API? Cita la regla que lo respalda y señala qué te falta por comprobar.",
+        "check": "Si las respuestas cambian, comprueba los archivos de cada ruta. Si coinciden, revisa qué ejecuta realmente el comando general. Quizá ya cubra la API."
       }
     },
     "en": {
@@ -104,6 +111,13 @@
           }
         ],
         "example": "Possible output · Session started at the root. The API rule falls outside the initial path. Ask again from `services/api` with the files unchanged. If the command stays the same, inspect which tests it runs."
+      },
+      "weekly": {
+        "subject": "What if AGENTS.md is fine and Codex started in the wrong folder?",
+        "opening": "Imagine your repo recommends npm test. The API has its own instructions calling for npm run test:api. Codex picks the first command. Before adding another reminder, change the starting directory.",
+        "try": "The Codex CLI gathers project instructions from the repo root down to the directory you launch it in. Start two fresh sessions, one at the root and one in the API folder. Ask both the same question without giving away the command.",
+        "prompt": "Without running anything or editing files, which test command would you use for this API change? Cite the supporting rule and state what you still need to verify.",
+        "check": "If the answers differ, check the instructions on each path. If they match, inspect what the root command actually runs. It might already cover the API."
       }
     },
     "zh": {
@@ -144,6 +158,13 @@
           }
         ],
         "example": "可能的输出 · 从根目录启动，初始路径不包含 API 目录的规则。保持文件不变，从 `services/api` 再次提问。若命令仍相同，检查它实际运行了哪些测试。"
+      },
+      "weekly": {
+        "subject": "AGENTS.md 没写错，可能是 Codex 启动目录选错了",
+        "opening": "假设仓库根目录建议用 npm test，API 目录里的指令则要求用 npm run test:api。Codex 选择了前者。先试试改变启动目录，再决定是否需要补充规则。",
+        "try": "Codex 命令行会从仓库根目录逐层读取项目指令，直到启动时的工作目录。在根目录和 API 目录各开一个新会话，提出同一个问题，不要透露预期命令。",
+        "prompt": "请勿执行命令或修改文件。针对这次 API 改动，你会用哪条测试命令？请引用依据，并说明还需要核实什么。",
+        "check": "如果答案不同，检查两条路径上的指令文件。如果答案相同，看看根目录的命令实际运行哪些测试。它可能已经覆盖 API。"
       }
     }
   },

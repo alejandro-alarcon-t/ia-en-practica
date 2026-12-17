@@ -2,7 +2,7 @@ export const ui = {
   "en": {
     "library": "Library",
     "agents": "For agents",
-    "subscribe": "Follow via RSS",
+    "subscribe": "Newsletter",
     "plans": "Survey",
     "field": "Field guides for coding agents",
     "hero": "Does your agent repeat the <em>same mistake?</em>",
@@ -60,7 +60,7 @@ export const ui = {
   "es": {
     "library": "Biblioteca",
     "agents": "Para agentes",
-    "subscribe": "Seguir por RSS",
+    "subscribe": "Boletín",
     "plans": "Encuesta",
     "field": "Guías para agentes de programación",
     "hero": "¿Tu agente repite <em>el mismo error?</em>",
@@ -118,7 +118,7 @@ export const ui = {
   "zh": {
     "library": "练习库",
     "agents": "智能体接入",
-    "subscribe": "RSS 订阅",
+    "subscribe": "订阅周刊",
     "plans": "调研",
     "field": "编程智能体排错指南",
     "hero": "智能体总犯<em>同一个错？</em>",

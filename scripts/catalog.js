@@ -46,7 +46,16 @@ export function validate(x){
  const t=x.locales[lang]
  const keys=['title','summary','input','idea','prompt','success','limit']
  const long=Object.hasOwn(x.locales.en,'story')
- exact(t,[...keys,'steps','tags',...(long?['story']:[])]);keys.forEach(k=>str(t[k]))
+ const weekly=Object.hasOwn(x.locales.en,'weekly')
+ if(weekly){
+  exact(t.weekly,['subject','opening','try','prompt','check'])
+  for(const field of Object.values(t.weekly)){
+   str(field)
+   if(lang==='zh')assert(/\p{Script=Han}/u.test(field))
+  }
+  assert(t.weekly.subject.length<=140)
+ }
+ exact(t,[...keys,'steps','tags',...(weekly?['weekly']:[]),...(long?['story']:[])]);keys.forEach(k=>str(t[k]))
  if(measured)assert(long)
  if(long){
   const s=t.story
@@ -82,6 +91,8 @@ export function catalog(lang='en'){
  assert(languages.includes(lang))
  return records.map(({locales,updates,...base})=>({...base,...(updates?{updates:updates.map(u=>({...u,text:u.text[lang]}))}:{}),language:lang,topic:topics[base.category][languages.indexOf(lang)],...locales[lang]}))
 }
+const editions=records.filter(x=>x.locales.en.weekly)
+assert(editions.length&&new Set(editions.map(x=>x.date)).size===editions.length)
 for(const lang of languages)assert(records.length&&new Set(catalog(lang).map(x=>x.title)).size===records.length)
 export function search(q='',lang='en'){
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')

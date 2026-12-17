@@ -148,3 +148,11 @@ node scripts/benchmark.js es --run /path/to/trusted-stateless-adapter
 - Two local processes, one per prompt. Use a trusted executable that starts a clean session on every call, reads UTF-8 from stdin and writes only the verdict JSON to stdout within 120 seconds. It inherits your environment and permissions. Provider fees may apply. The scheduled job only runs the deterministic controls.
 - El comando inicia dos procesos locales. Usa un ejecutable de confianza que abra una sesión limpia por llamada, lea UTF-8 por stdin y devuelva solo el JSON por stdout en 120 segundos. Hereda tu entorno y permisos. Tu proveedor podría cobrar por las llamadas. La tarea programada solo ejecuta los controles deterministas.
 - 每条提示词对应一个本地进程。请使用可信程序，每次启动新会话，从标准输入读取 UTF-8 文本，在 120 秒内仅向标准输出写入 JSON 判定结果。程序继承当前环境和权限。提供商可能收费。定时任务仅执行确定性对照。
+
+## Agent Drills Weekly
+
+- [Email & RSS](https://agentdrills.vercel.app/en/subscribe/) · Feedrabbit delivers the public newsletter to readers who sign up there. We do not collect their addresses. A feed request is not a confirmed subscription.
+- [Correo y RSS](https://agentdrills.vercel.app/es/subscribe/) · Feedrabbit envía el boletín a quienes se suscriban allí. No recogemos sus direcciones. Una consulta al canal no acredita una suscripción.
+- [邮件与 RSS](https://agentdrills.vercel.app/zh/subscribe/) · 读者可在 Feedrabbit 注册接收公开周刊。本站不收集邮箱地址。订阅源请求不能证明订阅成功。
+
+`/{en,es,zh}/weekly.xml` · `locales.{en,es,zh}.weekly` → `subject`, `opening`, `try`, `prompt`, `check`.
