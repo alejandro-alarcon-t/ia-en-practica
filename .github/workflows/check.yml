@@ -1,4 +1,4 @@
-name: Validar catálogo
+name: Validate drills
 on: [push, pull_request]
 permissions:
   contents: read

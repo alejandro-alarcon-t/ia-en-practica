@@ -1,0 +1,83 @@
+{
+  "id": "context-map",
+  "date": "2026-12-17",
+  "category": "setup",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Andrej Karpathy",
+      "title": "LLM Wiki",
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+    },
+    {
+      "author": "Matt Pocock",
+      "title": "Improve codebase architecture",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "¿Dónde se pierde tu agente al empezar?",
+      "summary": "Detecta búsquedas repetidas y diseña un mapa mínimo para la siguiente sesión.",
+      "input": "Dos recorridos anonimizados de tareas parecidas y el índice de documentación del proyecto.",
+      "idea": "Karpathy propone mantener un índice de conocimiento. Pocock busca zonas del código donde los cambios se concentran. Combinamos ambos enfoques para decidir qué documentar primero.",
+      "steps": [
+        "Compara qué documentos abrió el agente antes de localizar el punto de entrada en cada tarea.",
+        "Distingue navegación útil de desvíos y nombres ambiguos.",
+        "Propón un índice de hasta cinco enlaces y mide otra sesión equivalente."
+      ],
+      "prompt": "Trabaja en modo de solo lectura. Usa exclusivamente el material que te facilite o autorice. No accedas a secretos, historiales completos ni servicios externos. No ejecutes comandos ni edites archivos. Compara estos dos recorridos sin explorar otros historiales. Señala en qué paso el agente encontró el primer archivo útil. Identifica una pregunta repetida y su respuesta con ruta verificable. Diseña un mapa de entrada de cinco líneas como máximo, ordenado por tipo de tarea. Si un enlace no se puede comprobar, márcalo pendiente. Devuelve un diagnóstico con evidencia, un único cambio reversible, cómo medir el antes y el después y cuándo descartarlo. Si faltan datos, pídeme el mínimo imprescindible y detente.",
+      "success": "Una sesión nueva llega al primer archivo relevante en menos consultas y mantiene las mismas comprobaciones.",
+      "limit": "Cambiar de tarea o de modelo puede alterar la medición. No confundas rapidez con acierto.",
+      "tags": [
+        "navigation",
+        "context",
+        "docs",
+        "mapa",
+        "memoria"
+      ]
+    },
+    "en": {
+      "title": "Where does your agent get lost at startup?",
+      "summary": "Spot repeated searches and sketch a short map for the next session.",
+      "input": "Two anonymized paths through similar tasks and the project documentation index.",
+      "idea": "Karpathy maintains an index of knowledge. Pocock looks for frequently changed code. Together they help decide what to document first.",
+      "steps": [
+        "Compare the documents opened before the agent found the entry point.",
+        "Separate useful exploration from detours and ambiguous names.",
+        "Propose up to five links and measure another comparable session."
+      ],
+      "prompt": "Work in read-only mode. Use only material I provide or explicitly authorize. Do not access secrets, full histories or external services. Do not run commands or edit files. Compare these two journeys without exploring any other history. Identify the first useful file in each and how many steps it took to find it. Pick a repeated question and cite a verifiable path to its answer. Draft a map of up to five lines grouped by task. Mark unverified links as pending. Give evidence for your diagnosis, one reversible change, a before-and-after measure and a reason to roll back. If data is missing, ask for the minimum needed and stop.",
+      "success": "A new session reaches the relevant file in fewer searches without skipping checks.",
+      "limit": "Changing the task or model affects the comparison. Speed alone does not establish accuracy.",
+      "tags": [
+        "navigation",
+        "context",
+        "docs",
+        "map",
+        "memory"
+      ]
+    },
+    "zh": {
+      "title": "智能体从哪一步开始迷路？",
+      "summary": "找出重复搜索的原因，为下一次会话画一张简短的导航图。",
+      "input": "两份同类任务的匿名操作记录和项目文档索引。",
+      "idea": "Karpathy 提倡维护知识索引，Pocock 关注频繁变化的代码。结合两者可以判断先补哪部分文档。",
+      "steps": [
+        "比较找到入口之前打开过的文档。",
+        "区分必要探索、无效绕路和命名歧义。",
+        "提出最多五个链接，用一次同类会话验证。"
+      ],
+      "prompt": "请以只读模式工作。仅使用我提供或授权的资料，不要访问密钥、完整历史或外部服务，不执行命令，不编辑文件。只比较我提供的两份记录，不要查看其他历史。指出各自在第几步找到第一个有用的文件。找出一个反复出现的问题，给出答案及可核实的路径。按任务类型写一份不超过五行的导航图，无法验证的链接标为待核实。请给出诊断依据、一项可撤销的改动、改动前后的衡量方法和回退条件。若缺少资料，只询问必需的信息并暂停。",
+      "success": "新会话能用更少的查询找到相关文件，同时保留原有检查。",
+      "limit": "更换任务或模型会影响对比。速度快不代表结果准确。",
+      "tags": [
+        "导航",
+        "上下文",
+        "文档",
+        "索引",
+        "记忆"
+      ]
+    }
+  }
+}

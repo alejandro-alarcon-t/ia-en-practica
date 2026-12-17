@@ -1,22 +1,23 @@
-name: Boletín individual
+name: Newsletter drafts
 on:
   workflow_dispatch:
     inputs:
       experiment:
         required: true
         type: string
-      send:
-        default: false
-        type: boolean
+      mode:
+        type: choice
+        options: [preview, draft]
+        default: preview
 permissions:
   contents: read
 jobs:
   preview:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
-    env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://traza-ia.vercel.app' }}
-      ITEM: ${{ inputs.experiment }}
+    strategy:
+      matrix:
+        language: [en, es, zh]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,10 +26,13 @@ jobs:
         with:
           node-version: 24
       - run: npm run check
-      - run: node scripts/notify.js "$ITEM"
-      - if: inputs.send
-        run: node scripts/notify.js "$ITEM" --send
+      - run: node scripts/notify.js "$ITEM" "$LANGUAGE" "$MODE"
         env:
+          ITEM: ${{ inputs.experiment }}
+          LANGUAGE: ${{ matrix.language }}
+          MODE: ${{ inputs.mode }}
           DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
-          DIGEST_TO: ${{ secrets.DIGEST_TO }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_SEGMENT_EN: ${{ secrets.RESEND_SEGMENT_EN }}
+          RESEND_SEGMENT_ES: ${{ secrets.RESEND_SEGMENT_ES }}
+          RESEND_SEGMENT_ZH: ${{ secrets.RESEND_SEGMENT_ZH }}

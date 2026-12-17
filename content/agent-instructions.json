@@ -1,0 +1,83 @@
+{
+  "id": "agent-instructions",
+  "date": "2026-12-17",
+  "category": "setup",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Lauren Tan",
+      "title": "All Code Is Slop (Except Mine)",
+      "url": "https://ai.engineer/code/2026/talks/lauren-tan"
+    },
+    {
+      "author": "Matt Pocock",
+      "title": "Skills for Real Engineers",
+      "url": "https://github.com/mattpocock/skills"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "¿Tu AGENTS.md ayuda o estorba?",
+      "summary": "Encuentra una instrucción obsoleta y una regla que el proyecto pueda comprobar por sí mismo.",
+      "input": "AGENTS.md o instrucciones equivalentes, README y configuración de pruebas autorizados.",
+      "idea": "Tan prioriza restricciones ejecutables. Usamos ese criterio para separar las decisiones que requieren juicio de las que el proyecto ya puede validar.",
+      "steps": [
+        "Compara los comandos documentados con el manifiesto y la integración continua.",
+        "Localiza dos instrucciones incompatibles o una afirmación sin respaldo.",
+        "Redacta el cambio mínimo y prueba la nueva instrucción en una sesión limpia."
+      ],
+      "prompt": "Trabaja en modo de solo lectura. Usa exclusivamente el material que te facilite o autorice. No accedas a secretos, historiales completos ni servicios externos. No ejecutes comandos ni edites archivos. Contrasta mis instrucciones de agente con el README, los scripts del proyecto y la configuración de CI que te autorice. Cita archivo y sección de cada hallazgo. Clasifica cada regla como decisión humana, comprobación automática, duplicada, desactualizada o incierta. Elige la discrepancia más costosa y redacta una sustitución de máximo tres líneas. Si todo concuerda, dilo. Devuelve un diagnóstico con evidencia, un único cambio reversible, cómo medir el antes y el después y cuándo descartarlo. Si faltan datos, pídeme el mínimo imprescindible y detente.",
+      "success": "En una sesión limpia el agente identifica el comando correcto sin que tengas que indicárselo.",
+      "limit": "No retires una restricción de privacidad o seguridad aunque también exista un control técnico.",
+      "tags": [
+        "agents.md",
+        "claude.md",
+        "instructions",
+        "context",
+        "onboarding"
+      ]
+    },
+    "en": {
+      "title": "Is your AGENTS.md getting in the way?",
+      "summary": "Find a stale instruction and a rule your project can enforce automatically.",
+      "input": "AGENTS.md or equivalent instructions, the README and test configuration you authorize.",
+      "idea": "Tan favors executable constraints. Use that idea to separate judgment calls from rules the project already checks.",
+      "steps": [
+        "Compare documented commands with the project manifest and CI.",
+        "Find conflicting instructions or a claim without evidence.",
+        "Draft the smallest correction and try it in a fresh session."
+      ],
+      "prompt": "Work in read-only mode. Use only material I provide or explicitly authorize. Do not access secrets, full histories or external services. Do not run commands or edit files. Compare the approved agent instructions, README, project scripts and CI configuration. Cite a file and section for each finding. Classify each rule as a human decision, automated check, duplicate, outdated or uncertain. Rewrite the most costly discrepancy in three lines or fewer. Say if everything agrees. Give evidence for your diagnosis, one reversible change, a before-and-after measure and a reason to roll back. If data is missing, ask for the minimum needed and stop.",
+      "success": "In a fresh session the agent identifies the right command without a hint.",
+      "limit": "Keep security and privacy restrictions even when technical controls also enforce them.",
+      "tags": [
+        "agents.md",
+        "claude.md",
+        "instructions",
+        "context",
+        "onboarding"
+      ]
+    },
+    "zh": {
+      "title": "AGENTS.md 在帮忙还是添乱？",
+      "summary": "找出过时的指令和项目本身就能检查的规则。",
+      "input": "你授权查看的 AGENTS.md 或同类说明、README 和测试配置。",
+      "idea": "Tan 主张用可执行的约束来减少重复纠错。这里要区分哪些规则需要人工判断，哪些已有自动检查。",
+      "steps": [
+        "对照文档命令、项目清单和持续集成配置。",
+        "寻找相互矛盾的指令或缺少依据的说法。",
+        "写出最小修改方案，在新会话中试用。"
+      ],
+      "prompt": "请以只读模式工作。仅使用我提供或授权的资料，不要访问密钥、完整历史或外部服务，不执行命令，不编辑文件。对照我授权的智能体指令、README、项目脚本和持续集成配置。每项发现都要注明文件和章节。将规则分为人工判断、自动检查、重复、过时或待确认。选出代价最高的一处不一致，用三行以内的文字改写。如果没有冲突，请直接说明。请给出诊断依据、一项可撤销的改动、改动前后的衡量方法和回退条件。若缺少资料，只询问必需的信息并暂停。",
+      "success": "新会话中智能体无需提示就能选对命令。",
+      "limit": "即使已有技术措施，也应保留安全和隐私限制。",
+      "tags": [
+        "指令",
+        "上下文",
+        "入门",
+        "配置",
+        "AGENTS.md"
+      ]
+    }
+  }
+}

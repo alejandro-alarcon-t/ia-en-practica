@@ -1,22 +1,13 @@
-import { catalog } from "./catalog.js";
+import { records as catalog, languages } from "./catalog.js";
 import { mkdirSync, writeFileSync } from "node:fs";
 const root = process.env.SITE_URL;
 const sources = [
   ...new Set(catalog.flatMap((x) => x.sources.map((s) => s.url))),
 ];
-const routes = [
-  "/",
-  "/llms.txt",
-  "/feed.xml",
-  "/sitemap.xml",
-  "/v1/index.json",
-  "/v1/setup.json",
-  ...catalog.flatMap((x) => [
-    "/p/" + x.id + "/",
-    "/v1/" + x.id + ".json",
-    "/v1/" + x.id + ".md",
-  ]),
-];
+const routes = ['/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
+ '','agents/','labs/','privacy/','labs/batch/','labs/sponsor/','labs/teams/','subscribe/','llms.txt','feed.xml','v1/index.json','v1/setup.json',
+ ...catalog.flatMap(x=>['drills/'+x.id+'/','v1/'+x.id+'.json','v1/'+x.id+'.md'])
+ ].map(p=>'/'+l+'/'+p))]
 if (root && !/^https:\/\/[a-z0-9.-]+$/.test(root))
   throw Error("SITE_URL necesita un origen HTTPS sin barra final");
 const jobs = [...sources, ...(root ? routes.map((p) => root + p) : [])];
@@ -34,6 +25,8 @@ async function inspect(url) {
       ok = text.length > 25 && !text.includes("localhost:");
       if (url.endsWith("/v1/index.json"))
         ok = ok && JSON.parse(text).items.length === catalog.length;
+      if (url.endsWith("/v1/setup.json")) ok=ok&&JSON.parse(text).items.length===catalog.filter(x=>x.category==='setup').length;
+      if(url.endsWith(".json"))ok=ok&&JSON.parse(text).language===new URL(url).pathname.split('/')[1]
       if (url.endsWith("/feed.xml")) ok = ok && text.includes("<rss");
     } else await r.body?.cancel();
     report.push({ url, site, status: r.status, ok });

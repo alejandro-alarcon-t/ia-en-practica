@@ -1,0 +1,75 @@
+{
+  "id": "model-evals",
+  "date": "2026-12-17",
+  "category": "evaluation",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Hamel Husain",
+      "title": "Your AI Product Needs Evals",
+      "url": "https://hamel.dev/blog/posts/evals/"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "¿Cómo sabes si mejoró el modelo?",
+      "summary": "Compara dos versiones de un asistente con una prueba que puedas repetir.",
+      "input": "Cinco preguntas anonimizadas y dos versiones del asistente.",
+      "idea": "Husain propone evaluar con criterios propios del producto. Este ejercicio pequeño ayuda a decidir qué investigar.",
+      "steps": [
+        "Escoge una tarea, por ejemplo responder preguntas sobre devoluciones.",
+        "Define un fallo observable, como prometer un reembolso fuera de plazo.",
+        "Oculta la versión, revisa cada par de respuestas y cuenta las regresiones."
+      ],
+      "prompt": "Con las políticas y los cinco pares anonimizados que te doy, crea una tabla. Por caso indica promesa, cláusula aplicable, cumple o falla y evidencia textual. Si no puedes determinarlo, marca revisión humana.",
+      "success": "Puedes señalar los casos que cambian de correcto a incorrecto y la cláusula incumplida.",
+      "limit": "Cinco casos sirven para detectar fallos concretos. No demuestran una mejora general.",
+      "tags": [
+        "evals",
+        "quality",
+        "regresión",
+        "modelos"
+      ]
+    },
+    "en": {
+      "title": "Did the model actually improve?",
+      "summary": "Compare two assistant versions with a repeatable test.",
+      "input": "Five anonymized questions and two versions of an assistant.",
+      "idea": "Husain recommends product-specific evaluation criteria. This small exercise helps you decide what to investigate.",
+      "steps": [
+        "Choose a task such as answering return policy questions.",
+        "Define an observable failure such as promising a refund after the deadline.",
+        "Hide version labels, inspect each answer pair and count regressions."
+      ],
+      "prompt": "Use the policies and five anonymized pairs I supply. Make a table showing each promise, applicable clause, pass or fail and supporting text. Flag uncertain cases for human review.",
+      "success": "You can identify which cases went from correct to incorrect and which clause was violated.",
+      "limit": "Five cases can reveal specific failures but cannot establish an overall improvement.",
+      "tags": [
+        "evals",
+        "quality",
+        "regression",
+        "models"
+      ]
+    },
+    "zh": {
+      "title": "模型真的变好了吗？",
+      "summary": "用可重复的测试比较两个版本的助手。",
+      "input": "五个匿名问题和两个版本的助手。",
+      "idea": "Husain 建议根据具体产品制定评估标准。用小规模练习找出值得深挖的问题。",
+      "steps": [
+        "选定一项任务，例如解答退货政策问题。",
+        "定义可观察的失败，例如超过期限仍承诺退款。",
+        "隐藏版本标签，逐对检查回答并统计退步的案例。"
+      ],
+      "prompt": "根据我提供的政策和五组匿名回答制作表格。逐项列出承诺、适用条款、是否通过及原文依据。不能判断时标为需要人工复核。",
+      "success": "可以指出哪些案例由对变错，以及违反了哪一条规定。",
+      "limit": "五个案例能揭示具体错误，但不足以证明整体提升。",
+      "tags": [
+        "评估",
+        "质量",
+        "回归",
+        "模型"
+      ]
+    }
+  }
+}

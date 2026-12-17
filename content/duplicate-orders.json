@@ -1,0 +1,86 @@
+{
+  "id": "duplicate-orders",
+  "date": "2026-12-17",
+  "category": "agents",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Lauren Tan",
+      "title": "All Code Is Slop (Except Mine)",
+      "url": "https://ai.engineer/code/2026/talks/lauren-tan"
+    },
+    {
+      "author": "Matt Pocock",
+      "title": "Skills for Real Engineers",
+      "url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "author": "Simon Willison",
+      "title": "Agentic manual testing",
+      "url": "https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "Un doble clic, dos pedidos",
+      "summary": "Cómo saber si tu agente corrigió el fallo o solo ocultó el síntoma.",
+      "input": "Un entorno local con pedidos ficticios y un flujo de compra con reintentos.",
+      "idea": "Pocock recomienda observar una prueba fallida antes de corregir. Tan sitúa las restricciones en el sistema y Willison pide probar el producto. Combinamos las tres ideas en un caso ficticio.",
+      "steps": [
+        "Reproduce dos envíos de la misma operación. Guarda el recuento en la base de datos.",
+        "Simula dos compras voluntarias idénticas con identificadores de operación distintos.",
+        "Tras el cambio, repite ambos casos con latencia y contrasta el historial con los registros."
+      ],
+      "prompt": "En local y sin pagos reales, reproduce un pedido duplicado. Muestra los comandos, los recuentos y una prueba fallida. Propón el cambio mínimo. No modifiques código hasta mi revisión. Indica si no puedes abrir el navegador.",
+      "success": "Un reintento simultáneo deja un pedido. Dos compras voluntarias dejan dos.",
+      "limit": "Bloquear por contenido podría impedir una compra legítima. No uses producción.",
+      "tags": [
+        "pruebas",
+        "idempotencia",
+        "testing",
+        "debugging"
+      ]
+    },
+    "en": {
+      "title": "One double click, two orders",
+      "summary": "Did the agent fix the bug or just hide the symptom?",
+      "input": "A local checkout with fake orders and retries.",
+      "idea": "Pocock recommends seeing a test fail first. Tan puts constraints in the system and Willison tests the actual product. This fictional checkout combines their ideas.",
+      "steps": [
+        "Submit the same operation twice and record the database count.",
+        "Simulate two intentional purchases with identical contents but distinct operation IDs.",
+        "After the fix, repeat both cases with latency and compare the order history with the stored records."
+      ],
+      "prompt": "Work locally with no real payments. Reproduce a duplicate order. Show commands, counts and a failing test. Propose the smallest fix and wait for my review before editing code. Say if you cannot open a browser.",
+      "success": "Concurrent retries leave one order. Two intentional purchases leave two.",
+      "limit": "Deduplicating by content can block legitimate purchases. Never test in production.",
+      "tags": [
+        "tests",
+        "idempotency",
+        "testing",
+        "debugging"
+      ]
+    },
+    "zh": {
+      "title": "双击一次，怎么多了一笔订单？",
+      "summary": "判断智能体是真修好了问题，还是只隐藏了症状。",
+      "input": "支持重试的本地下单流程和虚构订单。",
+      "idea": "Pocock 建议先观察测试失败，Tan 强调系统约束，Willison 主张实际操作产品。这个虚构案例结合了三者。",
+      "steps": [
+        "将同一操作提交两次，记录数据库中的订单数。",
+        "用不同的操作标识模拟两次有意购买，商品完全相同。",
+        "修复后加入延迟重试两种情况，核对订单历史和实际存储记录。"
+      ],
+      "prompt": "仅在本地复现重复下单，不进行真实支付。展示命令、订单数和失败测试。提出最小修复方案，在我审核前不要改动代码。如果无法打开浏览器，请说明。",
+      "success": "同一操作并发重试只留一笔订单，两次独立购买留下两笔。",
+      "limit": "按商品内容去重可能误拦正常购买。不要在生产环境测试。",
+      "tags": [
+        "测试",
+        "幂等性",
+        "重试",
+        "调试",
+        "订单"
+      ]
+    }
+  }
+}

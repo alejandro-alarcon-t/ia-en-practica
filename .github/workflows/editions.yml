@@ -1,0 +1,33 @@
+name: Build newsletter previews
+on:
+  push:
+    branches: [main]
+    paths: ["content/*.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: |
+          set -eu
+          npm run check
+          mkdir editions
+          for path in content/*.json; do
+            id=$(basename "$path" .json)
+            for lang in en es zh; do
+              node scripts/notify.js "$id" "$lang" preview > "editions/$id-$lang.json"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: newsletter-previews
+          path: editions/
+          retention-days: 14

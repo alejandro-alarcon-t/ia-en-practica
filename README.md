@@ -1,27 +1,72 @@
-# ia-en-practica · Traza
+# Agent Drills
 
-Catálogo editorial español para personas y agentes. Node.js 24, sin dependencias de ejecución. Cada JSON en `content/` es público. La wiki, las notas personales y los borradores permanecen en Notion.
+## English
 
-## Arranque
-- `npm run check` genera `dist/` y ejecuta los tests.
-- `npm start` sirve la web en http://localhost:3000. No usar el servidor local en producción.
-- `node scripts/offline.js` tras compilar genera traza.html y traza.json portátiles.
-- `SITE_URL=https://tu-dominio.example npm run build` fija el origen canónico HTTPS. En Vercel, configura SITE_URL sin barra final con el dominio estable, importa el repositorio y usa vercel.json. Valida primero una preview y publica main tras revisión. Si no se fija SITE_URL se usa VERCEL_URL o localhost para desarrollo.
+[Library](https://agentdrills.vercel.app/en/) · [Agents](https://agentdrills.vercel.app/en/agents/) · [RSS](https://agentdrills.vercel.app/en/feed.xml) · [Labs](https://agentdrills.vercel.app/en/labs/)
 
-## Publicación y control de calidad
-El radar diario y la edición semanal son tareas de ChatGPT con Notion. Un borrador aprobado pasa por un PR que añade exclusivamente content/{id}.json. Usa doble-clic.json como referencia. Las claves se validan en scripts/catalog.js. Mantén identificadores estables y un único título por pieza. Toda afirmación atribuida exige comprobación manual de la fuente y fecha. No recopilar datos personales. No importar en bloque contenido privado de Notion.
+15-minute drills to improve a human or AI agent’s workflow. Select a task, share only the requested anonymized input, run the exercise in a safe environment and compare results. The four setup audits are read-only.
 
-1. Comprueba los enlaces originales y los permisos del contenido. Evita promesas sin prueba.
-2. Ejecuta `npm run check` y revisa el resultado HTML, la instrucción y el criterio de éxito. El chequeo automático valida estructura, no veracidad.
-3. Tras aprobar el cambio, Vercel conectado a main recompila HTML, RSS, JSON y Markdown. Si falla, restaura el despliegue anterior y revierte el cambio por PR.
-4. `SITE_URL=https://tu-dominio.example npm run monitor` verifica el sitio y las fuentes. El flujo de GitHub Actions corre a las 06:23 UTC y guarda reports/health.json 14 días. Configura SITE_URL como variable de Actions. Por defecto usa https://traza-ia.vercel.app. Si un original bloquea el monitor hay una advertencia. Un error del sitio devuelve código distinto de cero.
+Each content file has a stable English id, date, category, duration, original sources and three complete locales. Follow skill-audit.json. Check attribution and translation by hand before adding unverified material. Never publish private notes or credentials.
 
-## Agentes
-- Descubrimiento en /llms.txt. GET /v1/index.json, /v1/{id}.json y /v1/{id}.md. El índice contiene todas las fichas y href. Usar id como clave y comparar el cuerpo al sincronizar. RSS en /feed.xml.
-- MCP local por stdio. Configura tu cliente con ${"mcpServers":{"traza":{"command":"node","args":["/ruta/absoluta/ia-en-practica/scripts/mcp.js"]}}}`. Busca con search_experiments y { "query":"Karpathy" }, luego get_experiment y { "id":"wiki-viva" }. El servidor lee la copia local al arrancar. Reinícialo al actualizar. No ejecuta prompts. El mismo catálogo está disponible por HTTP en https://traza-ia.vercel.app/api/mcp.
+Use the same language parameter for search_experiments and get_experiment. The HTTP server and local stdio server are read-only. The UTC daily pick rotates over setup drills. The offline output contains no analytics.
 
-## Mensajería
-RSS permite suscripción sin datos personales. El resumen de ChatGPT es privado. Para un correo transaccional individual solicitado, configura SITE_URL, DIGEST_FROM, DIGEST_TO y RESEND_API_KEY en un gestor de secretos. En Actions solo SITE_URL es variable pública. Verifica dominio y SPF/DKIM en Resend. Previsualiza con `node scripts/notify.js demo`. El envío exige --send y comprobación de la edición en producción. Nunca enviar sin consentimiento. La clave de idempotencia de Resend solo protege durante la ventana del proveedor. Para difusión masiva hacen falta suscripción confirmada, bajas y gestión de rebotes. No hay lista de distribución activa.
+GitHub validates every change and builds newsletter previews. Only verified editorial changes should be deployed automatically. Vercel hosts the public site. Configure SITE_URL for other domains. The daily monitor checks public routes and flags external failures separately.
 
-## Seguridad
-No versionar .env, .vercel, enlaces de vinculación ni credenciales. Los flujos de validación solo leen el repo. El envío es manual y está limitado a main. Mantén verificación humana de contenido y destinatarios.
+Vercel Web Analytics measures visits. Short-lived function logs record action type, approved item or tool and language. Interest votes are directional only. There are no live payments, ads or email subscriptions. The optional draft workflow requires a verified sender, three opt-in segments and private Resend credentials. It never sends a broadcast.
+
+## Español
+
+[Biblioteca](https://agentdrills.vercel.app/es/) · [Agentes](https://agentdrills.vercel.app/es/agents/) · [RSS](https://agentdrills.vercel.app/es/feed.xml) · [Laboratorio](https://agentdrills.vercel.app/es/labs/)
+
+Ejercicios de 15 minutos para mejorar cómo trabajan las personas y los agentes. Elige una tarea, comparte solo el material anonimizado necesario, prueba en un entorno seguro y compara el resultado. Los cuatro diagnósticos son de solo lectura.
+
+Cada fichero tiene un identificador estable en inglés, fecha, categoría, duración, fuentes y tres versiones completas. Sigue el ejemplo de skill-audit.json. Revisa atribución y traducción de las aportaciones dudosas. Nunca publiques notas privadas ni credenciales.
+
+Usa el mismo idioma en search_experiments y get_experiment. Los servidores HTTP y stdio son de solo lectura. El destacado rota a diario en UTC entre los diagnósticos. El kit sin conexión no lleva analítica.
+
+GitHub valida cada cambio y prepara vistas previas del boletín. Solo los cambios editoriales verificados se pueden publicar automáticamente. Vercel aloja la web. Ajusta SITE_URL para otros dominios. El monitor diario distingue los fallos propios de los externos.
+
+Vercel Web Analytics mide las visitas. Los registros temporales de las funciones incluyen acción, identificador permitido o herramienta e idioma. Los votos son orientativos. No hay cobros, publicidad ni altas por correo activas. Crear borradores en Resend requiere remitente verificado, tres segmentos con consentimiento y credenciales privadas. El flujo nunca envía campañas.
+
+## 简体中文
+
+[练习库](https://agentdrills.vercel.app/zh/) · [智能体接入](https://agentdrills.vercel.app/zh/agents/) · [RSS](https://agentdrills.vercel.app/zh/feed.xml) · [实验室](https://agentdrills.vercel.app/zh/labs/)
+
+用 15 分钟的练习改善人与智能体的协作。选择任务，仅提供必要的匿名材料，在安全环境中练习并比较结果。四项环境诊断均为只读。
+
+每个内容文件包含固定英文标识、日期、分类、时长、原始来源和三种语言的完整版本。请参考 skill-audit.json。遇到存疑内容，人工核实来源和译文。不得公开私人笔记或凭据。
+
+调用 search_experiments 和 get_experiment 时请使用相同的语言参数。HTTP 和本地 stdio 服务均为只读。每日推荐按 UTC 日期在环境诊断中轮换。离线版不含访问统计。
+
+GitHub 验证每次更改并生成邮件预览。仅自动发布已验证的内容改动。网站托管在 Vercel，切换域名时请设置 SITE_URL。每日检查会区分站内故障与外部链接异常。
+
+Vercel Web Analytics 统计访问量。短期函数日志记录操作类型、允许的条目或工具以及语言。投票仅用于了解意向。目前未开通收款、广告或邮件订阅。在 Resend 创建草稿需要已验证的发件人、三个已获同意的订阅分组及私密凭据。此流程不会群发邮件。
+
+## Node.js 24 · CLI
+
+```sh
+npm run check
+npm start
+node scripts/offline.js
+node scripts/notify.js skill-audit zh preview
+SITE_URL=https://agentdrills.vercel.app npm run monitor
+```
+
+## MCP · Streamable HTTP / stdio
+
+https://agentdrills.vercel.app/api/mcp
+
+```json
+{"mcpServers":{"agent-drills":{"command":"node","args":["/absolute/path/scripts/mcp.js"]}}}
+```
+
+```json
+{"name":"search_experiments","arguments":{"language":"zh","query":"技能"}}
+{"name":"get_experiment","arguments":{"language":"es","id":"skill-audit"}}
+```
+
+## GitHub Actions · Resend
+
+`DIGEST_FROM` · `RESEND_API_KEY` · `RESEND_SEGMENT_EN` · `RESEND_SEGMENT_ES` · `RESEND_SEGMENT_ZH`
+
+[Resend Broadcasts](https://resend.com/docs/api-reference/broadcasts/create-broadcast) · [Vercel Analytics](https://vercel.com/docs/analytics)

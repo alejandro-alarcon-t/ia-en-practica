@@ -1,0 +1,78 @@
+{
+  "id": "verification-map",
+  "date": "2026-12-17",
+  "category": "setup",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Matt Pocock",
+      "title": "Skills for Real Engineers",
+      "url": "https://github.com/mattpocock/skills"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "¿Cómo sabe el agente que ha terminado?",
+      "summary": "Descubre el hueco entre las pruebas que ejecuta tu agente y lo que necesita el usuario.",
+      "input": "Una tarea reciente, sus criterios de aceptación y los resultados de pruebas que ya tengas.",
+      "idea": "Pocock describe cómo los agentes mejoran al observar el efecto del código. Aquí buscamos un criterio de aceptación que aún no produce evidencia.",
+      "steps": [
+        "Escoge un cambio reciente con un resultado visible.",
+        "Traza cada criterio hasta el resultado de una prueba o una observación reproducible.",
+        "Define una comprobación que falle si reviertes mentalmente el cambio."
+      ],
+      "prompt": "Trabaja en modo de solo lectura. Usa exclusivamente el material que te facilite o autorice. No accedas a secretos, historiales completos ni servicios externos. No ejecutes comandos ni edites archivos. Toma la última tarea que te facilite. Para cada requisito indica qué observación permitiría refutar que está resuelto. Separa las pruebas ya ejecutadas de las que solo propones. Detecta el primer caso donde todas las pruebas podrían pasar y el usuario seguiría bloqueado. Propón un comando o recorrido reproducible e indica dependencias, coste y resultado esperado. Devuelve un diagnóstico con evidencia, un único cambio reversible, cómo medir el antes y el después y cuándo descartarlo. Si faltan datos, pídeme el mínimo imprescindible y detente.",
+      "success": "Cada requisito crítico tiene evidencia reproducible o queda marcado como pendiente con un motivo concreto.",
+      "limit": "No inventes ejecuciones. Una prueba unitaria de un componente no certifica por sí sola el flujo completo.",
+      "tags": [
+        "testing",
+        "done",
+        "verification",
+        "ci",
+        "feedback"
+      ]
+    },
+    "en": {
+      "title": "How does your agent know it is done?",
+      "summary": "Find the gap between passing tests and a working user journey.",
+      "input": "A recent task, acceptance criteria and existing test results.",
+      "idea": "Pocock describes how agents learn from observing running code. Look for an acceptance criterion with no evidence.",
+      "steps": [
+        "Select a recent change with a visible outcome.",
+        "Trace each criterion to a test result or reproducible observation.",
+        "Imagine reverting the change and identify a check that should fail."
+      ],
+      "prompt": "Work in read-only mode. Use only material I provide or explicitly authorize. Do not access secrets, full histories or external services. Do not run commands or edit files. For each requirement in the task I provide, describe what observation would disprove completion. Separate checks already run from suggestions. Find the first scenario where all tests could pass while a user is still blocked. Propose a reproducible command or walkthrough with dependencies, cost and expected result. Give evidence for your diagnosis, one reversible change, a before-and-after measure and a reason to roll back. If data is missing, ask for the minimum needed and stop.",
+      "success": "Each critical requirement has reproducible evidence or an explicit reason it is pending.",
+      "limit": "Never invent results. A component test alone cannot verify the whole journey.",
+      "tags": [
+        "testing",
+        "done",
+        "verification",
+        "ci",
+        "feedback"
+      ]
+    },
+    "zh": {
+      "title": "智能体怎么知道任务完成了？",
+      "summary": "找出测试通过与用户能完成操作之间的差距。",
+      "input": "一项近期任务、验收标准和已有的测试结果。",
+      "idea": "Pocock 强调运行代码带来的反馈。这里要找到缺乏证据支持的验收标准。",
+      "steps": [
+        "选择一项用户能感知的改动。",
+        "为每条标准找到测试结果或可复现的观察记录。",
+        "设想撤销改动后，哪项检查应该失败。"
+      ],
+      "prompt": "请以只读模式工作。仅使用我提供或授权的资料，不要访问密钥、完整历史或外部服务，不执行命令，不编辑文件。针对我提供的任务，逐条说明什么现象可以推翻任务已完成的判断。区分已执行和仅建议的检查。找出一个所有测试都通过、用户却仍被卡住的场景。给出可复现的命令或操作路径，并说明依赖、成本和预期结果。请给出诊断依据、一项可撤销的改动、改动前后的衡量方法和回退条件。若缺少资料，只询问必需的信息并暂停。",
+      "success": "每条关键要求都有可复现的证据，或明确标出待验证的原因。",
+      "limit": "不要编造执行结果。单个组件测试不能证明整个流程可用。",
+      "tags": [
+        "测试",
+        "完成",
+        "验证",
+        "持续集成",
+        "反馈"
+      ]
+    }
+  }
+}

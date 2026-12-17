@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/v1/(.*)",
+      "source": "/:lang(en|es|zh)/v1/(.*)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",
@@ -32,6 +32,16 @@
   "functions": {
     "api/mcp.js": {
       "includeFiles": "content/*.json"
+    },
+    "api/signal.js": {
+      "includeFiles": "content/*.json"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": false
+    }
+  ]
 }

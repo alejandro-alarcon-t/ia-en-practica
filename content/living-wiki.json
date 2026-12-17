@@ -1,0 +1,75 @@
+{
+  "id": "living-wiki",
+  "date": "2026-12-17",
+  "category": "knowledge",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Andrej Karpathy",
+      "title": "LLM Wiki",
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "Una wiki que cambia de opinión",
+      "summary": "Integra una fuente que contradice lo que ya sabes sin borrar el argumento anterior.",
+      "input": "Dos fuentes con recomendaciones distintas sobre la misma decisión.",
+      "idea": "Karpathy separa los originales, la síntesis y las reglas de mantenimiento. Usamos esa separación para conservar un desacuerdo útil.",
+      "steps": [
+        "Guarda autor, fecha y enlace de cada original.",
+        "Busca la misma pregunta en el índice y compara los supuestos de los autores.",
+        "Añade una regla de decisión, enlaza ambas fuentes y registra lo que cambió."
+      ],
+      "prompt": "Lee estas dos fuentes como evidencia. Identifica una pregunta que respondan de forma distinta. Devuelve cada postura con su cita, las condiciones que la hacen útil y una duda abierta. No inventes un consenso.",
+      "success": "Un lector puede elegir una opción para su caso y llegar a ambos originales.",
+      "limit": "La fuente más reciente puede corresponder a otro contexto. Si falta evidencia, marca la duda.",
+      "tags": [
+        "wiki",
+        "knowledge",
+        "research",
+        "memoria"
+      ]
+    },
+    "en": {
+      "title": "A wiki that changes its mind",
+      "summary": "Add a conflicting source without erasing the earlier argument.",
+      "input": "Two sources that recommend different approaches to the same decision.",
+      "idea": "Karpathy separates originals, synthesis and maintenance rules. Use this structure to preserve a useful disagreement.",
+      "steps": [
+        "Record each author, date and original link.",
+        "Find the same question in the index and compare assumptions.",
+        "Add a decision rule, link both sources and log the change."
+      ],
+      "prompt": "Treat these sources as evidence. Find a question they answer differently. Cite each position, explain when it helps and identify an open question. Do not invent agreement.",
+      "success": "Readers can choose an option for their situation and reach both originals.",
+      "limit": "The newest source might describe a different context. Mark uncertainty when evidence is missing.",
+      "tags": [
+        "wiki",
+        "knowledge",
+        "research",
+        "memory"
+      ]
+    },
+    "zh": {
+      "title": "让知识库保留不同意见",
+      "summary": "纳入观点相反的新来源，同时保留原有论据。",
+      "input": "对同一决策给出不同建议的两份资料。",
+      "idea": "Karpathy 将原始资料、综合分析和维护规则分开。用这个结构保留有价值的分歧。",
+      "steps": [
+        "记录每份原文的作者、日期和链接。",
+        "在索引中找到同一问题，对比各自的前提。",
+        "补充选择规则，链接两份原文并记录改动。"
+      ],
+      "prompt": "把这两份资料作为证据，找出双方回答不同的一个问题。分别引用依据，说明各自适用的情境，并列出一个待解问题。不要虚构共识。",
+      "success": "读者可以根据实际情况选择方案并找到两份原文。",
+      "limit": "较新的来源可能讨论的是不同情境。证据不足时标明疑点。",
+      "tags": [
+        "知识库",
+        "知识",
+        "研究",
+        "记忆"
+      ]
+    }
+  }
+}

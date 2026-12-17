@@ -1,0 +1,75 @@
+{
+  "id": "daily-routines",
+  "date": "2026-12-17",
+  "category": "product",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Alex Finn y Greg Isenberg",
+      "title": "Self-Running AI Businesses · 20:27",
+      "url": "https://www.youtube.com/watch?v=14dHmsTnBpk&t=1227s"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "¿Qué merece automatizarse cada mañana?",
+      "summary": "Convierte una tarea editorial repetida en una rutina con una salida verificable.",
+      "input": "Un listado de tareas habituales y tres ejemplos de entregas anteriores.",
+      "idea": "Finn describe revisiones de salud y del boletín antes del envío. Adaptamos esa separación a un proceso que prepara borradores.",
+      "steps": [
+        "Separa las tareas repetitivas de las decisiones que requieren criterio.",
+        "Elige la más frecuente y especifica entrada, resultado esperado y condición de parada.",
+        "Simula una ejecución repetida y otra sin novedades. Comprueba qué se guardaría."
+      ],
+      "prompt": "Pregúntame por mi audiencia, los errores costosos y mis fuentes. Propón una sola rutina diaria. Incluye un ejemplo válido, un duplicado y un caso sin datos. Trabaja en borrador y no envíes mensajes.",
+      "success": "Dos ejecuciones sobre la misma entrada producen un único borrador. Sin datos no hay publicación.",
+      "limit": "La actividad no equivale a utilidad. Mantén una revisión antes de enviar a personas.",
+      "tags": [
+        "automatización",
+        "workers",
+        "newsletter",
+        "automation"
+      ]
+    },
+    "en": {
+      "title": "What should you automate every morning?",
+      "summary": "Give a repeated editorial task a checkable outcome.",
+      "input": "A list of recurring tasks and three past editions.",
+      "idea": "Finn describes separate health and newsletter checks. Apply that separation to a draft-only workflow.",
+      "steps": [
+        "Separate repetitive work from judgment calls.",
+        "Choose the most frequent task and define input, output and when to stop.",
+        "Simulate a duplicate run and a run with no news. Check what would be saved."
+      ],
+      "prompt": "Ask me about my readers, costly mistakes and sources. Propose one daily routine. Include a valid case, a duplicate and a case with no data. Draft only. Do not send messages.",
+      "success": "Repeating the same input produces one draft. No data means no publication.",
+      "limit": "Activity alone does not establish usefulness. Review before sending to anyone.",
+      "tags": [
+        "automation",
+        "workers",
+        "newsletter",
+        "scheduling"
+      ]
+    },
+    "zh": {
+      "title": "每天早上哪些工作值得自动化？",
+      "summary": "为重复的编辑任务设计可以核对的结果。",
+      "input": "日常任务清单和往期三份内容样本。",
+      "idea": "Finn 将系统健康检查与简报发送前审核分开。这里把这种分工用于只生成草稿的流程。",
+      "steps": [
+        "将重复劳动与需要判断的决策分开。",
+        "选出最常做的一项，定义输入、输出和停止条件。",
+        "模拟重复运行和没有新内容两种情况，检查会保存什么。"
+      ],
+      "prompt": "先问我读者是谁、哪些错误代价高、信息来自哪里。只提出一项日常自动化任务。给出正常、重复和无数据三种情况。只写草稿，不发送消息。",
+      "success": "同一输入运行两次只产生一份草稿。没有数据就不发布。",
+      "limit": "忙碌不代表有用。发送给读者前仍需审核。",
+      "tags": [
+        "自动化",
+        "定时任务",
+        "简报",
+        "工作流"
+      ]
+    }
+  }
+}

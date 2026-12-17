@@ -1,0 +1,75 @@
+{
+  "id": "enforce-rules",
+  "date": "2026-12-17",
+  "category": "agents",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Lauren Tan",
+      "title": "All Code Is Slop (Except Mine)",
+      "url": "https://ai.engineer/code/2026/talks/lauren-tan"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "De una corrección repetida a una regla",
+      "summary": "Decide si una instrucción debería convertirse en una restricción del código.",
+      "input": "Una corrección que aparezca en dos revisiones de código.",
+      "idea": "Tan propone usar interfaces, tipos y verificaciones automáticas cuando la restricción se puede expresar con precisión.",
+      "steps": [
+        "Encuentra dos ejemplos del mismo error.",
+        "Escribe un contraejemplo válido que se parezca al error.",
+        "Pide una comprobación que distinga los tres casos y revisa sus falsos positivos."
+      ],
+      "prompt": "Analiza estas revisiones y propón una regla comprobable. Clasifícala como tipo, prueba, análisis estático o criterio humano. Demuestra su comportamiento con dos casos prohibidos y uno válido. No edites archivos.",
+      "success": "La regla detecta los dos fallos y conserva el caso válido.",
+      "limit": "Un criterio de diseño subjetivo puede necesitar ejemplos y revisión humana.",
+      "tags": [
+        "guardrails",
+        "constraints",
+        "tipos",
+        "código"
+      ]
+    },
+    "en": {
+      "title": "Turn a repeated correction into a rule",
+      "summary": "Decide when an instruction belongs in the code.",
+      "input": "A correction that appears in two code reviews.",
+      "idea": "Tan recommends interfaces, types and automated checks when a constraint can be defined precisely.",
+      "steps": [
+        "Find two examples of the same error.",
+        "Write a valid counterexample that looks similar.",
+        "Ask for a check that distinguishes the three cases and review false positives."
+      ],
+      "prompt": "Analyze these reviews and propose a testable rule. Classify it as a type, test, static check or human decision. Show how it handles two forbidden cases and one valid case. Do not edit files.",
+      "success": "The check catches both errors and accepts the valid case.",
+      "limit": "Subjective design choices may need examples and human review.",
+      "tags": [
+        "guardrails",
+        "constraints",
+        "types",
+        "code"
+      ]
+    },
+    "zh": {
+      "title": "把反复纠正的问题变成规则",
+      "summary": "判断一条指令是否应该由代码直接约束。",
+      "input": "在两次代码审查中都出现过的纠正意见。",
+      "idea": "Tan 建议在约束可以精确定义时使用接口、类型和自动检查。",
+      "steps": [
+        "找出同一错误的两个例子。",
+        "写出一个看似相同但合理的反例。",
+        "要求检查能区分这三种情况，并查看是否误报。"
+      ],
+      "prompt": "分析这些审查意见并提出一条可检验的规则。说明适合用类型、测试、静态分析还是人工判断。展示它如何处理两个违规案例和一个合理案例。不要修改文件。",
+      "success": "规则能发现两处错误，又允许合理案例通过。",
+      "limit": "主观设计选择可能需要示例和人工复核。",
+      "tags": [
+        "约束",
+        "规则",
+        "类型",
+        "代码"
+      ]
+    }
+  }
+}

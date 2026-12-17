@@ -11,6 +11,7 @@ export default async function handler(req,res) {
     return res.status(400).json({jsonrpc:'2.0',id:null,error:{code:-32600,message:'Invalid request'}})
   try {
     const result=rpc(req.body)
+    if(req.body.method==="tools/call" && result?.result) console.log("agentdrills mcp",req.body.params.name,req.body.params.arguments?.language??"en",result.result.isError?"miss":"ok")
     if(!result)return res.status(202).end()
     return res.status(200).json(result)
   } catch {

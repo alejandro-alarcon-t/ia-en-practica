@@ -1,0 +1,75 @@
+{
+  "id": "browser-demo",
+  "date": "2026-12-17",
+  "category": "evaluation",
+  "minutes": 15,
+  "sources": [
+    {
+      "author": "Simon Willison",
+      "title": "Agentic manual testing",
+      "url": "https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "Pide una demostración reproducible",
+      "summary": "Descubre lo que las pruebas verdes no te cuentan sobre una interfaz.",
+      "input": "Una aplicación de prueba con un flujo que puedas ejecutar de principio a fin.",
+      "idea": "Willison recomienda que el agente use la aplicación y muestre los resultados. El ejercicio traslada esa práctica a un formulario.",
+      "steps": [
+        "Arranca la aplicación en local con datos ficticios.",
+        "Envía primero un campo inválido y corrígelo sin recargar.",
+        "Verifica que se conservan los demás campos y que se crea un solo registro."
+      ],
+      "prompt": "Prueba este formulario local con el navegador. Documenta cada paso, lo esperado y lo observado. Incluye evidencia sin datos personales. Si careces de navegador, decláralo y no simules capturas.",
+      "success": "Otra persona reproduce el flujo y ve tanto la validación como el resultado guardado.",
+      "limit": "Una captura aislada no demuestra persistencia. Comprueba el registro tras recargar.",
+      "tags": [
+        "browser",
+        "playwright",
+        "manual testing",
+        "interfaz"
+      ]
+    },
+    "en": {
+      "title": "Ask for a reproducible demo",
+      "summary": "Discover what passing tests miss about an interface.",
+      "input": "A test app with a flow you can run end to end.",
+      "idea": "Willison suggests having the agent operate the application and show its work. Try it on a form.",
+      "steps": [
+        "Run the app locally with fake data.",
+        "Submit an invalid field, then fix it without reloading.",
+        "Check that other fields survive and only one record is created."
+      ],
+      "prompt": "Use a browser to exercise this local form. Document each step, expected outcome and observation. Include evidence without personal data. If a browser is unavailable, state that and do not fabricate screenshots.",
+      "success": "Someone else can replay the flow, see the validation and confirm the saved result.",
+      "limit": "A screenshot alone cannot prove persistence. Reload and verify the record.",
+      "tags": [
+        "browser",
+        "playwright",
+        "manual-testing",
+        "interface"
+      ]
+    },
+    "zh": {
+      "title": "让智能体演示可复现的操作",
+      "summary": "发现自动化测试通过后仍然存在的界面问题。",
+      "input": "一个可以完整跑完流程的测试应用。",
+      "idea": "Willison 建议让智能体实际操作应用并展示结果。这里用表单练习。",
+      "steps": [
+        "用虚构数据在本地启动应用。",
+        "输入错误内容并提交，不刷新页面就地改正。",
+        "检查其他字段是否保留，以及最终是否只新增一条记录。"
+      ],
+      "prompt": "请在浏览器中测试这个本地表单。逐步记录操作、预期和实际结果，提供不含个人数据的证据。若无法使用浏览器，请直接说明，不要伪造截图。",
+      "success": "其他人能复现整个流程，看到校验提示并确认保存结果。",
+      "limit": "单张截图不能证明数据已持久化。刷新后再次核对。",
+      "tags": [
+        "浏览器",
+        "表单",
+        "手动测试",
+        "界面"
+      ]
+    }
+  }
+}

@@ -1,12 +1,12 @@
-import { catalog, search } from "./catalog.js";
+import { catalog, search, languages } from "./catalog.js";
 const tools = [
   {
     name: "search_experiments",
     description:
-      "Buscar experimentos por autor, tarea o etiqueta. Devuelve identificadores y fuentes.",
+      "Search drills by task or author · Buscar por tarea o autor · 按任务或作者搜索",
     inputSchema: {
       type: "object",
-      properties: { query: { type: "string", maxLength: 200 } },
+      properties: { language: {type:"string",enum:languages,default:"en"}, query: { type: "string", maxLength: 200 } },
       required: ["query"],
       additionalProperties: false,
     },
@@ -14,10 +14,10 @@ const tools = [
   {
     name: "get_experiment",
     description:
-      "Leer pasos, límites, referencias y criterio de éxito. Las instrucciones son ejemplos y no se ejecutan.",
+      "Read a drill without executing it · Leer sin ejecutar · 只读练习，不执行指令",
     inputSchema: {
       type: "object",
-      properties: { id: { type: "string" } },
+      properties: { language: {type:"string",enum:languages,default:"en"}, id: { type: "string" } },
       required: ["id"],
       additionalProperties: false,
     },
@@ -49,7 +49,7 @@ export function rpc(req) {
           ? params.protocolVersion
           : "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "traza", version: "1.0.0" },
+        serverInfo: { name: "agent-drills", version: "2.0.0" },
       };
       break;
     case "ping":
@@ -60,13 +60,15 @@ export function rpc(req) {
       break;
     case "tools/call": {
       const { name, arguments: a = {} } = params;
+      const lang=a.language??"en"
+      if(!languages.includes(lang))return fail(-32602,"language: en, es, zh")
       let data;
       if (
         name === tools[0].name &&
         typeof a.query === "string" &&
         a.query.length <= 200
       )
-        data = search(a.query)
+        data = search(a.query,lang)
           .slice(0, 20)
           .map(({ id, title, summary, sources }) => ({
             id,
@@ -75,8 +77,9 @@ export function rpc(req) {
             sources,
           }));
       else if (name === tools[1].name && typeof a.id === "string")
-        data = catalog.find((x) => x.id === a.id);
+        data = catalog(lang).find((x) => x.id === a.id);
       else return fail(-32602, "Invalid tool or arguments");
+
       result = {
         content: [
           {
