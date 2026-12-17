@@ -66,7 +66,7 @@ function metadata({root,home,lang,path,canonical,title,description,drill,list}){
      name:drill.title,description,author:{'@type':'Organization',name:brand,url:root+'/'},
      inLanguage:tag(lang),datePublished:drill.date,timeRequired:'PT'+drill.minutes+'M',
      isAccessibleForFree:true,learningResourceType:'exercise',about:drill.topic,
-     citation:drill.sources.map(s=>({'@type':'CreativeWork',name:s.title,url:s.url,author:{'@type':'Person',name:s.author}}))}
+     citation:drill.sources.map(s=>({'@type':'CreativeWork',name:s.title,url:s.url,author:{'@type':['Agent Drills','Qwen Code','QwenLM'].includes(s.author)?'Organization':'Person',name:s.author}}))}
    graph.push(resource)
    page.mainEntity={'@id':resource['@id']}
    page.breadcrumb={'@type':'BreadcrumbList',itemListElement:[
@@ -80,7 +80,35 @@ function metadata({root,home,lang,path,canonical,title,description,drill,list}){
  return `<meta property="og:type" content="website"><meta property="og:site_name" content="Agent Drills"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><script type="application/ld+json">${json}</script>`
 }
 const href=(l,path='')=>'/'+l+'/'+path
-const authors=x=>x.sources.map(s=>s.author).join(' · ')
+const authors=x=>[...new Set(x.sources.map(s=>s.author))].join(' · ')
+const inline=text=>esc(text).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>')
+function caseBody(x,u,markdown=false){
+ const s=x.story
+ if(!s)return ''
+ const e=x.experiment
+ const parts=[]
+ const p=text=>parts.push(markdown?text:'<p>'+inline(text)+'</p>')
+ p(s.opening)
+ for(const [i,section] of s.sections.entries()){
+  parts.push(markdown?'## '+section.heading:'<h2>'+esc(section.heading)+'</h2>')
+  section.paragraphs.forEach(p)
+  if(i===0&&e){
+   const rows=e.runs.map((r,j)=>{
+    const score=r.passed+'/'+r.total
+    if(markdown)return (j+1)+'. **'+score+'** '+s.notes[j]
+    return `<li><span class="score${r.passed===r.total?'':' miss'}">${score}</span><div>${inline(s.notes[j])}</div></li>`
+   }).join(markdown?'\n':'')
+   parts.push(markdown?'### '+u.observed+'\n\n'+rows:
+    `<figure class="evidence"><figcaption>${u.observed} · ${e.revision.slice(0,7)}</figcaption><ol>${rows}</ol></figure>`)
+  }
+ }
+ if(e){
+  const files=[[e.report,u.results],[e.script,u.script]]
+  parts.push(files.map(([url,label])=>markdown?'['+label+']('+url+')':link(url,label)).join(' · '))
+ }
+ return parts.join(markdown?'\n\n':'')
+}
+
 const pathOf=x=>'drills/'+x.id+'/'
 const link=(path,label)=>`<a href="${path}">${label}</a>`
 const offers=[['teams','49 €','one'],['batch','9 €','month'],['sponsor','150 €','issue']]
@@ -88,6 +116,7 @@ for(const lang of languages){
  const u=ui[lang],items=catalog(lang),home=href(lang)
  const local=(path,label)=>link(home+path,label)
  const save=(path,data)=>put(lang+'/'+path,data)
+ const format=x=>x.experiment?u.experiment:x.story?u.caseStudy:''
  const heading=u.pageTitle+' · '+brand
  function page(path,title,description,body,drill){
  const canonical=root+home+path
@@ -110,7 +139,7 @@ for(const lang of languages){
  <section id="library"><div class="bar"><h2>${u.drills} <sup id="count" aria-live="polite">${String(items.length).padStart(2,'0')}</sup></h2>
  <label><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="${u.search}" placeholder="${u.search}"></label></div>
  <div class="filters">${['',...topics].map(t=>`<button data-filter="${esc(t)}" aria-pressed="${!t}">${esc(t||u.all)}</button>`).join('')}</div>
- ${items.map((x,i)=>`<a href="${home+pathOf(x)}" class="row" data-category="${x.category}" data-topic="${esc(x.topic)}" data-words="${esc([x.id,x.title,x.summary,x.topic,authors(x),...languages.flatMap(l=>catalog(l)[i].tags)].join(' '))}">${art(i)}<div><small>${esc(x.topic)} &nbsp; / &nbsp; ${x.minutes} ${u.mins}</small><h3>${esc(x.title)}</h3><span>${esc(x.summary)}</span></div><div class="by">${esc(authors(x))}</div><b><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19 19 3M4 3H19V18"/></svg></b></a>`).join('')}
+ ${items.map((x,i)=>`<a href="${home+pathOf(x)}" class="row" data-category="${x.category}" data-topic="${esc(x.topic)}" data-words="${esc([x.id,x.title,x.summary,x.topic,authors(x),...languages.flatMap(l=>catalog(l)[i].tags)].join(' '))}">${art(i)}<div><small>${x.story?`<span class="edition">${format(x)}</span> `:""}${esc(x.topic)} &nbsp; / &nbsp; ${x.minutes} ${u.mins}</small><h3>${esc(x.title)}</h3><span>${esc(x.summary)}</span></div><div class="by">${esc(authors(x))}</div><b><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19 19 3M4 3H19V18"/></svg></b></a>`).join('')}
  <div id="empty" hidden><p>${u.empty}</p><button id="reset">${u.reset}</button></div></section>`)
  const extra=setup.filter(x=>!guideIds.includes(x.id))
  page(guidePath,u.guideTitle+' · '+brand,u.guideIntro,`<article>${back}<small>${u.guideLabel}</small><h1>${u.guideTitle}</h1>
@@ -123,12 +152,12 @@ for(const lang of languages){
  for(const x of items){
  const next=items.find(y=>y!==x&&x.category===y.category)||items.find(y=>y!==x)
  const links=x.sources.map(s=>link(esc(s.url),esc(s.author+' · '+s.title))).join('<br>')
- page(pathOf(x),x.title+' · '+brand,x.summary,`<article>${back}<small>${x.topic} / ${x.minutes} ${u.mins} / ${x.date}</small><h1>${esc(x.title)}</h1><p class="answer" id="answer">${esc(x.summary)}</p><h2 id="method">${u.method}</h2><p>${esc(x.idea)}</p><h2 id="input">${u.input}</h2>${esc(x.input)}
- ${x.category==='setup'?'<p><b>'+u.readonly+'</b></p>':''}<h2 id="steps">${u.steps}</h2><ol>${x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>${copy(x.prompt,u.copy,x.id)}
+ page(pathOf(x),x.title+' · '+brand,x.summary,`<article>${back}<small>${x.story?`<span class="edition">${format(x)}</span> `:""}${x.topic} / ${x.minutes} ${u.mins} / ${x.date}</small><h1>${esc(x.title)}</h1><p class="answer" id="answer">${esc(x.summary)}</p>${x.story?`<a class="skip-case" href="#steps">${u.toPrompt} ↓</a>`+caseBody(x,u):""}<h2 id="method">${u.method}</h2><p>${esc(x.idea)}</p><h2 id="input">${u.input}</h2>${esc(x.input)}
+ ${x.category==='setup'?'<p><b>'+u.readonly+'</b></p>':''}<h2 id="steps">${u.steps}</h2><ol>${x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>${copy(x.prompt,u.copy,x.id)}${x.story?`<h2>${u.example}</h2><p>${inline(x.story.example)}</p>`:""}
  <h2 id="success">${u.success}</h2>${esc(x.success)}<p><b>${u.limit}</b> · ${esc(x.limit)}</p>
- <h2 id="sources">${u.sources}</h2>${links}<p>${u.original}</p><span class="formats">${local('v1/'+x.id+'.json','JSON')} · ${local('v1/'+x.id+'.md','Markdown')}</span>${next?`<hr>${u.next} · ${local(pathOf(next),esc(next.title))}`:''}${x.category==='setup'?guideLink:''}</article>`,x)
+ <h2 id="sources">${u.sources}</h2>${links}<p>${x.experiment?u.measured:u.original}</p><span class="formats">${local('v1/'+x.id+'.json','JSON')} · ${local('v1/'+x.id+'.md','Markdown')}</span>${next?`<hr>${u.next} · ${local(pathOf(next),esc(next.title))}`:''}${x.category==='setup'?guideLink:''}</article>`,x)
  save('v1/'+x.id+'.json',x)
- save('v1/'+x.id+'.md',['# '+x.title,x.date,root+home+pathOf(x),x.summary,'## '+u.method,x.idea,'## '+u.input,x.input,'## '+u.steps,x.steps.map((s,i)=>i+1+'. '+s).join('\n'),'## '+u.prompt,x.prompt,'## '+u.success,x.success,'## '+u.limit,x.limit,'## '+u.sources,...x.sources.map(s=>`- [${s.author} — ${s.title}](${s.url})`)].join('\n\n'))
+ save('v1/'+x.id+'.md',['# '+x.title,x.date,root+home+pathOf(x),x.summary,...(x.story?[caseBody(x,u,true)]:[]),'## '+u.method,x.idea,'## '+u.input,x.input,'## '+u.steps,x.steps.map((s,i)=>i+1+'. '+s).join('\n'),'## '+u.prompt,x.prompt,...(x.story?['## '+u.example,x.story.example]:[]),'## '+u.success,x.success,'## '+u.limit,x.limit,'## '+u.sources,...x.sources.map(s=>`- [${s.author} — ${s.title}](${s.url})`)].join('\n\n'))
  }
  save('v1/index.json',{version:1,language:lang,items:items.map(x=>({...x,href:root+home+pathOf(x)}))})
  save('v1/setup.json',{version:1,language:lang,mode:'read_only',requires:'user_selected_redacted_input',forbidden:['secrets','unapproved_history','network_calls','command_execution','file_changes'],output:['diagnosis','evidence','reversible_change','baseline','retest','stop_condition'],rotation:'floor(unix_seconds / 86400) % items.length',items:setup})

@@ -1,0 +1,169 @@
+{
+  "id": "qwen-context",
+  "date": "2026-12-17",
+  "category": "setup",
+  "minutes": 8,
+  "sources": [
+    {
+      "author": "Qwen Code",
+      "title": "配置 · context.autoCompactThreshold",
+      "url": "https://qwenlm.github.io/qwen-code-docs/zh/users/configuration/settings"
+    },
+    {
+      "author": "Qwen Code",
+      "title": "Settings · context.autoCompactThreshold",
+      "url": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings"
+    },
+    {
+      "author": "QwenLM",
+      "title": "Auto-compaction · PR #4345",
+      "url": "https://github.com/QwenLM/qwen-code/pull/4345"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "¿Por qué Qwen Code ignora mi umbral de compresión?",
+      "summary": "En las versiones descritas por la documentación actual, Qwen Code ignora model.chatCompression.contextPercentageThreshold. El ajuste que lo sustituye, context.autoCompactThreshold, fija un límite superior.",
+      "idea": "Contrastamos el cambio propuesto en el repositorio de Qwen con las guías en inglés y chino. Las dos guías coinciden en la clave vigente. El aviso al arrancar es otro asunto.",
+      "input": "La versión instalada y un extracto anonimizado de los ajustes de compresión. Omite claves de API, rutas y el resto de la configuración.",
+      "steps": [
+        "Localiza qué nombre de ajuste se usa y anota de qué archivo procede.",
+        "Comprueba si la documentación corresponde a tu versión. Si es anterior al cambio, busca las instrucciones de esa versión antes de proponer una migración.",
+        "Comprueba si el valor expresa una fracción y explica qué observación permitiría distinguir una clave obsoleta de una compresión anticipada."
+      ],
+      "prompt": "Trabaja en modo de solo lectura. Usa exclusivamente la versión, los fragmentos de configuración anonimizados y la documentación que te doy. Clasifica cada clave de compresión como vigente, retirada o sin verificar para esta versión. Separa la validez del número de la vigencia de la clave. Explica qué significa el umbral y si se puede inferir el momento de compresión. Si falta la versión, detente y pídela. No leas otros archivos, ejecutes comandos ni edites nada.",
+      "success": "Puedes identificar la clave compatible con tu versión y explicar por qué una compresión anterior al umbral, por sí sola, no demuestra que la configuración haya fallado.",
+      "limit": "Caso ilustrativo basado en documentación. No ejecutamos Qwen Code. La guía actual no basta para diagnosticar una instalación antigua.",
+      "tags": [
+        "Qwen Code",
+        "contexto",
+        "compresión",
+        "configuración",
+        "settings.json"
+      ],
+      "story": {
+        "opening": "Imagina que bajas el umbral de compresión del 85 % al 70 %. En la siguiente sesión, tu agente sigue perdiendo una decisión importante al resumir el historial. ¿Bajarías otra vez el número? Antes de tocarlo, comprueba el nombre del ajuste.",
+        "sections": [
+          {
+            "heading": "Un número razonable en el lugar equivocado",
+            "paragraphs": [
+              "Imagina esta entrada en una nota del equipo. «Usamos `model.chatCompression.contextPercentageThreshold` con valor `0.70` para dejar sitio al resumen». El valor parece razonable. La guía de Qwen marca esa clave como eliminada. Probar `0.60` en el mismo sitio tampoco te diría nada sobre el efecto del umbral.",
+              "La guía indica `context.autoCompactThreshold` y acepta una fracción mayor que cero y como máximo uno. Para expresar el 70 % usarías `0.70`. El valor `70` queda fuera del intervalo."
+            ]
+          },
+          {
+            "heading": "Dos fuentes oficiales y un desacuerdo útil",
+            "paragraphs": [
+              "La propuesta de cambio #4345 describía un aviso al arrancar. La documentación china dice explícitamente que la clave antigua se ignora en silencio. La ausencia de un aviso es una pista demasiado débil para decidir si el ajuste funciona.",
+              "La revisión de código nos cuenta cómo se planteó el cambio. Para auditar una instalación hace falta saber qué versión se ejecuta y consultar la referencia correspondiente. Sin esa información, la respuesta honesta es «pendiente de verificar»."
+            ]
+          },
+          {
+            "heading": "El 70 % tampoco es una cita exacta",
+            "paragraphs": [
+              "Incluso con la clave correcta, el umbral actúa como techo. Una ventana pequeña puede necesitar espacio para elaborar el resumen antes de llegar al 70 %. Si observas una compresión al 65 %, sigues sin saber si Qwen leyó el ajuste.",
+              "Y si la inquietud real era perder una decisión, mide eso. En una sesión de prueba guarda una decisión ficticia con su motivo. Tras el resumen pide al agente que recupere ambos. Registra el resultado por separado del porcentaje."
+            ]
+          }
+        ],
+        "example": "Ejemplo de diagnóstico. «Versión desconocida. El 0.70 es una fracción válida según la guía actual. La clave que lo contiene figura como retirada. Necesito la versión instalada para recomendar un cambio. No puedo atribuir la pérdida de contexto al umbral con estos datos»."
+      }
+    },
+    "en": {
+      "title": "Why is Qwen Code ignoring my compaction threshold?",
+      "summary": "For versions covered by the current docs, Qwen Code ignores model.chatCompression.contextPercentageThreshold. Its replacement, context.autoCompactThreshold, sets an upper bound.",
+      "idea": "We compared the proposed change in the Qwen repository with the English and Chinese guides. Both guides agree on the active key. The startup warning is a different story.",
+      "input": "The installed version and a redacted excerpt of the compaction settings. Leave out API keys, paths and unrelated settings.",
+      "steps": [
+        "Find the name of the setting and note which file it comes from.",
+        "Match the documentation to your version. If it predates the change, check the instructions for that release before proposing a migration.",
+        "Check whether the value is a fraction. Explain what evidence would distinguish a retired key from early compaction."
+      ],
+      "prompt": "Work in read-only mode. Use only the version, redacted settings and documentation I provide. Classify each compaction key as supported, removed or unverified for this release. Assess the numeric value separately from the key. Explain what the threshold means and whether you can infer when compaction will happen. If the version is missing, stop and ask for it. Do not read other files, run commands or edit anything.",
+      "success": "You can identify the supported key for your version and explain why compaction before the threshold alone does not establish a configuration failure.",
+      "limit": "Illustrative case based on documentation. We did not run Qwen Code. The current guide alone cannot diagnose an older installation.",
+      "tags": [
+        "Qwen Code",
+        "context",
+        "compaction",
+        "configuration",
+        "settings.json"
+      ],
+      "story": {
+        "opening": "Imagine lowering your compaction threshold from 85% to 70%. Next session, the agent still drops an important decision when it summarizes the conversation. Would you lower it again? Before changing the number, check the name of the setting.",
+        "sections": [
+          {
+            "heading": "A reasonable number in the wrong place",
+            "paragraphs": [
+              "Picture this line in a team note. “We set `model.chatCompression.contextPercentageThreshold` to `0.70` to leave space for the summary.” The number looks reasonable. The Qwen guide marks the key as removed. Trying `0.60` in the same place would teach you nothing about the threshold.",
+              "The guide specifies `context.autoCompactThreshold` and accepts a fraction greater than zero and at most one. For 70%, use `0.70`. The value `70` falls outside the range."
+            ]
+          },
+          {
+            "heading": "Two official sources disagree on a useful detail",
+            "paragraphs": [
+              "Pull request #4345 described a warning at startup. The Chinese guide explicitly says that the old key is silently ignored. The absence of a warning is weak evidence that a setting works.",
+              "The pull request tells us how the change was proposed. To audit an installation, identify the running version and check the matching reference. Without that information, the honest answer is “unverified”."
+            ]
+          },
+          {
+            "heading": "70% is a ceiling",
+            "paragraphs": [
+              "Even with the right key, a small context window may need room for the summary before it reaches 70%. Seeing compaction at 65% still cannot tell you whether Qwen read the setting.",
+              "If the concern was losing a decision, measure that directly. In a test session, record a fictional decision and its rationale. After compaction, ask the agent to recall both. Record the result separately from the percentage."
+            ]
+          }
+        ],
+        "example": "Example assessment. “Version unknown. The current docs accept the fraction 0.70. They list the key holding it as removed. I need the installed version before recommending a change. The available evidence cannot explain why the agent lost context.”"
+      }
+    },
+    "zh": {
+      "title": "为什么 Qwen Code 忽略了我设定的上下文压缩阈值？",
+      "summary": "当前文档所对应的版本会忽略 model.chatCompression.contextPercentageThreshold。替代它的 context.autoCompactThreshold 设置的是触发上限。",
+      "idea": "我们对照了 Qwen 仓库中的变更提案和中英文指南。两份指南对现行配置项的说明一致，但启动提示的说法值得细看。",
+      "input": "已安装的版本号和脱敏后的压缩配置片段。省略 API 密钥、路径及其他无关设置。",
+      "steps": [
+        "查明配置项名称，并记下它来自哪个文件。",
+        "核实文档是否适用于已安装的版本。如果版本早于此次变更，请先查阅对应版本的说明，再考虑迁移。",
+        "检查数值是否为比例，并说明什么证据可以区分配置项已被移除与压缩提前触发这两种情况。"
+      ],
+      "prompt": "请以只读方式工作。仅使用我提供的版本号、脱敏配置片段和文档。针对这个版本，把每个压缩配置项标为支持、已移除或待核实。分别检查数值是否合法、配置项是否有效。解释阈值的含义，以及能否据此判断压缩时间。如果缺少版本号，请停下来询问。不得读取其他文件、执行命令或编辑任何内容。",
+      "success": "你能找出当前安装版本支持的配置项，并解释为何提前压缩本身不足以证明配置失效。",
+      "limit": "这是根据文档编写的示例。我们没有运行 Qwen Code。仅凭当前指南无法诊断早期版本。",
+      "tags": [
+        "Qwen Code",
+        "上下文",
+        "自动压缩",
+        "配置",
+        "settings.json"
+      ],
+      "story": {
+        "opening": "假设你把自动压缩阈值从 85% 调到 70%。下一次会话中，智能体在总结对话时仍然漏掉了一项重要决定。你会继续调低阈值吗？改数字之前，先看一下配置项的名字。",
+        "sections": [
+          {
+            "heading": "数字看起来正确，位置却错了",
+            "paragraphs": [
+              "假设团队笔记写着“我们把 `model.chatCompression.contextPercentageThreshold` 设为 `0.70`，给生成摘要预留空间”。数值看起来很合理，Qwen 文档却已将这个配置项标为已移除。在同一个位置改成 `0.60` 也无法验证阈值的作用。",
+              "指南指定的新配置项为 `context.autoCompactThreshold`，取值大于零且不超过一。70% 对应 `0.70`，填写 `70` 就超出了范围。"
+            ]
+          },
+          {
+            "heading": "两份官方资料在一个细节上出现分歧",
+            "paragraphs": [
+              "变更提案 #4345 提到启动时会发出警告。中文文档则明确写明旧设置会被静默忽略。不能仅凭没有警告就判断设置生效了。",
+              "变更提案记录了当时的设计。要检查本机配置，还需要知道实际运行的版本，并查阅相应的文档。缺少这些信息时，应标记为“待核实”。"
+            ]
+          },
+          {
+            "heading": "70% 是上限",
+            "paragraphs": [
+              "即便配置项正确，较小的上下文窗口也可能需要在达到 70% 之前为生成摘要预留空间。观察到 65% 时触发压缩，仍然无法据此判断 Qwen 是否读取了设置。",
+              "如果真正担心的是决策丢失，就直接衡量这一点。在测试会话中记下一项虚构的决定及其理由。压缩后让智能体复述两者，把结果与压缩百分比分开记录。"
+            ]
+          }
+        ],
+        "example": "诊断示例。“版本未知。根据当前指南，0.70 是有效比例，但包含该值的配置项已被移除。提出修改建议之前，需要先确认已安装的版本。现有证据不足以把上下文丢失归因于阈值。”"
+      }
+    }
+  }
+}

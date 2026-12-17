@@ -1,0 +1,62 @@
+{
+  "commit": "0576755283d1bb3a07026b2a350c141ecbb39e48220bac8bdd871daafd7524e0",
+  "node": "v24.22.3",
+  "sample": "/es/drills/agent-instructions/",
+  "runs": [
+    {
+      "phase": "baseline",
+      "command": "npm run check",
+      "exitCode": 0,
+      "checks": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0
+      },
+      "canonical": true,
+      "htmlSHA256": "fa119af6aa3350e4f3347af9d702ec93d230396fda1f8a3016e1817b8b8e869a",
+      "generatorSHA256": "c1e30f0339763a9595e2dbd9bef2060cfefa345d9d963c7fdf0f8e98443d5f49"
+    },
+    {
+      "phase": "changed-source-stale-output",
+      "command": "npm test",
+      "exitCode": 0,
+      "checks": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0
+      },
+      "canonical": true,
+      "htmlSHA256": "fa119af6aa3350e4f3347af9d702ec93d230396fda1f8a3016e1817b8b8e869a",
+      "generatorSHA256": "985274310f260db86b0c72b6bd92ac4b760b08acd7c48adc7514363f76a5ce6a"
+    },
+    {
+      "phase": "changed-source-rebuilt",
+      "command": "npm run check",
+      "exitCode": 1,
+      "checks": {
+        "tests": 20,
+        "pass": 19,
+        "fail": 1
+      },
+      "canonical": false,
+      "htmlSHA256": "72cfff61fc104ef5e3e509b3c5055e146d6560107495d9e6c3d45eb74ed8b1a5",
+      "generatorSHA256": "985274310f260db86b0c72b6bd92ac4b760b08acd7c48adc7514363f76a5ce6a",
+      "failedAssertion": [
+        "✖ Discovery excludes offer receipts and lists every canonical once (5.723843ms)"
+      ]
+    },
+    {
+      "phase": "restored",
+      "command": "npm run check",
+      "exitCode": 0,
+      "checks": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0
+      },
+      "canonical": true,
+      "htmlSHA256": "fa119af6aa3350e4f3347af9d702ec93d230396fda1f8a3016e1817b8b8e869a",
+      "generatorSHA256": "c1e30f0339763a9595e2dbd9bef2060cfefa345d9d963c7fdf0f8e98443d5f49"
+    }
+  ]
+}

@@ -432,3 +432,13 @@ article h1 {font-size:clamp(36px,5.2vw,66px);line-height:1.07;letter-spacing:-.0
 .guide-list li{padding:18px 0;border-top:1px solid #ccc;margin:0}
 .guide-list b{display:block}
 article :target{background:#fff1cf}
+.edition,.row .edition{display:inline-block;background:#242521;color:#fff;padding:3px 8px;letter-spacing:.03em;margin:0 6px 4px 0}
+.skip-case{font-size:.87em;display:inline-block;margin-bottom:8px}
+article p code,.evidence code{font: .85em/1.5 monospace;background:#eae8df;padding:.12em .26em;border-radius:4px}
+.evidence{margin:28px 0;padding:0 24px 6px;background:#f1eee5;border-top:3px solid #252520}
+.evidence figcaption{font:600 .82em/1.55 monospace;padding:18px 0 14px}
+.evidence ol{list-style:none;padding:0;margin:0}
+.evidence li{display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:baseline;font-size:.92em;line-height:1.55;border-top:1px solid #c9c7bc;margin:0;padding:16px 0}
+.score{font:600 1.15em monospace;color:#225640}
+.score.miss{color:#aa3212}
+@media(max-width:620px){.evidence{padding:0 14px 4px}.evidence li{grid-template-columns:57px 1fr;gap:8px}.score{font-size:1em}.row h3{overflow-wrap:anywhere}.row span{overflow-wrap:anywhere}.row .edition{font-size:10px}}

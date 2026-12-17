@@ -5,7 +5,9 @@ const sources = [
   ...new Set(catalog.flatMap((x) => x.sources.map((s) => s.url))),
 ];
 const discovery='/.well-known/agent-skills/'
-const routes = [discovery+'index.json',discovery+'agent-drills/SKILL.md','/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
+const evidence = new Map(catalog.filter(x=>x.experiment).flatMap(({experiment:e})=>
+  [e.report,e.script].map(url=>[new URL(url).pathname,e.revision])))
+const routes = [...evidence.keys(),discovery+'index.json',discovery+'agent-drills/SKILL.md','/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
  '','setup-audit/','agents/','labs/','privacy/','labs/batch/','labs/sponsor/','labs/teams/','subscribe/','llms.txt','feed.xml','v1/index.json','v1/setup.json',
  ...catalog.flatMap(x=>['drills/'+x.id+'/','v1/'+x.id+'.json','v1/'+x.id+'.md'])
  ].map(p=>'/'+l+'/'+p))]
@@ -27,7 +29,10 @@ async function inspect(url) {
       if (url.endsWith("/v1/index.json"))
         ok = ok && JSON.parse(text).items.length === catalog.length;
       if (url.endsWith("/v1/setup.json")) ok=ok&&JSON.parse(text).items.length===catalog.filter(x=>x.category==='setup').length;
-      if(url.endsWith(discovery+'index.json')){
+      const revision=evidence.get(new URL(url).pathname)
+      if(revision){
+        ok &&= url.endsWith('.json')? JSON.parse(text).commit===revision : text.includes(revision)
+      } else if(url.endsWith(discovery+'index.json')){
         const entry=JSON.parse(text).skills[0]
         const target = new URL(entry.url,url)
         if(target.href !== root+discovery+'agent-drills/SKILL.md') throw Error('Unexpected artifact')

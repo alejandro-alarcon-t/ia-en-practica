@@ -9,6 +9,7 @@ for(const l of languages){
  const items=catalog(l),u=ui[l],home=read(l+'/index.html')
  const detail=items.map(x=>read(l+'/drills/'+x.id+'/index.html').split('<main>')[1].split('</main>')[0]
  .replace(/<a class="guide-link"[^>]*>.*?<\/a>/g,'')
+ .replace(/<a class="skip-case"[^>]*>.*?<\/a>/g,'')
  .replace(/id="(answer|method|input|steps|sources|success)"/g, 'id="'+x.id+'-$1"')
  .replace('<article>',`<article hidden id="${x.id}">`)
  .replaceAll('id="clip"',`id="clip-${x.id}"`)

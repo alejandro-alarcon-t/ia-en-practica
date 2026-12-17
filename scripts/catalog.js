@@ -5,7 +5,23 @@ export const topics={setup:['Setup','Entorno','工作环境'],agents:['Agents','
 const exact=(obj,keys)=>assert.deepEqual(Object.keys(obj).sort(),[...keys].sort())
 function str(s){assert(typeof s==='string'&&s.trim()&&s.length<=2500&&!/[<>\x00-\x1f]/.test(s))}
 export function validate(x){
- exact(x,['id','date','category','minutes','sources','locales'])
+ const measured=Object.hasOwn(x,'experiment')
+ exact(x,['id','date','category','minutes','sources','locales',...(measured?['experiment']:[])])
+ if(measured){
+  const e=x.experiment
+  exact(e,['revision','report','script','runs'])
+  assert(/^[a-f0-9]{40,64}$/.test(e.revision))
+  const path='https://agentdrills.vercel.app/evidence/'+x.id+'/'
+  assert.equal(e.report,path+'results.json')
+  assert.equal(e.script,path+'reproduce.py')
+  assert(Array.isArray(e.runs)&&e.runs.length>=2)
+  for(const r of e.runs){
+   exact(r,['command','passed','total','canonical'])
+   str(r.command)
+   assert(Number.isInteger(r.passed)&&Number.isInteger(r.total)&&r.passed>=0&&r.passed<=r.total&&r.total>0)
+   assert.equal(typeof r.canonical,'boolean')
+  }
+ }
  str(x.id);assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.id)&&!['index','setup'].includes(x.id))
  assert(new Date(x.date).toISOString().slice(0,10)===x.date)
  assert(Number.isInteger(x.minutes)&&x.minutes>0&&x.minutes<=60)
@@ -16,7 +32,26 @@ export function validate(x){
  for(const lang of languages){
  const t=x.locales[lang]
  const keys=['title','summary','input','idea','prompt','success','limit']
- exact(t,[...keys,'steps','tags']);keys.forEach(k=>str(t[k]))
+ const long=Object.hasOwn(x.locales.en,'story')
+ exact(t,[...keys,'steps','tags',...(long?['story']:[])]);keys.forEach(k=>str(t[k]))
+ if(measured)assert(long)
+ if(long){
+  const s=t.story
+  exact(s,['opening','sections','example',...(measured?['notes']:[])])
+  const prose=value=>{str(value);if(lang==='zh')assert(/\p{Script=Han}/u.test(value))}
+  prose(s.opening);prose(s.example)
+  assert(Array.isArray(s.sections)&&s.sections.length>=2)
+  assert.equal(s.sections.length,x.locales.en.story.sections.length)
+  for(const section of s.sections){
+   exact(section,['heading','paragraphs']);prose(section.heading)
+   assert(Array.isArray(section.paragraphs)&&section.paragraphs.length)
+   section.paragraphs.forEach(prose)
+  }
+  if(measured){
+   assert(Array.isArray(s.notes)&&s.notes.length===x.experiment.runs.length)
+   s.notes.forEach(prose)
+  }
+ }
  for(const list of [t.steps,t.tags]){assert(Array.isArray(list)&&list.length);list.forEach(str)}
  assert(t.steps.length===x.locales.en.steps.length)
  if(x.category==='setup')assert(({en:/read.only/i,es:/solo lectura/i,zh:/只读/})[lang].test(t.prompt))
@@ -29,7 +64,7 @@ const folder=new URL('../content/',import.meta.url)
 export const records=readdirSync(folder).filter(n=>n.endsWith('.json')).map(n=>{
  const x=validate(JSON.parse(readFileSync(new URL(n,folder),'utf8')))
  assert.equal(n,x.id+'.json');return x
-}).sort((a,b)=>b.date.localeCompare(a.date)||Number(b.category==='setup')-Number(a.category==='setup')||Number(b.id==='skill-audit')-Number(a.id==='skill-audit')||a.id.localeCompare(b.id))
+}).sort((a,b)=>b.date.localeCompare(a.date)||Number(!!b.experiment)-Number(!!a.experiment)||Number(!!b.locales.en.story)-Number(!!a.locales.en.story)||Number(b.category==='setup')-Number(a.category==='setup')||Number(b.id==='skill-audit')-Number(a.id==='skill-audit')||a.id.localeCompare(b.id))
 export function catalog(lang='en'){
  assert(languages.includes(lang))
  return records.map(({locales,...base})=>({...base,language:lang,topic:topics[base.category][languages.indexOf(lang)],...locales[lang]}))

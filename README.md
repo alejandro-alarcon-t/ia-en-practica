@@ -84,3 +84,14 @@ npx skills add https://agentdrills.vercel.app --skill agent-drills
 **ES** · Revisa la skill de solo lectura antes de instalarla. Cada domingo a las 04:17 UTC, GitHub Actions recoge una muestra de enlaces públicos de Hacker News con una versión fija de last30days y cambios recientes del repositorio de skills de Matt Pocock desde GitHub. Para ejecutarlo en local usa `python3 scripts/radar.py` con Python 3.12 o superior. Funciona sin claves ni sesiones. La cola de revisión solo guarda fechas y enlaces. Nunca publica artículos.
 
 **中文** · 安装前请检查只读技能。每周日 04:17 UTC，GitHub Actions 使用固定版本的 last30days 从 Hacker News 收集部分公开链接，并通过 GitHub 获取 Matt Pocock 技能仓库的近期提交。可使用 Python 3.12 或更高版本在本地运行 `python3 scripts/radar.py`。无需密钥或浏览器会话。审核队列仅保留日期和链接，不会发布文章。
+
+## Cases · Casos · 案例
+
+- [Experiment](https://agentdrills.vercel.app/en/drills/stale-build/) · [Experimento](https://agentdrills.vercel.app/es/drills/stale-build/) · [实验](https://agentdrills.vercel.app/zh/drills/stale-build/)
+- [Qwen Code · English](https://agentdrills.vercel.app/en/drills/qwen-context/) · [Español](https://agentdrills.vercel.app/es/drills/qwen-context/) · [简体中文](https://agentdrills.vercel.app/zh/drills/qwen-context/)
+
+**EN** · Choose the format to fit the evidence. Follow content/qwen-context.json for a documented case. Include a decision, a worked example, an exception and a way to test it. Label illustrative material. Only publish measured results with a traceable run and a reviewed reproduction procedure.
+
+**ES** · Elige el formato según la evidencia. Para un caso documentado, sigue content/qwen-context.json. Incluye una decisión, un ejemplo resuelto, una excepción y una comprobación. Identifica los ejemplos ficticios. Publica mediciones solo si existe un registro verificable y un procedimiento de reproducción revisado.
+
+**中文** · 根据证据选择形式。编写有文档依据的案例时参考 content/qwen-context.json，包含决策、具体示例、例外情况和验证方法。注明虚构场景。只有在具备可验证的记录和已审核的复现步骤时，才能发布实测结果。

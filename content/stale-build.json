@@ -1,0 +1,235 @@
+{
+  "id": "stale-build",
+  "date": "2026-12-17",
+  "category": "evaluation",
+  "minutes": 10,
+  "sources": [
+    {
+      "author": "Lauren Tan",
+      "title": "All Code Is Slop (Except Mine)",
+      "url": "https://ai.engineer/code/2026/talks/lauren-tan#section-2"
+    },
+    {
+      "author": "Agent Drills",
+      "title": "scripts/build.js · 0576755",
+      "url": "https://github.com/alejandro-alarcon-t/ia-en-practica/blob/0576755283d1bb3a07026b2a350c141ecbb39e48220bac8bdd871daafd7524e0/scripts/build.js#L99"
+    },
+    {
+      "author": "Agent Drills",
+      "title": "test/search.test.js · 0576755",
+      "url": "https://github.com/alejandro-alarcon-t/ia-en-practica/blob/0576755283d1bb3a07026b2a350c141ecbb39e48220bac8bdd871daafd7524e0/test/search.test.js#L20"
+    },
+    {
+      "author": "Agent Drills",
+      "title": "Validate drills · 0576755",
+      "url": "https://github.com/alejandro-alarcon-t/ia-en-practica/blob/0576755283d1bb3a07026b2a350c141ecbb39e48220bac8bdd871daafd7524e0/.github/workflows/check.yml"
+    }
+  ],
+  "experiment": {
+    "revision": "0576755283d1bb3a07026b2a350c141ecbb39e48220bac8bdd871daafd7524e0",
+    "report": "https://agentdrills.vercel.app/evidence/stale-build/results.json",
+    "script": "https://agentdrills.vercel.app/evidence/stale-build/reproduce.py",
+    "runs": [
+      {
+        "command": "npm run check",
+        "passed": 20,
+        "total": 20,
+        "canonical": true
+      },
+      {
+        "command": "npm test",
+        "passed": 20,
+        "total": 20,
+        "canonical": true
+      },
+      {
+        "command": "npm run check",
+        "passed": 19,
+        "total": 20,
+        "canonical": false
+      },
+      {
+        "command": "npm run check",
+        "passed": 20,
+        "total": 20,
+        "canonical": true
+      }
+    ]
+  },
+  "locales": {
+    "en": {
+      "title": "How did all 20 tests pass after we broke the site?",
+      "summary": "The test read HTML from an earlier build. We changed the generator and all 20 tests passed. Rebuilding the pages made the exact check we expected fail.",
+      "input": "Your agent’s last change, its test and the corresponding run log. Redacted excerpts are enough.",
+      "idea": "In her talk, Lauren Tan suggests moving repeated corrections to a place where the system can enforce them. The experiment is ours. Her idea helped us decide where to intervene.",
+      "steps": [
+        "Identify the file or output the test inspected.",
+        "Trace the path from the edit to that output. Verify the timing of any intermediate step."
+      ],
+      "prompt": "Audit the latest claim that a change works. Use only authorized files and logs in read-only mode. Pick one requirement. Identify the changed file, the output the test read and the step connecting them. Cite evidence that this step ran after the change. If missing, mark the requirement unverified and propose the smallest check. Do not execute commands or edit files.",
+      "success": "The agent can show that it tested the modified version or identify the missing link.",
+      "limit": "If the test imports the function you just edited directly, a rebuild might only waste time. The useful question is whether your change could have made the test fail when it ran.",
+      "tags": [
+        "npm test",
+        "build",
+        "CI",
+        "canonical",
+        "HTML",
+        "stale output"
+      ],
+      "story": {
+        "opening": "We deleted the line that tells search engines which URL is canonical for each page. The terminal printed exactly what any agent would love to show you. All green. Before inspecting the test itself, we had a more useful question. Which version of the page did it just open?",
+        "sections": [
+          {
+            "heading": "The clue was a directory",
+            "paragraphs": [
+              "We keep generated pages in `dist/`. Opening one is like opening a PDF. You can edit the manuscript a hundred times and still be reading the same PDF until you export it again.",
+              "We ran four checks in an isolated copy. The generator stayed exactly the same between the second and third checks."
+            ]
+          },
+          {
+            "heading": "One question to ask your agent",
+            "paragraphs": [
+              "We repeated the experiment in another clean copy. In both runs, the SHA-256 hash of the AGENTS.md drill’s HTML was identical in steps 1 and 2. The generator’s hash had already changed. That explains why the second check passed with a broken generator.",
+              "Which file did you just test, and what generated it after your last edit?",
+              "“I ran all 20 tests” can be true and still leave that question unanswered. The missing evidence connects the change to the thing being measured.",
+              "Our GitHub Actions workflow already builds the site before testing. An agent working locally could stop early. Here is the instruction we would add for this project.",
+              "“After editing the generator, run `npm run check`. Before closing the task, name the freshly built page you checked and explain what would have failed on the previous version.”"
+            ]
+          },
+          {
+            "heading": "What we changed in Agent Drills",
+            "paragraphs": [
+              "In this release we made npm test rebuild the site before testing. GitHub Actions already did this via npm run check. Reproducing the original failure requires revision 0576755.",
+              "We repeated the same deletion in a fresh copy after the fix. This time npm test failed on the missing canonical tag. Run the script below to reproduce the original behavior.",
+              "Review the script first. With Python 3.12+, Node 24, npm and a Git checkout containing the cited revision, run `python3 reproduce.py /path/to/repository`. The script works in a temporary copy."
+            ]
+          }
+        ],
+        "example": "A useful reply might be “The test read a page in dist/. I can see the template change, but the log shows no later build. Checking the regenerated page is still pending.”",
+        "notes": [
+          "We ran `npm run check` on the original code. It built the site. The tag was present.",
+          "We removed the tag from the template and ran `npm test`. The file the test opened still had the tag.",
+          "We ran `npm run check`. It rebuilt the site. The canonical link check failed.",
+          "We restored the line and repeated the full check."
+        ]
+      }
+    },
+    "es": {
+      "title": "¿Cómo pasaron las 20 pruebas si habíamos roto la web?",
+      "summary": "El test leía HTML de una compilación anterior. Cambiamos el generador y las 20 pruebas pasaron. Al regenerar las páginas falló justo la que buscábamos.",
+      "input": "El último cambio de tu agente, la prueba que lo respalda y el registro de la ejecución. Basta con fragmentos anonimizados.",
+      "idea": "En su charla, Lauren Tan propone llevar las correcciones repetidas al lugar donde el sistema pueda hacerlas cumplir. La prueba que acabas de leer es nuestra. La idea de Tan nos ayudó a decidir dónde intervenir.",
+      "steps": [
+        "Identifica qué archivo o resultado consultó la prueba.",
+        "Sigue el recorrido desde tu cambio hasta ese resultado. Si hay un paso intermedio, comprueba cuándo ocurrió."
+      ],
+      "prompt": "Audita en modo de solo lectura la última afirmación de que un cambio funciona. Usa solo los archivos y registros que te autorice. Para un requisito concreto, identifica el archivo modificado, el resultado que leyó la prueba y el paso que conecta ambos. Cita la evidencia de que ese paso ocurrió después del cambio. Si falta, marca el requisito como pendiente y propone la comprobación mínima. No ejecutes comandos ni edites archivos.",
+      "success": "El agente puede demostrar que probó la versión modificada o identificar el eslabón que falta.",
+      "limit": "Si tu prueba importa directamente la función que acabas de modificar, quizá no haya nada que reconstruir. Ahí pedir una compilación completa solo añade espera. Lo que importa es si el cambio que querías verificar podía hacer fallar esa prueba en el momento en que se ejecutó.",
+      "tags": [
+        "npm test",
+        "build",
+        "CI",
+        "canonical",
+        "HTML",
+        "compilación"
+      ],
+      "story": {
+        "opening": "Borramos la línea que indica a los buscadores la URL principal de cada página. En la terminal apareció el mensaje que cualquier agente estaría encantado de enseñarte. Todo verde. Antes de revisar la prueba, había una pregunta más útil. ¿Qué versión de la página acababa de abrir?",
+        "sections": [
+          {
+            "heading": "La pista estaba en una sola carpeta",
+            "paragraphs": [
+              "El proyecto guarda las páginas generadas en `dist/`. La prueba abre esos archivos igual que tú abrirías un PDF. Puedes cambiar el manuscrito cien veces y seguir leyendo el mismo PDF hasta que vuelvas a exportarlo.",
+              "En una copia aislada hicimos cuatro comprobaciones. Entre la segunda y la tercera no tocamos una sola línea del generador."
+            ]
+          },
+          {
+            "heading": "La pregunta que le haría al agente",
+            "paragraphs": [
+              "Lo repetimos en otra copia limpia. En ambas, la huella SHA-256 del HTML de la ficha sobre AGENTS.md era idéntica en los pasos 1 y 2. La del generador ya había cambiado. Eso explica por qué la segunda prueba pasó incluso con el generador roto.",
+              "¿Qué archivo acabas de comprobar y qué lo generó después de tu último cambio?",
+              "Un agente que conteste «ejecuté las 20 pruebas» puede estar diciendo la verdad y dejar esa pregunta sin responder. El dato que faltaba era la relación entre el cambio y lo que se midió.",
+              "En Agent Drills, GitHub Actions ya exige construir antes de probar. El hueco está en la comprobación local que un agente podría dar por suficiente. Para este proyecto propondríamos una instrucción concreta en la guía del agente.",
+              "“Si cambias el generador, valida con `npm run check`. Para cerrar la tarea, indica qué página recién generada comprobaste y qué habría fallado con la versión anterior.”"
+            ]
+          },
+          {
+            "heading": "Qué cambiamos en Agent Drills",
+            "paragraphs": [
+              "En esta versión hicimos que npm test reconstruya la web antes de ejecutar las pruebas. GitHub Actions ya lo hacía mediante npm run check. Repetir el fallo del artículo requiere la revisión 0576755.",
+              "Tras la corrección, repetimos el mismo borrado en otra copia limpia. Esta vez npm test falló al detectar la etiqueta ausente. El script de abajo reproduce el comportamiento original.",
+              "Revisa el script antes de usarlo. Con Python 3.12 o posterior, Node 24, npm y una copia de Git que incluya el commit indicado, ejecuta `python3 reproduce.py /ruta/al/repositorio`. El script trabaja en una copia temporal."
+            ]
+          }
+        ],
+        "example": "Una buena respuesta podría ser «La prueba leyó una página de dist/. Veo cuándo cambió la plantilla, pero el registro no muestra una compilación posterior. Queda pendiente comprobar la página regenerada».",
+        "notes": [
+          "Con el código original ejecutamos `npm run check`. Se generó la web y la etiqueta estaba presente.",
+          "Eliminamos la etiqueta de la plantilla y ejecutamos `npm test`. La página que abrió la prueba seguía teniendo la etiqueta.",
+          "Ejecutamos `npm run check`. Esta vez se regeneró la página. Falló exactamente la comprobación que buscábamos.",
+          "Restauramos la línea y repetimos la comprobación completa."
+        ]
+      }
+    },
+    "zh": {
+      "title": "网站被我们改坏了，为什么 20 项测试依然全部通过？",
+      "summary": "测试读到的是上一次构建的 HTML。修改生成器后，20 项测试全部通过。重新生成网页后，检查规范链接的测试才失败。",
+      "input": "提供智能体最近一次改动、相应的测试和执行日志。匿名片段即可。",
+      "idea": "Lauren Tan 在演讲中建议把反复出现的人工纠正转化为系统能够执行的约束。实验由我们设计，她的观点帮助我们判断应该改进哪个环节。",
+      "steps": [
+        "确定测试实际读取的文件或结果。",
+        "追踪从修改到产物的过程。若有中间步骤，核对它执行的时间。"
+      ],
+      "prompt": "以只读方式审核最近一次声称改动有效的结论。只使用我授权的文件和日志。选一项具体需求，找出修改过的文件、测试读取的产物和连接两者的步骤。引用证据说明该步骤是在修改后执行的。如果缺少证据，将该需求标记为待验证，并提出最小的检查方法。不要执行命令或编辑文件。",
+      "success": "智能体能证明测试覆盖了修改后的版本，或明确指出缺少哪一步证据。",
+      "limit": "如果测试直接导入刚修改的函数，重新构建整个项目可能只会浪费时间。关键在于，测试运行的那个时刻，你的改动能否让它失败。",
+      "tags": [
+        "npm test",
+        "build",
+        "CI",
+        "canonical",
+        "HTML",
+        "构建"
+      ],
+      "story": {
+        "opening": "我们删掉了告诉搜索引擎每个页面规范网址的那行代码。终端显示了智能体最希望交给你的结果。全部通过。在检查测试代码之前，有一个更值得问的问题。测试刚才打开的是哪个版本的页面？",
+        "sections": [
+          {
+            "heading": "线索藏在一个目录里",
+            "paragraphs": [
+              "生成的网页存放在 `dist/`。读取这些文件就像打开一份 PDF。即使原稿改了一百次，只要没有重新导出，读到的仍然是原来那份 PDF。",
+              "我们在隔离副本里做了四次检查。第二次和第三次之间，生成器一行也没改。"
+            ]
+          },
+          {
+            "heading": "我会问智能体一个问题",
+            "paragraphs": [
+              "我们又用一个干净的副本重复了实验。两轮实验中，关于 AGENTS.md 的练习页面在第一步和第二步的 HTML 文件 SHA-256 值完全相同，而生成器的哈希值已经改变。这就解释了为什么生成器出了问题，第二步的测试仍能通过。",
+              "你刚才检查的是哪个文件？最后一次修改之后，哪一步重新生成了它？",
+              "智能体可以如实回答“我跑完了全部 20 项测试”，却依然没有回答这个问题。还需要证据，把这次修改和实际检查的对象联系起来。",
+              "我们的 GitHub Actions 工作流 已经在测试前构建网站。智能体在本地验证时，却可能提前结束任务。针对这个项目，我们建议在智能体指南中加入下面的要求。",
+              "“修改生成器后，运行 `npm run check`。结束任务前，说明检查了哪个刚生成的页面，以及在修复之前哪项检查会失败。”"
+            ]
+          },
+          {
+            "heading": "我们如何改进 Agent Drills",
+            "paragraphs": [
+              "从这个版本起，npm test 会在测试前重新构建网站。GitHub Actions 之前已通过 npm run check 完成这个步骤。要复现文中的问题，请使用提交 0576755。",
+              "修复后，我们在一份新副本中再次删除了同一行。这一次，npm test 因缺少规范链接标签而失败。下面的脚本可以复现修复前的行为。",
+              "先检查脚本。准备 Python 3.12 或更高版本、Node 24、npm 和包含该提交的 Git 仓库，然后运行 `python3 reproduce.py /path/to/repository`。脚本只在临时副本中操作。"
+            ]
+          }
+        ],
+        "example": "有效的回答可能是“测试读取了 dist/ 里的页面。可以看到模板的修改，但日志没有显示之后有过构建。仍需检查重新生成的页面。”",
+        "notes": [
+          "对原始代码运行 `npm run check`。网站构建完成，标签存在。",
+          "从模板删除标签，运行 `npm test`。测试打开的文件中依然有这个标签。",
+          "运行 `npm run check`，网站重新构建。检查规范链接的那项测试失败了。",
+          "恢复删除的那行代码，再次运行完整检查。"
+        ]
+      }
+    }
+  }
+}

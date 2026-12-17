@@ -74,3 +74,42 @@ test('Skill discovery v0.2, matching digest and public examples',async()=>{
    }
  }
 })
+test('Published experiment agrees with the archived run',()=>{
+ const evidence=JSON.parse(read('evidence/stale-build/results.json'))
+ const drill=catalog().find(x=>x.id==='stale-build')
+ assert.equal(drill.experiment.revision,evidence.commit)
+ assert(read('evidence/stale-build/reproduce.py').includes(evidence.commit))
+ assert.deepEqual(drill.experiment.runs,evidence.runs.map(r=>({
+  command:r.command,passed:r.checks.pass,total:r.checks.tests,canonical:r.canonical
+ })))
+ const [first,stale,clean,restored]=evidence.runs
+ assert.equal(first.htmlSHA256,stale.htmlSHA256)
+ assert.equal(stale.generatorSHA256,clean.generatorSHA256)
+ assert.notEqual(stale.htmlSHA256,clean.htmlSHA256)
+ assert.equal(first.htmlSHA256,restored.htmlSHA256)
+ assert.deepEqual(evidence.runs.map(r=>r.checks.fail),[0,0,1,0])
+})
+test('Case studies have matching sections, examples and evidence in all formats',async()=>{
+ const {records,validate}=await import('../scripts/catalog.js')
+ const broken=structuredClone(records.find(x=>x.id==='stale-build'))
+ broken.locales.zh.story.notes.pop()
+ assert.throws(()=>validate(broken))
+ for(const l of languages){
+   const stories=catalog(l).filter(x=>x.story)
+   assert(stories.length>=2)
+   for(const x of stories){
+     const html=read(l+'/drills/'+x.id+'/index.html')
+     const markdown=read(l+'/v1/'+x.id+'.md')
+     assert(html.includes('href="#steps"'))
+     for(const s of x.story.sections){
+        assert(html.includes(s.heading.replaceAll('&','&amp;').replaceAll('"','&quot;')))
+        assert(markdown.includes(s.heading))
+     }
+     assert(markdown.includes(x.story.example))
+     if(x.experiment) {
+       assert(html.includes('19/20')&&markdown.includes(x.experiment.report))
+       assert(html.includes(x.experiment.script))
+     }
+   }
+ }
+})
