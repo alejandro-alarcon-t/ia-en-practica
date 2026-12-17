@@ -1,0 +1,34 @@
+name: Boletín individual
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        required: true
+        type: string
+      send:
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      ITEM: ${{ inputs.experiment }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm run check
+      - run: node scripts/notify.js "$ITEM"
+      - if: inputs.send
+        run: node scripts/notify.js "$ITEM" --send
+        env:
+          DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
