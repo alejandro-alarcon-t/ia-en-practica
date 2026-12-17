@@ -132,20 +132,20 @@ for(const lang of languages){
  const switcher=languages.map(l=>`<a lang="${tag(l)}" hreflang="${tag(l)}" ${l===lang?'aria-current="page"':''} href="${href(l,path)}">${names[l]}</a>`).join('')
  save(path+'index.html',`<!doctype html><html lang="${tag(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}">${meta}<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" href="${home}feed.xml"><link rel="canonical" href="${canonical}">${alternate}<link rel="alternate" hreflang="x-default" href="${root+href('en',path)}"><script defer src="/app.js"></script><script defer src="/_vercel/insights/script.js"></script></head><body data-lang="${lang}" data-copy-ok="${u.copied}" data-copy-error="${u.manual}">
  <header><a class="brand" href="${home}"><img src="/mark.svg" width="36" alt="">${brand}</a>
- <nav>${local('#library',u.library)}${local('checkup/',c.nav)}${local('agents/',u.agents)}${local('labs/',u.plans)}<a class="rss" href="${home}subscribe/">${u.subscribe}</a></nav><div class="langs">${switcher}</div></header>
- <main>${body}</main><footer><b>${brand}</b>${local('benchmark/','Benchmark')}${local('changes/',u.updates)}${local('privacy/',u.privacy)}${local('llms.txt','llms.txt')}${local('v1/index.json','JSON')}${local('feed.xml','RSS')}</footer></body></html>`)
+ <nav>${local('#library',u.library)}${local('checkup/',c.nav)}${local('agents/',u.agents)}<a class="rss" href="${home}subscribe/">${u.subscribe}</a></nav><div class="langs">${switcher}</div></header>
+ <main>${body}</main><footer><b>${brand}</b>${local('labs/',u.plans)}${local('benchmark/','Benchmark')}${local('changes/',u.updates)}${local('privacy/',u.privacy)}${local('llms.txt','llms.txt')}${local('v1/index.json','JSON')}${local('feed.xml','RSS')}</footer></body></html>`)
  }
  const back=`<a class="back" href="${home}#library">${u.back}</a>`
  const copy=(text,label,id)=>`<aside><button data-copy="#clip" data-item="${id}">${label}</button><pre id="clip">${esc(text)}</pre></aside>`
  const setup=items.filter(x=>x.category==='setup')
  const guideLink=`<a class="guide-link" href="${home+guidePath}">${u.guideLabel} →</a>`
  const topics=[...new Set(items.map(x=>x.topic))]
- page('',heading,u.desc,`<section class="hero"><div><small><i></i> ${u.field}</small><h1>${u.hero}</h1><p>${u.desc}</p><a class="check-link" href="${home}checkup/">${c.cta} →</a><a class="today" href="${home+pathOf(setup[0])}" id="today" data-label="${u.today}">${u.today} · ${esc(setup[0].title)}</a>${guideLink}</div><img src="/orbit.svg" alt=""></section>
+ page('',heading,u.desc,`<section class="hero"><div><small><i></i> ${u.field}</small><h1>${u.hero}</h1><p>${u.desc}</p><ul class="entry-points">${['agent-instructions','skill-audit','verification-map'].map((id,i)=>'<li>'+local(pathOf({id}),u.starts[i]+' →')+'</li>').join('')}</ul></div><img src="/orbit.svg" alt=""></section>
  <section id="library"><div class="bar"><h2>${u.drills} <sup id="count" aria-live="polite">${String(items.length).padStart(2,'0')}</sup></h2>
  <label><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="${u.search}" placeholder="${u.search}"></label></div>
  <div class="filters">${['',...topics].map(t=>`<button data-filter="${esc(t)}" aria-pressed="${!t}">${esc(t||u.all)}</button>`).join('')}</div>
  ${items.map((x,i)=>`<a href="${home+pathOf(x)}" class="row" data-category="${x.category}" data-topic="${esc(x.topic)}" data-words="${esc([x.id,x.title,x.summary,x.topic,authors(x),...languages.flatMap(l=>catalog(l)[i].tags)].join(' '))}">${art(i)}<div><small>${x.story?`<span class="edition">${format(x)}</span> `:""}${esc(x.topic)} &nbsp; / &nbsp; ${x.minutes} ${u.mins}</small><h3>${esc(x.title)}</h3><span>${esc(x.summary)}</span></div><div class="by">${esc(authors(x))}</div><b><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19 19 3M4 3H19V18"/></svg></b></a>`).join('')}
- <div id="empty" hidden><p>${u.empty}</p><button id="reset">${u.reset}</button></div></section>`)
+ ${guideLink}<div id="empty" hidden><p>${u.empty}</p><button id="reset">${u.reset}</button></div></section>`)
  const index=lineage(items,root+home)
  save('v1/sources.json',{language:lang,...index})
  save('v1/checkup.json',questionnaire(lang))
@@ -166,14 +166,15 @@ for(const lang of languages){
  <h2 id="example">${u.exampleAudit}</h2><p>${u.exampleBody}</p>
  <h2 id="baseline">${u.measure}</h2><p>${u.baseline}</p>
  ${extra.length?`<h2>${u.more}</h2>${extra.map(x=>local(pathOf(x),esc(x.title))).join('<br>')}`:''}
- <hr>${local('agents/',u.agents)} · ${local('v1/setup.json','JSON')}</article>`)
+ <p>${local('labs/',u.survey+' →')}</p><hr>${local('agents/',u.agents)} · ${local('v1/setup.json','JSON')}</article>`)
  for(const x of items){
- const next=items.find(y=>y!==x&&x.category===y.category)||items.find(y=>y!==x)
+ const follow={'agent-instructions':'enforce-rules','skill-audit':'agent-instructions','verification-map':'stale-build'}
+ const next=items.find(y=>y.id===follow[x.id])||items.find(y=>y!==x&&x.category===y.category)||items.find(y=>y!==x)
  const links=x.sources.map(s=>link(esc(s.url),esc(s.author+' · '+s.title))).join('<br>')
  page(pathOf(x),x.title+' · '+brand,x.summary,`<article>${back}<small>${x.story?`<span class="edition">${format(x)}</span> `:""}${x.topic} / ${x.minutes} ${u.mins} / ${x.date}</small><h1>${esc(x.title)}</h1><p class="answer" id="answer">${esc(x.summary)}</p>${x.story?`<a class="skip-case" href="#steps">${u.toPrompt} ↓</a>`+caseBody(x,u):""}<h2 id="method">${u.method}</h2><p>${esc(x.idea)}</p><h2 id="input">${u.input}</h2>${esc(x.input)}
  ${x.category==='setup'?'<p><b>'+u.readonly+'</b></p>':''}<h2 id="steps">${u.steps}</h2><ol>${x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>${copy(x.prompt,u.copy,x.id)}${x.story?`<h2>${u.example}</h2><p>${inline(x.story.example)}</p>`:""}
  <h2 id="success">${u.success}</h2>${esc(x.success)}<p><b>${u.limit}</b> · ${esc(x.limit)}</p>
- ${x.updates?`<h2>${local("changes/",u.updates)}</h2>`+x.updates.map(e=>`<p><small>${e.date}</small> · ${esc(e.text)} ${link(esc(e.source),"↗")}</p>`).join(""):""}${['stale-build','verification-map'].includes(x.id)?'<p class="bench-link">'+local('benchmark/','Agent Benchmark · '+bench.title+' →')+'</p>':''}<h2 id="sources">${u.sources}</h2>${links}<p>${x.experiment?u.measured:u.original}</p><span class="formats">${local('v1/'+x.id+'.json','JSON')} · ${local('v1/'+x.id+'.md','Markdown')}</span>${next?`<hr>${u.next} · ${local(pathOf(next),esc(next.title))}`:''}${x.category==='setup'?guideLink:''}</article>`,x)
+ ${x.updates?`<h2>${local("changes/",u.updates)}</h2>`+x.updates.map(e=>`<p><small>${e.date}</small> · ${esc(e.text)} ${link(esc(e.source),"↗")}</p>`).join(""):""}<h2 id="sources">${u.sources}</h2>${links}<p>${x.experiment?u.measured:u.original}</p><span class="formats">${local('v1/'+x.id+'.json','JSON')} · ${local('v1/'+x.id+'.md','Markdown')}</span>${next?`<hr>${u.next} · ${local(pathOf(next),esc(next.title))}`:''}${x.category==='setup'?guideLink:''}</article>`,x)
  save('v1/'+x.id+'.json',x)
  save('v1/'+x.id+'.md',['# '+x.title,x.date,root+home+pathOf(x),x.summary,...(x.story?[caseBody(x,u,true)]:[]),'## '+u.method,x.idea,'## '+u.input,x.input,'## '+u.steps,x.steps.map((s,i)=>i+1+'. '+s).join('\n'),'## '+u.prompt,x.prompt,...(x.story?['## '+u.example,x.story.example]:[]),'## '+u.success,x.success,'## '+u.limit,x.limit,...(x.updates?['## '+u.updates,...x.updates.map(e=>e.date+' · '+e.text+' '+e.source)]:[]),'## '+u.sources,...x.sources.map(s=>`- [${s.author} — ${s.title}](${s.url})`)].join('\n\n'))
  }
@@ -187,7 +188,7 @@ for(const lang of languages){
  for (const [id,price,term] of offers) {
  page('labs/'+id+'/',u[id]+' · '+brand,u[id+'Desc'],`<article>${back}<small>${u.plans}</small><h1>${u[id]}</h1><p>${u[id+'Desc']}</p><strong>${price} / ${u[term]}</strong><p id="receipt" data-offer="${id}" hidden>${u.thanks}</p><p>${u.intro}</p><h2>${u.example}</h2>${local(pathOf(items.find(x=>x.id===({teams:'skill-audit',batch:'model-evals',sponsor:'daily-routines'})[id])),u.steps)}<hr>${local('labs/',u.plans)}</article>`)
  }
- page('labs/',u.plans+' · '+brand,u.intro,`<article>${back}<small>${u.plans}</small><h1>${u.labtitle}</h1><p>${u.intro}</p>${offers.map(([id,price,term])=>`<section class="offer"><h2>${u[id]}</h2><strong>${price} / ${u[term]}</strong><p>${u[id+'Desc']}</p><button data-vote="${id}" data-ok="${u.thanks}" data-error="${u.decline}">${u.vote}</button><p role="status"></p></section>`).join('')}</article>`)
+ page('labs/',u.plans+' · '+brand,u.intro,`<article>${back}<small>${u.plans}</small><h1>${u.labtitle}</h1><p>${u.intro}</p>${offers.filter(([id])=>id==='teams').map(([id,price,term])=>`<section class="offer"><h2>${u[id]}</h2><strong>${price} / ${u[term]}</strong><p>${u[id+'Desc']}</p><button data-vote="${id}" data-ok="${u.thanks}" data-error="${u.decline}">${u.vote}</button><p role="status"></p></section>`).join('')}</article>`)
  save('feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${heading}</title><link>${root+home}</link><description>${u.desc}</description><language>${tag(lang)}</language>${items.map(x=>`<item><title>${esc(x.title)}</title><link>${root+home+pathOf(x)}</link><guid isPermaLink="false">agentdrills:${lang}:${x.id}</guid><pubDate>${new Date(x.date).toUTCString()}</pubDate><description>${esc(x.summary)}</description></item>`).join('')}</channel></rss>`)
 }
 put('index.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/en/"><title>Agent Drills</title><a href="/en/">English</a> · <a href="/es/">Español</a> · <a href="/zh/">中文</a></html>')

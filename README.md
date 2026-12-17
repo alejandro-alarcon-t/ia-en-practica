@@ -1,5 +1,15 @@
 # Agent Drills
 
+**Troubleshooting guides for Codex and Claude Code** · [Español](#español) · [简体中文](#简体中文)
+
+Start with the mistake you keep correcting. Each guide includes a prompt and a way to check the fix.
+
+| English | Español | 简体中文 |
+|---|---|---|
+| [Codex ignores AGENTS.md](https://agentdrills.vercel.app/en/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [Codex ignora AGENTS.md](https://agentdrills.vercel.app/es/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [Codex 忽略 AGENTS.md](https://agentdrills.vercel.app/zh/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
+| [Is my agent using its skills?](https://agentdrills.vercel.app/en/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [¿Usa el agente sus skills?](https://agentdrills.vercel.app/es/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [智能体用到了哪些技能？](https://agentdrills.vercel.app/zh/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
+| [The agent says “done” without proof](https://agentdrills.vercel.app/en/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [El agente dice «listo» sin pruebas](https://agentdrills.vercel.app/es/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [智能体声称已完成却没有证据](https://agentdrills.vercel.app/zh/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
+
 ## English
 
 [Library](https://agentdrills.vercel.app/en/) · [Agents](https://agentdrills.vercel.app/en/agents/) · [RSS](https://agentdrills.vercel.app/en/feed.xml) · [Labs](https://agentdrills.vercel.app/en/labs/)
@@ -8,7 +18,7 @@
 
 Each content file has a stable English id, date, category, duration, original sources and three complete locales. Follow skill-audit.json. Check attribution and translation by hand before adding unverified material. Never publish private notes or credentials.
 
-Use the same language parameter for search_experiments and get_experiment. The HTTP server and local stdio server are read-only. The UTC daily pick rotates over setup drills. The offline output contains no analytics.
+Use the same language parameter for search_experiments and get_experiment. The HTTP server and local stdio server are read-only. The offline output contains no analytics.
 
 GitHub validates every change and builds newsletter previews. Only verified editorial changes should be deployed automatically. Vercel hosts the public site. Configure SITE_URL for other domains. The daily monitor checks public routes and flags external failures separately.
 
@@ -22,7 +32,7 @@ Ejercicios de 15 minutos para mejorar cómo trabajan las personas y los agentes.
 
 Cada fichero tiene un identificador estable en inglés, fecha, categoría, duración, fuentes y tres versiones completas. Sigue el ejemplo de skill-audit.json. Revisa atribución y traducción de las aportaciones dudosas. Nunca publiques notas privadas ni credenciales.
 
-Usa el mismo idioma en search_experiments y get_experiment. Los servidores HTTP y stdio son de solo lectura. El destacado rota a diario en UTC entre los diagnósticos. El kit sin conexión no lleva analítica.
+Usa el mismo idioma en search_experiments y get_experiment. Los servidores HTTP y stdio son de solo lectura. El kit sin conexión no lleva analítica.
 
 GitHub valida cada cambio y prepara vistas previas del boletín. Solo los cambios editoriales verificados se pueden publicar automáticamente. Vercel aloja la web. Ajusta SITE_URL para otros dominios. El monitor diario distingue los fallos propios de los externos.
 
@@ -36,7 +46,7 @@ Vercel Web Analytics mide las visitas. Los registros temporales de las funciones
 
 每个内容文件包含固定英文标识、日期、分类、时长、原始来源和三种语言的完整版本。请参考 skill-audit.json。遇到存疑内容，人工核实来源和译文。不得公开私人笔记或凭据。
 
-调用 search_experiments 和 get_experiment 时请使用相同的语言参数。HTTP 和本地 stdio 服务均为只读。每日推荐按 UTC 日期在环境诊断中轮换。离线版不含访问统计。
+调用 search_experiments 和 get_experiment 时请使用相同的语言参数。HTTP 和本地 stdio 服务均为只读。离线版不含访问统计。
 
 GitHub 验证每次更改并生成邮件预览。仅自动发布已验证的内容改动。网站托管在 Vercel，切换域名时请设置 SITE_URL。每日检查会区分站内故障与外部链接异常。
 

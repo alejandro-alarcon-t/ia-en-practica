@@ -13,71 +13,149 @@
       "author": "Matt Pocock",
       "title": "Skills for Real Engineers",
       "url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "author": "OpenAI",
+      "title": "Custom instructions with AGENTS.md",
+      "url": "https://developers.openai.com/codex/agent-configuration/agents-md"
+    },
+    {
+      "author": "openai/codex · #34189",
+      "title": "AGENTS.md is loaded but not reliably followed",
+      "url": "https://github.com/openai/codex/issues/34189"
     }
   ],
   "locales": {
     "es": {
-      "title": "¿Cómo detectar instrucciones obsoletas en AGENTS.md?",
-      "summary": "Compara los comandos de AGENTS.md con los scripts y la integración continua. Corrige una discrepancia y prueba el comando en una sesión nueva sin pistas.",
-      "input": "AGENTS.md o instrucciones equivalentes, README y configuración de pruebas autorizados.",
-      "idea": "Tan prioriza restricciones ejecutables. Usamos ese criterio para separar las decisiones que requieren juicio de las que el proyecto ya puede validar.",
+      "title": "¿Por qué Codex ignora mi AGENTS.md?",
+      "summary": "Abre una sesión nueva en la carpeta de la tarea y comprueba qué instrucciones se aplican. Si Codex conoce la regla y aun así falla, compara el comando que eligió con el que usa la integración continua.",
+      "input": "Directorio de inicio, una regla concreta, el comando observado y fragmentos autorizados de las instrucciones y de CI.",
+      "idea": "OpenAI documenta el orden de lectura. El caso #34189 describe una instrucción presente que el agente omitió. Nuestra propuesta es comprobar por separado si la regla llega al agente, sigue vigente y se cumple.",
       "steps": [
-        "Compara los comandos documentados con el manifiesto y la integración continua.",
-        "Localiza dos instrucciones incompatibles o una afirmación sin respaldo.",
-        "Redacta el cambio mínimo y prueba la nueva instrucción en una sesión limpia."
+        "Anota el directorio desde donde abriste Codex y el comando que esperabas.",
+        "En una sesión nueva en esa carpeta, pide el comando y las instrucciones que lo respaldan, sin sugerir la respuesta.",
+        "Compara la respuesta con los archivos autorizados y la tarea de CI equivalente. Si difieren, comprueba el motivo antes de editar una regla."
       ],
-      "prompt": "Trabaja en modo de solo lectura. Usa exclusivamente el material que te facilite o autorice. No accedas a secretos, historiales completos ni servicios externos. No ejecutes comandos ni edites archivos. Contrasta mis instrucciones de agente con el README, los scripts del proyecto y la configuración de CI que te autorice. Cita archivo y sección de cada hallazgo. Clasifica cada regla como decisión humana, comprobación automática, duplicada, desactualizada o incierta. Elige la discrepancia más costosa y redacta una sustitución de máximo tres líneas. Si todo concuerda, dilo. Devuelve un diagnóstico con evidencia, un único cambio reversible, cómo medir el antes y el después y cuándo descartarlo. Si faltan datos, pídeme el mínimo imprescindible y detente.",
-      "success": "En una sesión limpia el agente identifica el comando correcto sin que tengas que indicárselo.",
-      "limit": "No retires una restricción de privacidad o seguridad aunque también exista un control técnico.",
+      "prompt": "Trabaja en modo de solo lectura con el directorio de inicio y los fragmentos de instrucciones, scripts y CI que yo te facilite. No ejecutes comandos ni accedas a archivos, historiales o servicios. ¿Qué comando de pruebas propondrías para esta tarea? Cita la regla que lo respalda y explica si su archivo estaría en el recorrido inicial de Codex. Compara la cobertura prevista con CI. Distingue lo comprobado de lo inferido. Si falta un dato, pídeme solo ese fragmento anonimizado. Si hay una discrepancia, sugiere una comprobación antes de reescribir la regla.",
+      "success": "En una sesión nueva, el agente identifica sin pistas el comando aplicable y puedes corroborar qué pruebas cubre.",
+      "limit": "Que el agente enumere una regla es una pista. Contrástala con los archivos y el resultado. Conserva las restricciones de privacidad y seguridad.",
       "tags": [
         "agents.md",
         "claude.md",
         "instructions",
         "context",
-        "onboarding"
-      ]
+        "onboarding",
+        "codex"
+      ],
+      "story": {
+        "opening": "Ejemplo simulado. Trabajas en una API dentro de un monorepo. La raíz recomienda `npm test`. En `services/api/AGENTS.md` pediste `npm run test:api`. Codex elige el primero. Antes de escribir la misma orden en mayúsculas, fíjate en dónde abriste la sesión.",
+        "sections": [
+          {
+            "heading": "Una carpeta cambia la pregunta",
+            "paragraphs": [
+              "Al iniciar Codex en la terminal, este combina instrucciones globales y de proyecto desde la raíz hasta la carpeta de trabajo. Dentro de cada directorio busca primero `AGENTS.override.md` y después `AGENTS.md`. Elige como máximo un archivo por directorio. Abrir la sesión en la raíz y mencionar la API en el prompt no equivale a iniciarla dentro de la API."
+            ]
+          },
+          {
+            "heading": "Leer una regla y seguirla son dos comprobaciones",
+            "paragraphs": [
+              "Si Codex cita el comando de la API y propone otro, comprueba si el primero aún existe. Mira también si el comando de la raíz ya incluye las pruebas de la API. Si las incluye, ver otro nombre no demuestra que falte cobertura. Si la comprobación es imprescindible, conviene que CI la exija en cada cambio."
+            ]
+          }
+        ],
+        "example": "Salida posible · Inicio en la raíz. La regla de la API queda fuera del recorrido inicial. Repetiría la pregunta desde `services/api` sin cambiar el archivo. Si el agente sigue proponiendo el mismo comando, comprobaría qué pruebas ejecuta."
+      }
     },
     "en": {
-      "title": "How do you audit AGENTS.md for stale instructions?",
-      "summary": "Compare commands in AGENTS.md with project scripts and CI. Fix one mismatch, then check whether a fresh session selects the right command unaided.",
-      "input": "AGENTS.md or equivalent instructions, the README and test configuration you authorize.",
-      "idea": "Tan favors executable constraints. Use that idea to separate judgment calls from rules the project already checks.",
+      "title": "Why is Codex ignoring my AGENTS.md?",
+      "summary": "Start a fresh session in the task directory and check which instructions apply. If Codex knows the rule but still misses it, compare the proposed command with the equivalent CI job.",
+      "input": "Starting directory, one specific rule, the observed command and approved excerpts from instructions and CI.",
+      "idea": "OpenAI documents discovery order. Issue #34189 reports a rule present in context but skipped during work. We check three things separately. Did the rule reach the agent, is it current and was it followed?",
       "steps": [
-        "Compare documented commands with the project manifest and CI.",
-        "Find conflicting instructions or a claim without evidence.",
-        "Draft the smallest correction and try it in a fresh session."
+        "Note where you launched Codex and what command you expected.",
+        "In a fresh session in that directory, ask which command applies and what supports it. Avoid hinting at the answer.",
+        "Compare the answer with approved files and the equivalent CI job. Investigate discrepancies before changing the rule."
       ],
-      "prompt": "Work in read-only mode. Use only material I provide or explicitly authorize. Do not access secrets, full histories or external services. Do not run commands or edit files. Compare the approved agent instructions, README, project scripts and CI configuration. Cite a file and section for each finding. Classify each rule as a human decision, automated check, duplicate, outdated or uncertain. Rewrite the most costly discrepancy in three lines or fewer. Say if everything agrees. Give evidence for your diagnosis, one reversible change, a before-and-after measure and a reason to roll back. If data is missing, ask for the minimum needed and stop.",
-      "success": "In a fresh session the agent identifies the right command without a hint.",
-      "limit": "Keep security and privacy restrictions even when technical controls also enforce them.",
+      "prompt": "Work in read-only mode with the starting directory and excerpts from instructions, scripts and CI that I supply. Do not execute commands or access files, histories or services. Which test command would you propose for this task? Cite the supporting rule and explain whether its file is on the initial Codex discovery path. Compare expected coverage with CI. Separate evidence from inference. If necessary, ask for only the missing redacted excerpt. If there is a mismatch, suggest a check before rewriting the rule.",
+      "success": "In a fresh session the agent identifies the applicable command without hints, and you can verify which tests it covers.",
+      "limit": "Treat a self-reported rule as a clue. Check the files and outcome. Keep privacy and security restrictions intact.",
       "tags": [
         "agents.md",
         "claude.md",
         "instructions",
         "context",
-        "onboarding"
-      ]
+        "onboarding",
+        "codex"
+      ],
+      "story": {
+        "opening": "Illustrative example. The root of a monorepo recommends `npm test`. Your `services/api/AGENTS.md` calls for `npm run test:api`. Codex picks the first one. Before adding another reminder, check where the session started.",
+        "sections": [
+          {
+            "heading": "One directory can change the answer",
+            "paragraphs": [
+              "When the CLI starts, Codex combines global guidance with project instructions from the root to the working directory. In each directory it checks `AGENTS.override.md` before `AGENTS.md` and uses at most one file. Mentioning the API in a prompt from the root and starting in the API directory can produce different instructions."
+            ]
+          },
+          {
+            "heading": "A rule can be visible and still go unused",
+            "paragraphs": [
+              "If Codex quotes the API rule but proposes another command, check whether the original still exists. The root command may already run the API tests. A different name alone tells you little about coverage. If a check is essential, require it in CI on every change."
+            ]
+          }
+        ],
+        "example": "Possible output · Session started at the root. The API rule falls outside the initial path. Ask again from `services/api` with the files unchanged. If the command stays the same, inspect which tests it runs."
+      }
     },
     "zh": {
-      "title": "如何找出 AGENTS.md 中过时的指令？",
-      "summary": "对照项目脚本和持续集成配置检查 AGENTS.md 中的命令。修正一处冲突，再看智能体能否在新会话中独立选对命令。",
-      "input": "你授权查看的 AGENTS.md 或同类说明、README 和测试配置。",
-      "idea": "Tan 主张用可执行的约束来减少重复纠错。这里要区分哪些规则需要人工判断，哪些已有自动检查。",
+      "title": "为什么 Codex 会忽略我的 AGENTS.md？",
+      "summary": "在任务所在目录开启新会话，检查哪些指令生效。如果 Codex 知道规则却没有遵守，请比较它选择的命令与对应的持续集成任务。",
+      "input": "启动目录、一条具体规则、实际选择的命令，以及获准使用的指令和持续集成配置片段。",
+      "idea": "OpenAI 记录了查找指令的顺序。问题报告 #34189 提到，某条规则已进入上下文却被忽略。我们分开检查规则是否加载、是否仍有效以及是否得到执行。",
       "steps": [
-        "对照文档命令、项目清单和持续集成配置。",
-        "寻找相互矛盾的指令或缺少依据的说法。",
-        "写出最小修改方案，在新会话中试用。"
+        "记下启动 Codex 的目录和预期命令。",
+        "在该目录新开会话，询问应该使用的命令和依据，避免暗示答案。",
+        "对照获准使用的文件和对应的持续集成任务。发现差异后，先查原因再改规则。"
       ],
-      "prompt": "请以只读模式工作。仅使用我提供或授权的资料，不要访问密钥、完整历史或外部服务，不执行命令，不编辑文件。对照我授权的智能体指令、README、项目脚本和持续集成配置。每项发现都要注明文件和章节。将规则分为人工判断、自动检查、重复、过时或待确认。选出代价最高的一处不一致，用三行以内的文字改写。如果没有冲突，请直接说明。请给出诊断依据、一项可撤销的改动、改动前后的衡量方法和回退条件。若缺少资料，只询问必需的信息并暂停。",
-      "success": "新会话中智能体无需提示就能选对命令。",
-      "limit": "即使已有技术措施，也应保留安全和隐私限制。",
+      "prompt": "以只读方式分析我提供的启动目录以及指令、脚本和持续集成配置片段。不得执行命令或访问文件、历史记录及外部服务。这项任务应该使用哪条测试命令？引用依据并说明该文件是否位于 Codex 启动时的指令查找路径中。比较预期的测试覆盖范围和持续集成任务，区分证据与推断。信息不足时，只索取缺少的脱敏片段。发现差异后，先建议一种检查方法，再决定是否改写规则。",
+      "success": "在新会话中无需提示，智能体就能确定适用的命令，你也能核实测试覆盖范围。",
+      "limit": "智能体复述的规则只能作为线索。请核对文件与结果，并保留隐私和安全限制。",
       "tags": [
         "指令",
         "上下文",
         "入门",
         "配置",
-        "AGENTS.md"
-      ]
+        "AGENTS.md",
+        "codex"
+      ],
+      "story": {
+        "opening": "模拟示例。单体仓库根目录建议运行 `npm test`，而 `services/api/AGENTS.md` 要求 `npm run test:api`。Codex 选择了前者。在重复写下同一条规则之前，先检查会话从哪里启动。",
+        "sections": [
+          {
+            "heading": "启动目录会影响结果",
+            "paragraphs": [
+              "Codex 命令行启动时，会将全局指令与从项目根目录到当前目录的项目指令合并。在每个目录中，先查找 `AGENTS.override.md`，再查找 `AGENTS.md`，最多采用一个文件。从根目录启动后在提示词中提及 API，与在 API 目录中启动，得到的指令可能不同。"
+            ]
+          },
+          {
+            "heading": "能复述不代表会执行",
+            "paragraphs": [
+              "如果 Codex 能引用 API 规则却建议另一条命令，检查原命令是否仍然存在。根目录的命令可能已包含 API 测试。仅凭名称不同无法判定覆盖不足。必须通过的检查可以交给持续集成系统，在每次变更时执行。"
+            ]
+          }
+        ],
+        "example": "可能的输出 · 从根目录启动，初始路径不包含 API 目录的规则。保持文件不变，从 `services/api` 再次提问。若命令仍相同，检查它实际运行了哪些测试。"
+      }
     }
-  }
+  },
+  "updates": [
+    {
+      "date": "2026-12-17",
+      "source": "https://developers.openai.com/codex/agent-configuration/agents-md",
+      "text": {
+        "en": "Added a directory check before rewriting a rule. Where you start Codex can change which instructions apply.",
+        "es": "Añadimos una comprobación previa a la reescritura. La carpeta de inicio de Codex puede cambiar las instrucciones aplicables.",
+        "zh": "改写规则前先检查启动目录。Codex 的启动位置可能影响生效的指令。"
+      }
+    }
+  ]
 }

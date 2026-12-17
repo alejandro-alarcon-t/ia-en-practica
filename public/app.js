@@ -47,15 +47,6 @@ for (const b of all("[data-copy]"))
     }
     setTimeout(() => (b.textContent = label), 2200);
   };
-if (one('#today')) {
- const picks=all('.row[data-category="setup"]')
- if(picks.length){
- const featured=picks[Math.floor(Date.now()/86400000)%picks.length]
- const today=one('#today')
- today.href=featured.getAttribute('href')
- today.textContent=today.dataset.label+' · '+featured.querySelector('h3').textContent
- }
-}
 const language = document.body.dataset.lang
 async function signal(action, item) {
   if (!location.protocol.startsWith('http')) return
