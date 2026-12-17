@@ -1,0 +1,21 @@
+name: AGENTS.md Doctor
+description: Check the root AGENTS.md locally and print suggestions without logging file content.
+inputs:
+  language:
+    description: en, es or zh
+    default: en
+  strict:
+    description: Fail on missing signals or warnings
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DOCTOR_LANG: ${{ inputs.language }}
+        DOCTOR_STRICT: ${{ inputs.strict }}
+      run: |
+        set -eu
+        flags=()
+        if [[ "$DOCTOR_STRICT" == true ]]; then flags+=(--strict); fi
+        node "$GITHUB_ACTION_PATH/scripts/doctor.js" AGENTS.md "--lang=$DOCTOR_LANG" "${flags[@]}"

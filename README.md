@@ -10,6 +10,43 @@ Start with the mistake you keep correcting. Each guide includes a prompt and a w
 | [Is my agent using its skills?](https://agentdrills.vercel.app/en/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [¿Usa el agente sus skills?](https://agentdrills.vercel.app/es/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [智能体用到了哪些技能？](https://agentdrills.vercel.app/zh/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
 | [The agent says “done” without proof](https://agentdrills.vercel.app/en/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [El agente dice «listo» sin pruebas](https://agentdrills.vercel.app/es/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [智能体声称已完成却没有证据](https://agentdrills.vercel.app/zh/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
 
+## AGENTS.md Doctor
+
+[Check your file](https://agentdrills.vercel.app/en/agents-md-doctor/?utm_source=github&utm_medium=readme&utm_campaign=doctor) · [Revisa tu archivo](https://agentdrills.vercel.app/es/agents-md-doctor/?utm_source=github&utm_medium=readme&utm_campaign=doctor) · [检查文件](https://agentdrills.vercel.app/zh/agents-md-doctor/?utm_source=github&utm_medium=readme&utm_campaign=doctor)
+
+- **EN** · Check scope, test commands, evidence and permission boundaries locally. Review flagged lines in context. Reports omit source text. Run from a clone using Node 24. The optional strict mode returns 1 for warnings or missing signals and 2 for input errors.
+- **ES** · Revisa alcance, comandos de prueba, evidencias y permisos en local. Comprueba el contexto de las líneas señaladas. El informe omite el texto original. Ejecuta desde un clon con Node 24. El modo estricto opcional devuelve 1 ante avisos o señales ausentes y 2 ante errores de entrada.
+- **中文** · 在本地检查范围、测试命令、证据和权限边界。请结合上下文核对标记行。报告不含原文。在克隆的项目内使用 Node 24。可选严格模式下，警告或缺失信号返回 1，输入错误返回 2。
+
+```sh
+node scripts/doctor.js AGENTS.md --lang=es
+node scripts/doctor.js AGENTS.md --json
+node scripts/doctor.js AGENTS.md --lang=zh --strict
+```
+
+GitHub Actions · [Read the action / Ver la acción / 查看操作](action.yml) · Node 24 · Linux · en / es / zh
+
+```yaml
+name: AGENTS.md Doctor
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: alejandro-alarcon-t/ia-en-practica@doctor-v1.0.0
+        with:
+          language: en
+          strict: 'false'
+```
+
 ## English
 
 [Library](https://agentdrills.vercel.app/en/) · [Agents](https://agentdrills.vercel.app/en/agents/) · [RSS](https://agentdrills.vercel.app/en/feed.xml) · [Labs](https://agentdrills.vercel.app/en/labs/)
@@ -22,7 +59,7 @@ Use the same language parameter for search_experiments and get_experiment. The H
 
 GitHub validates every change and builds newsletter previews. Only verified editorial changes should be deployed automatically. Vercel hosts the public site. Configure SITE_URL for other domains. The daily monitor checks public routes and flags external failures separately.
 
-Vercel Web Analytics measures visits. Short-lived function logs record action type, approved item or tool and language. Interest votes are directional only. There are no live payments, ads or email subscriptions. The optional draft workflow requires a verified sender, three opt-in segments and private Resend credentials. It never sends a broadcast.
+Vercel Web Analytics measures visits. Short-lived function logs record action type, approved item or tool and language. Interest votes are directional only. Feedrabbit handles opt-in email. Payments and ads are off. The optional draft workflow requires a verified sender, three opt-in segments and private Resend credentials. It never sends a broadcast.
 
 ## Español
 
@@ -36,7 +73,7 @@ Usa el mismo idioma en search_experiments y get_experiment. Los servidores HTTP 
 
 GitHub valida cada cambio y prepara vistas previas del boletín. Solo los cambios editoriales verificados se pueden publicar automáticamente. Vercel aloja la web. Ajusta SITE_URL para otros dominios. El monitor diario distingue los fallos propios de los externos.
 
-Vercel Web Analytics mide las visitas. Los registros temporales de las funciones incluyen acción, identificador permitido o herramienta e idioma. Los votos son orientativos. No hay cobros, publicidad ni altas por correo activas. Crear borradores en Resend requiere remitente verificado, tres segmentos con consentimiento y credenciales privadas. El flujo nunca envía campañas.
+Vercel Web Analytics mide las visitas. Los registros temporales de las funciones incluyen acción, identificador permitido o herramienta e idioma. Los votos son orientativos. Feedrabbit gestiona las altas por correo. Cobros y anuncios desactivados. Crear borradores en Resend requiere remitente verificado, tres segmentos con consentimiento y credenciales privadas. El flujo nunca envía campañas.
 
 ## 简体中文
 
@@ -50,7 +87,7 @@ Vercel Web Analytics mide las visitas. Los registros temporales de las funciones
 
 GitHub 验证每次更改并生成邮件预览。仅自动发布已验证的内容改动。网站托管在 Vercel，切换域名时请设置 SITE_URL。每日检查会区分站内故障与外部链接异常。
 
-Vercel Web Analytics 统计访问量。短期函数日志记录操作类型、允许的条目或工具以及语言。投票仅用于了解意向。目前未开通收款、广告或邮件订阅。在 Resend 创建草稿需要已验证的发件人、三个已获同意的订阅分组及私密凭据。此流程不会群发邮件。
+Vercel Web Analytics 统计访问量。短期函数日志记录操作类型、允许的条目或工具以及语言。投票仅用于了解意向。Feedrabbit 提供邮件订阅。收款和广告未启用。在 Resend 创建草稿需要已验证的发件人、三个已获同意的订阅分组及私密凭据。此流程不会群发邮件。
 
 ## Node.js 24 · CLI
 

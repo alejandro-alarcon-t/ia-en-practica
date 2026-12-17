@@ -8,8 +8,8 @@ const sources = [
 const discovery='/.well-known/agent-skills/'
 const evidence = new Map(catalog.filter(x=>x.experiment).flatMap(({experiment:e})=>
   [e.report,e.script].map(url=>[new URL(url).pathname,e.revision])))
-const routes = ['/benchmark.js','/benchmark-ui.js','/checkup.js','/checkup-ui.js',...evidence.keys(),discovery+'index.json',discovery+'agent-drills/SKILL.md','/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
- '','benchmark/','v1/benchmark.json','checkup/','changes/','v1/checkup.json','v1/sources.json','setup-audit/','agents/','labs/','privacy/','labs/batch/','labs/sponsor/','labs/teams/','subscribe/','llms.txt','feed.xml','weekly.xml','v1/index.json','v1/setup.json',
+const routes = ['/doctor.js','/doctor-ui.js','/doctor-copy.js','/benchmark.js','/benchmark-ui.js','/checkup.js','/checkup-ui.js',...evidence.keys(),discovery+'index.json',discovery+'agent-drills/SKILL.md','/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
+ '','agents-md-doctor/','v1/doctor.json','benchmark/','v1/benchmark.json','checkup/','changes/','v1/checkup.json','v1/sources.json','setup-audit/','agents/','labs/','privacy/','labs/batch/','labs/sponsor/','labs/teams/','subscribe/','llms.txt','feed.xml','weekly.xml','v1/index.json','v1/setup.json',
  ...catalog.flatMap(x=>['drills/'+x.id+'/','v1/'+x.id+'.json','v1/'+x.id+'.md'])
  ].map(p=>'/'+l+'/'+p))]
 if (root && !/^https:\/\/[a-z0-9.-]+$/.test(root))
@@ -31,6 +31,8 @@ async function inspect(url) {
         const {readFileSync}=await import('node:fs')
         ok &&= text===readFileSync('public'+new URL(url).pathname,'utf8')
       }
+      if(url.endsWith('/agents-md-doctor/'))ok &&= text.includes('/doctor-ui.js')
+      if(url.endsWith('/v1/doctor.json'))ok &&= JSON.parse(text).rules.length===7
       if(url.endsWith('/benchmark/'))ok &&= text.includes('id="bench-form"')&&text.includes('/benchmark-ui.js')
       if(url.endsWith('/v1/benchmark.json'))ok &&= JSON.stringify(JSON.parse(text))===JSON.stringify(challenge(new URL(url).pathname.split('/')[1]))
       if(url.endsWith('/checkup/'))ok &&= text.includes('id="check-form"')&&text.includes('/checkup-ui.js')

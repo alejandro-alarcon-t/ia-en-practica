@@ -47,3 +47,9 @@ Para auditar el entorno o elegir un ejercicio, responde en el idioma del usuario
 - [English](https://agentdrills.vercel.app/en/v1/benchmark.json) · When asked to compare prompts, use independent sessions. Provide only the assigned instruction and cases. Keep scoring and controls separate. Report false approvals and regressions with the sample size.
 - [Español](https://agentdrills.vercel.app/es/v1/benchmark.json) · Para comparar prompts, usa sesiones independientes. Entrega solo la instrucción asignada y los casos. Separa la evaluación y los controles. Informa de falsas aprobaciones, regresiones y tamaño de la muestra.
 - [简体中文](https://agentdrills.vercel.app/zh/v1/benchmark.json) · 比较提示词时使用独立会话，仅提供指定指令与案例。评分和对照需分开处理。报告错误放行、退步案例和样本量。
+
+## AGENTS.md Doctor
+
+- [English](https://agentdrills.vercel.app/en/agents-md-doctor/) · For a user-provided Doctor report, review the first conflict or missing rule. Ask for the minimal redacted lines if necessary. Coverage alone cannot establish that the agent obeyed the instructions.
+- [Español](https://agentdrills.vercel.app/es/agents-md-doctor/) · Si recibes un informe de Doctor, revisa el primer conflicto o la primera regla ausente. Pide solo las líneas anonimizadas imprescindibles. La cobertura por sí sola no demuestra que el agente siguiera las instrucciones.
+- [简体中文](https://agentdrills.vercel.app/zh/agents-md-doctor/) · 用户提供 Doctor 报告时，优先检查第一项冲突或缺失规则。必要时只请求相关的脱敏行。文本覆盖率无法证明智能体遵循了指令。

@@ -1,3 +1,6 @@
+import {doctorPage} from './doctor-page.js'
+import {words as doctorWords} from '../public/doctor-copy.js'
+import {ruleIds,maxBytes} from '../public/doctor.js'
 import {weeklyPage} from './weekly.js'
 import {createHash} from 'node:crypto'
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
@@ -78,6 +81,9 @@ function metadata({root,home,lang,path,canonical,title,description,drill,list}){
    page.breadcrumb={'@type':'BreadcrumbList',itemListElement:[
      {'@type':'ListItem',position:1,name:ui[lang].library,item:root+home},
      {'@type':'ListItem',position:2,name:drill.title,item:canonical}]}
+ }else if(path==='agents-md-doctor/'){
+   page.mainEntity={'@type':'WebApplication',name:'AGENTS.md Doctor',url:canonical,description,
+     applicationCategory:'DeveloperApplication',operatingSystem:'Any',inLanguage:tag(lang),isAccessibleForFree:true}
  }else if(!path||path===guidePath){
    page.mainEntity={'@type':'ItemList',itemListElement:list.map((x,i)=>({
      '@type':'ListItem',position:i+1,name:x.title,url:root+home+pathOf(x)}))}
@@ -140,8 +146,13 @@ for(const lang of languages){
  const copy=(text,label,id)=>`<aside><button data-copy="#clip" data-item="${id}">${label}</button><pre id="clip">${esc(text)}</pre></aside>`
  const setup=items.filter(x=>x.category==='setup')
  const guideLink=`<a class="guide-link" href="${home+guidePath}">${u.guideLabel} →</a>`
+ const doctor=doctorWords[lang]
+ const doctorLink=`<a class="doctor-link" href="${home}agents-md-doctor/">${doctor.title} →</a>`
+ page('agents-md-doctor/','AGENTS.md Doctor · '+doctor.title,doctor.intro,doctorPage(lang))
+ save('v1/doctor.json',{version:1,language:lang,mode:'local_only',maxBytes,limitations:doctor.limit,
+   url:root+home+'agents-md-doctor/',rules:ruleIds.map((id,i)=>({id,kind:i<4?'coverage':'warning',title:doctor.rules[id][0],tip:doctor.rules[id][1]}))})
  const topics=[...new Set(items.map(x=>x.topic))]
- page('',heading,u.desc,`<section class="hero"><div><small><i></i> ${u.field}</small><h1>${u.hero}</h1><p>${u.desc}</p><ul class="entry-points">${['agent-instructions','skill-audit','verification-map'].map((id,i)=>'<li>'+local(pathOf({id}),u.starts[i]+' →')+'</li>').join('')}</ul></div><img src="/orbit.svg" alt=""></section>
+ page('',heading,u.desc,`<section class="hero"><div><small><i></i> ${u.field}</small><h1>${u.hero}</h1><p>${u.desc}</p>${doctorLink}<ul class="entry-points">${['agent-instructions','skill-audit','verification-map'].map((id,i)=>'<li>'+local(pathOf({id}),u.starts[i]+' →')+'</li>').join('')}</ul></div><img src="/orbit.svg" alt=""></section>
  <section id="library"><div class="bar"><h2>${u.drills} <sup id="count" aria-live="polite">${String(items.length).padStart(2,'0')}</sup></h2>
  <label><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="${u.search}" placeholder="${u.search}"></label></div>
  <div class="filters">${['',...topics].map(t=>`<button data-filter="${esc(t)}" aria-pressed="${!t}">${esc(t||u.all)}</button>`).join('')}</div>
@@ -153,7 +164,7 @@ for(const lang of languages){
  const bench=benchCopy[lang]
  save('v1/benchmark.json',challenge(lang))
  page('benchmark/',bench.title+' · Agent Benchmark',bench.intro,benchmarkPage(lang,esc))
- page('checkup/','Agent Checkup · '+c.title,c.intro,checkupPage(lang)+`<p class="bench-link">${local('benchmark/','Agent Benchmark · '+bench.title+' →')}</p>`)
+ page('checkup/','Agent Checkup · '+c.title,c.intro,checkupPage(lang)+doctorLink+`<p class="bench-link">${local('benchmark/','Agent Benchmark · '+bench.title+' →')}</p>`)
  page('changes/',u.updates+' · '+brand,u.history,`<article>${back}<small>Agent Drills</small><h1>${u.updates}</h1>
  <p>${u.history}</p>
  ${index.updates.map(e=>`<section class="revision"><small>${e.date}</small><h2>${local(pathOf(e.drill),esc(e.drill.title))}</h2><p>${esc(e.text)}</p>${link(esc(e.source),u.sources)}</section>`).join('')}
@@ -163,7 +174,7 @@ for(const lang of languages){
  const extra=setup.filter(x=>!guideIds.includes(x.id))
  page(guidePath,u.guideTitle+' · '+brand,u.guideIntro,`<article>${back}<small>${u.guideLabel}</small><h1>${u.guideTitle}</h1>
  <p class="answer" id="answer">${u.guideIntro}</p><p><b>${u.readonly}</b></p>
- <ul class="guide-list">${guideIds.map((id,i)=>{const drill=setup.find(x=>x.id===id);return `<li><b>${u.symptoms[i]}</b>${local(pathOf(drill),esc(drill.title))}</li>`}).join('')}</ul>
+ ${doctorLink}<ul class="guide-list">${guideIds.map((id,i)=>{const drill=setup.find(x=>x.id===id);return `<li><b>${u.symptoms[i]}</b>${local(pathOf(drill),esc(drill.title))}</li>`}).join('')}</ul>
  <h2 id="example">${u.exampleAudit}</h2><p>${u.exampleBody}</p>
  <h2 id="baseline">${u.measure}</h2><p>${u.baseline}</p>
  ${extra.length?`<h2>${u.more}</h2>${extra.map(x=>local(pathOf(x),esc(x.title))).join('<br>')}`:''}
@@ -172,7 +183,7 @@ for(const lang of languages){
  const follow={'agent-instructions':'enforce-rules','skill-audit':'agent-instructions','verification-map':'stale-build'}
  const next=items.find(y=>y.id===follow[x.id])||items.find(y=>y!==x&&x.category===y.category)||items.find(y=>y!==x)
  const links=x.sources.map(s=>link(esc(s.url),esc(s.author+' · '+s.title))).join('<br>')
- page(pathOf(x),x.title+' · '+brand,x.summary,`<article>${back}<small>${x.story?`<span class="edition">${format(x)}</span> `:""}${x.topic} / ${x.minutes} ${u.mins} / ${x.date}</small><h1>${esc(x.title)}</h1><p class="answer" id="answer">${esc(x.summary)}</p>${x.story?`<a class="skip-case" href="#steps">${u.toPrompt} ↓</a>`+caseBody(x,u):""}<h2 id="method">${u.method}</h2><p>${esc(x.idea)}</p><h2 id="input">${u.input}</h2>${esc(x.input)}
+ page(pathOf(x),x.title+' · '+brand,x.summary,`<article>${back}<small>${x.story?`<span class="edition">${format(x)}</span> `:""}${x.topic} / ${x.minutes} ${u.mins} / ${x.date}</small><h1>${esc(x.title)}</h1><p class="answer" id="answer">${esc(x.summary)}</p>${x.id==='agent-instructions'?doctorLink:''}${x.story?`<a class="skip-case" href="#steps">${u.toPrompt} ↓</a>`+caseBody(x,u):""}<h2 id="method">${u.method}</h2><p>${esc(x.idea)}</p><h2 id="input">${u.input}</h2>${esc(x.input)}
  ${x.category==='setup'?'<p><b>'+u.readonly+'</b></p>':''}<h2 id="steps">${u.steps}</h2><ol>${x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>${copy(x.prompt,u.copy,x.id)}${x.story?`<h2>${u.example}</h2><p>${inline(x.story.example)}</p>`:""}
  <h2 id="success">${u.success}</h2>${esc(x.success)}<p><b>${u.limit}</b> · ${esc(x.limit)}</p>
  ${x.updates?`<h2>${local("changes/",u.updates)}</h2>`+x.updates.map(e=>`<p><small>${e.date}</small> · ${esc(e.text)} ${link(esc(e.source),"↗")}</p>`).join(""):""}<h2 id="sources">${u.sources}</h2>${links}<p>${x.experiment?u.measured:u.original}</p><span class="formats">${local('v1/'+x.id+'.json','JSON')} · ${local('v1/'+x.id+'.md','Markdown')}</span>${next?`<hr>${u.next} · ${local(pathOf(next),esc(next.title))}`:''}${x.category==='setup'?guideLink:''}<p class="weekly-link">${local('subscribe/','Agent Drills Weekly · '+u.subscribe+' →')}</p></article>`,x)
@@ -181,13 +192,13 @@ for(const lang of languages){
  }
  save('v1/index.json',{version:1,language:lang,items:items.map(x=>({...x,href:root+home+pathOf(x)}))})
  save('v1/setup.json',{version:1,language:lang,mode:'read_only',requires:'user_selected_redacted_input',forbidden:['secrets','unapproved_history','network_calls','command_execution','file_changes'],output:['diagnosis','evidence','reversible_change','baseline','retest','stop_condition'],rotation:'floor(unix_seconds / 86400) % items.length',items:setup})
- save('llms.txt',`# ${brand}\n\n> ${u.desc}\n\n[${u.guideTitle}](${root+home+guidePath})\n\n## API\n- [Agent Benchmark](${root+home}v1/benchmark.json) · MCP agent_benchmark\n- [Agent Checkup](${root+home}v1/checkup.json) · MCP agent_checkup\n- [${u.sourceMap}](${root+home}v1/sources.json)\n- [Agent Skills](${root}/${skillPath}index.json)\n- [${u.setup}](${root+home}v1/setup.json)\n- [JSON](${root+home}v1/index.json)\n- [${u.agents}](${root+home}agents/)\n- MCP: ${root}/api/mcp (language="${lang}")\n\n## ${u.drills}\n`+items.map(x=>`- [${x.title}](${root+home}v1/${x.id}.md): ${x.summary}`).join('\n'))
+ save('llms.txt',`# ${brand}\n\n> ${u.desc}\n\n[${u.guideTitle}](${root+home+guidePath})\n\n## API\n- [AGENTS.md Doctor](${root+home}v1/doctor.json)\n- [Agent Benchmark](${root+home}v1/benchmark.json) · MCP agent_benchmark\n- [Agent Checkup](${root+home}v1/checkup.json) · MCP agent_checkup\n- [${u.sourceMap}](${root+home}v1/sources.json)\n- [Agent Skills](${root}/${skillPath}index.json)\n- [${u.setup}](${root+home}v1/setup.json)\n- [JSON](${root+home}v1/index.json)\n- [${u.agents}](${root+home}agents/)\n- MCP: ${root}/api/mcp (language="${lang}")\n\n## ${u.drills}\n`+items.map(x=>`- [${x.title}](${root+home}v1/${x.id}.md): ${x.summary}`).join('\n'))
 
- page('agents/',u.apiTitle+' · '+brand,u.api,`<article>${back}<small>API / v1</small><h1>${u.agents}</h1><p>${u.api}</p>${local('llms.txt','llms.txt')} · ${local('v1/index.json','JSON')}${copy(`curl -fsSL ${root+home}v1/index.json | jq '.items[] | {id,title,tags}'`,u.copyquery,'api')}<h2>${u.install}</h2><p>${u.installNote}</p>${link('/'+skillPath+'agent-drills/SKILL.md','SKILL.md')} · ${link('/'+skillPath+'index.json','JSON')}<pre>npx skills add ${root} --skill agent-drills</pre><h2>${u.setup}</h2>${local('v1/setup.json','setup.json')}<p>${u.how}</p><h2>${u.mcp}</h2><code>${root}/api/mcp</code><p>${u.protocol}</p><pre>{"name":"search_experiments","arguments":{"language":"${lang}","query":"skills"}}</pre><pre>{"name":"get_experiment","arguments":{"language":"${lang}","id":"skill-audit"}}</pre><p>${link('https://github.com/alejandro-alarcon-t/ia-en-practica',u.local)}</p><h2>${local('checkup/','Agent Checkup')}</h2><p>${u.checkAPI}</p>${local('v1/checkup.json','JSON')} · ${local('v1/sources.json',u.sourceMap)}<pre>{"name":"agent_checkup","arguments":{"language":"${lang}","counts":{"verification-map":2,"stale-build":0,"agent-instructions":1,"context-map":null,"skill-audit":0}}}</pre><h2 id="benchmark">${local('benchmark/','Agent Benchmark')}</h2><p>${bench.intro} ${bench.warning}</p>${local('v1/benchmark.json','JSON')}<pre>{"name":"agent_benchmark","arguments":{"language":"${lang}"}}</pre><p>${bench.api}</p><h2>${u.example}</h2>${local('v1/skill-audit.json','JSON')} · ${local('v1/skill-audit.md','Markdown')}</article>`)
+ page('agents/',u.apiTitle+' · '+brand,u.api,`<article>${back}<small>API / v1</small><h1>${u.agents}</h1><p>${u.api}</p>${doctorLink} · ${local('v1/doctor.json','Doctor JSON')}<br>${local('llms.txt','llms.txt')} · ${local('v1/index.json','JSON')}${copy(`curl -fsSL ${root+home}v1/index.json | jq '.items[] | {id,title,tags}'`,u.copyquery,'api')}<h2>${u.install}</h2><p>${u.installNote}</p>${link('/'+skillPath+'agent-drills/SKILL.md','SKILL.md')} · ${link('/'+skillPath+'index.json','JSON')}<pre>npx skills add ${root} --skill agent-drills</pre><h2>${u.setup}</h2>${local('v1/setup.json','setup.json')}<p>${u.how}</p><h2>${u.mcp}</h2><code>${root}/api/mcp</code><p>${u.protocol}</p><pre>{"name":"search_experiments","arguments":{"language":"${lang}","query":"skills"}}</pre><pre>{"name":"get_experiment","arguments":{"language":"${lang}","id":"skill-audit"}}</pre><p>${link('https://github.com/alejandro-alarcon-t/ia-en-practica',u.local)}</p><h2>${local('checkup/','Agent Checkup')}</h2><p>${u.checkAPI}</p>${local('v1/checkup.json','JSON')} · ${local('v1/sources.json',u.sourceMap)}<pre>{"name":"agent_checkup","arguments":{"language":"${lang}","counts":{"verification-map":2,"stale-build":0,"agent-instructions":1,"context-map":null,"skill-audit":0}}}</pre><h2 id="benchmark">${local('benchmark/','Agent Benchmark')}</h2><p>${bench.intro} ${bench.warning}</p>${local('v1/benchmark.json','JSON')}<pre>{"name":"agent_benchmark","arguments":{"language":"${lang}"}}</pre><p>${bench.api}</p><h2>${u.example}</h2>${local('v1/skill-audit.json','JSON')} · ${local('v1/skill-audit.md','Markdown')}</article>`)
  const weekly=weeklyPage({lang,items,root,home,esc,back})
  save('weekly.xml',weekly.xml)
  page('subscribe/','Agent Drills Weekly · '+u.subscribe,weekly.intro,weekly.html+`<h2>RSS · ${u.library}</h2><p>${u.rss}</p>${copy(root+home+'feed.xml',u.copyurl,'rss')}${local('feed.xml',u.open)}</article>`)
- page('privacy/',u.privacy+' · '+brand,u.data,`<article>${back}<h1>${u.privacy}</h1><p>${u.data}</p><p>${u.checkPrivacy}</p><p>${weekly.privacy}</p>${link('https://vercel.com/docs/analytics/privacy-policy','Vercel Web Analytics')}</article>`)
+ page('privacy/',u.privacy+' · '+brand,u.data,`<article>${back}<h1>${u.privacy}</h1><p>${u.data}</p><p>${u.checkPrivacy}</p><p>AGENTS.md Doctor · ${doctor.privacy}</p><p>${weekly.privacy}</p>${link('https://vercel.com/docs/analytics/privacy-policy','Vercel Web Analytics')}</article>`)
  for (const [id,price,term] of offers) {
  page('labs/'+id+'/',u[id]+' · '+brand,u[id+'Desc'],`<article>${back}<small>${u.plans}</small><h1>${u[id]}</h1><p>${u[id+'Desc']}</p><strong>${price} / ${u[term]}</strong><p id="receipt" data-offer="${id}" hidden>${u.thanks}</p><p>${u.intro}</p><h2>${u.example}</h2>${local(pathOf(items.find(x=>x.id===({teams:'skill-audit',batch:'model-evals',sponsor:'daily-routines'})[id])),u.steps)}<hr>${local('labs/',u.plans)}</article>`)
  }

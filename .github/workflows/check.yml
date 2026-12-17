@@ -14,3 +14,7 @@ jobs:
           node-version: 24
       - run: npm run check
       - run: python3 -m unittest discover -s test -p "*_test.py"
+      - name: Check repository instructions
+        uses: ./
+        with:
+          strict: 'true'

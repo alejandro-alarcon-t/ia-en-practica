@@ -28,10 +28,10 @@ test('Parity, links, canonical metadata and feeds · '+l,()=>{
  assert(read('sitemap.xml').includes(href))
  assert(read(p+'drills/'+x.id+'/index.html').includes('data-copy'))
  }
- for(const path of ['','benchmark/','checkup/','changes/','subscribe/','agents/','labs/','labs/teams/','labs/batch/','labs/sponsor/','privacy/',...items.map(x=>'drills/'+x.id+'/')]){
+ for(const path of ['','agents-md-doctor/','benchmark/','checkup/','changes/','subscribe/','agents/','labs/','labs/teams/','labs/batch/','labs/sponsor/','privacy/',...items.map(x=>'drills/'+x.id+'/')]){
  const page=read(p+path+'index.html')
  for(const alt of languages)assert(page.includes('/'+alt+'/'+path+'"'))
- for(const [,url] of page.matchAll(/(?:href|src)="(\/[^"#]*)/g))if(!url.startsWith('/_vercel/'))assert(existsSync('dist'+url+(url.endsWith('/')?'index.html':'')),url)
+ for(const [,url] of page.matchAll(/(?:href|src)="(\/[^"#]*)/g))if(!url.startsWith('/_vercel/'))assert(existsSync('dist'+url.split('?')[0]+(url.split('?')[0].endsWith('/')?'index.html':'')),url)
  }
 })
 test('Read-only setup, search and editorial independence · '+l,()=>{
