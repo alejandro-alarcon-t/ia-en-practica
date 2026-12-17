@@ -53,3 +53,24 @@ for(const lang of languages)test('Visible answers, original sources and permanen
    assert(JSON.parse(data.result.content[0].text).href.endsWith('/'+path))
  }
 })
+test('Skill discovery v0.2, matching digest and public examples',async()=>{
+ const base='.well-known/agent-skills/'
+ const index=JSON.parse(read(base+'index.json'))
+ assert.equal(index.$schema,'https://schemas.agentskills.io/discovery/0.2.0/schema.json')
+ const [entry]=index.skills
+ assert.equal(entry.name,'agent-drills')
+ assert.equal(entry.type,'skill-md')
+ const skill=read(base+entry.url)
+ assert.equal(skill,readFileSync('skills/agent-drills/SKILL.md','utf8'))
+ const {createHash}=await import('node:crypto')
+ assert.equal(entry.digest,'sha256:'+createHash('sha256').update(skill).digest('hex'))
+ for(const l of languages){
+   assert(read(l+'/agents/index.html').includes(' --skill agent-drills'))
+   assert(read(l+'/llms.txt').includes(base+'index.json'))
+   for(const slug of ['agent-instructions','verification-map','skill-audit','context-map']){
+     const path=l+'/v1/'+slug+'.md'
+     assert(skill.includes('https://agentdrills.vercel.app/'+path))
+     assert(read(path).length>100)
+   }
+ }
+})

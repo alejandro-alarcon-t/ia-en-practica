@@ -4,7 +4,8 @@ const root = process.env.SITE_URL;
 const sources = [
   ...new Set(catalog.flatMap((x) => x.sources.map((s) => s.url))),
 ];
-const routes = ['/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
+const discovery='/.well-known/agent-skills/'
+const routes = [discovery+'index.json',discovery+'agent-drills/SKILL.md','/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
  '','setup-audit/','agents/','labs/','privacy/','labs/batch/','labs/sponsor/','labs/teams/','subscribe/','llms.txt','feed.xml','v1/index.json','v1/setup.json',
  ...catalog.flatMap(x=>['drills/'+x.id+'/','v1/'+x.id+'.json','v1/'+x.id+'.md'])
  ].map(p=>'/'+l+'/'+p))]
@@ -26,7 +27,15 @@ async function inspect(url) {
       if (url.endsWith("/v1/index.json"))
         ok = ok && JSON.parse(text).items.length === catalog.length;
       if (url.endsWith("/v1/setup.json")) ok=ok&&JSON.parse(text).items.length===catalog.filter(x=>x.category==='setup').length;
-      if(url.endsWith(".json"))ok=ok&&JSON.parse(text).language===new URL(url).pathname.split('/')[1]
+      if(url.endsWith(discovery+'index.json')){
+        const entry=JSON.parse(text).skills[0]
+        const target = new URL(entry.url,url)
+        if(target.href !== root+discovery+'agent-drills/SKILL.md') throw Error('Unexpected artifact')
+        const artifact=await fetch(target,{redirect:'error',signal:AbortSignal.timeout(10000)})
+        const bytes=await artifact.arrayBuffer()
+        const digest=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex')
+        ok &&= artifact.ok && entry.digest==='sha256:'+digest
+      } else if(url.endsWith(".json"))ok=ok&&JSON.parse(text).language===new URL(url).pathname.split('/')[1]
       if(url.endsWith('/robots.txt')) ok &&= text.includes('Sitemap: '+root+'/sitemap.xml')
       if(url.endsWith('/sitemap.xml')){
         const locs = [...text.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort()

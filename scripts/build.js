@@ -1,4 +1,5 @@
-import { writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
+import {createHash} from 'node:crypto'
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
 import { catalog, languages } from "./catalog.js";
 import { dirname } from "node:path";
 const root = new URL(
@@ -16,6 +17,16 @@ const put = (path, data) => {
     typeof data === "string" ? data : JSON.stringify(data, null, 2),
   );
 };
+// Agent Skills Discovery v0.2.0. Hash the exact bytes delivered by the CDN.
+const skillPath='.well-known/agent-skills/'
+const skill=readFileSync('skills/agent-drills/SKILL.md','utf8')
+const description=JSON.parse(skill.match(/^description: (.+)$/m)[1])
+put(skillPath+'agent-drills/SKILL.md',skill)
+put(skillPath+'index.json',{
+ $schema:'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+ skills:[{name:'agent-drills',description,type:'skill-md',
+ url:'./agent-drills/SKILL.md',digest:'sha256:'+createHash('sha256').update(skill).digest('hex')}]
+})
 const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -121,9 +132,9 @@ for(const lang of languages){
  }
  save('v1/index.json',{version:1,language:lang,items:items.map(x=>({...x,href:root+home+pathOf(x)}))})
  save('v1/setup.json',{version:1,language:lang,mode:'read_only',requires:'user_selected_redacted_input',forbidden:['secrets','unapproved_history','network_calls','command_execution','file_changes'],output:['diagnosis','evidence','reversible_change','baseline','retest','stop_condition'],rotation:'floor(unix_seconds / 86400) % items.length',items:setup})
- save('llms.txt',`# ${brand}\n\n> ${u.desc}\n\n[${u.guideTitle}](${root+home+guidePath})\n\n## API\n- [${u.setup}](${root+home}v1/setup.json)\n- [JSON](${root+home}v1/index.json)\n- [${u.agents}](${root+home}agents/)\n- MCP: ${root}/api/mcp (language="${lang}")\n\n## ${u.drills}\n`+items.map(x=>`- [${x.title}](${root+home}v1/${x.id}.md): ${x.summary}`).join('\n'))
+ save('llms.txt',`# ${brand}\n\n> ${u.desc}\n\n[${u.guideTitle}](${root+home+guidePath})\n\n## API\n- [Agent Skills](${root}/${skillPath}index.json)\n- [${u.setup}](${root+home}v1/setup.json)\n- [JSON](${root+home}v1/index.json)\n- [${u.agents}](${root+home}agents/)\n- MCP: ${root}/api/mcp (language="${lang}")\n\n## ${u.drills}\n`+items.map(x=>`- [${x.title}](${root+home}v1/${x.id}.md): ${x.summary}`).join('\n'))
 
- page('agents/',u.apiTitle+' · '+brand,u.api,`<article>${back}<small>API / v1</small><h1>${u.agents}</h1><p>${u.api}</p>${local('llms.txt','llms.txt')} · ${local('v1/index.json','JSON')}${copy(`curl -fsSL ${root+home}v1/index.json | jq '.items[] | {id,title,tags}'`,u.copyquery,'api')}<h2>${u.setup}</h2>${local('v1/setup.json','setup.json')}<p>${u.how}</p><h2>${u.mcp}</h2><code>${root}/api/mcp</code><p>${u.protocol}</p><pre>{"name":"search_experiments","arguments":{"language":"${lang}","query":"skills"}}</pre><pre>{"name":"get_experiment","arguments":{"language":"${lang}","id":"skill-audit"}}</pre><p>${link('https://github.com/alejandro-alarcon-t/ia-en-practica',u.local)}</p><h2>${u.example}</h2>${local('v1/skill-audit.json','JSON')} · ${local('v1/skill-audit.md','Markdown')}</article>`)
+ page('agents/',u.apiTitle+' · '+brand,u.api,`<article>${back}<small>API / v1</small><h1>${u.agents}</h1><p>${u.api}</p>${local('llms.txt','llms.txt')} · ${local('v1/index.json','JSON')}${copy(`curl -fsSL ${root+home}v1/index.json | jq '.items[] | {id,title,tags}'`,u.copyquery,'api')}<h2>${u.install}</h2><p>${u.installNote}</p>${link('/'+skillPath+'agent-drills/SKILL.md','SKILL.md')} · ${link('/'+skillPath+'index.json','JSON')}<pre>npx skills add ${root} --skill agent-drills</pre><h2>${u.setup}</h2>${local('v1/setup.json','setup.json')}<p>${u.how}</p><h2>${u.mcp}</h2><code>${root}/api/mcp</code><p>${u.protocol}</p><pre>{"name":"search_experiments","arguments":{"language":"${lang}","query":"skills"}}</pre><pre>{"name":"get_experiment","arguments":{"language":"${lang}","id":"skill-audit"}}</pre><p>${link('https://github.com/alejandro-alarcon-t/ia-en-practica',u.local)}</p><h2>${u.example}</h2>${local('v1/skill-audit.json','JSON')} · ${local('v1/skill-audit.md','Markdown')}</article>`)
  page('subscribe/',u.subscribe+' · '+brand,u.rss,`<article>${back}<small>RSS / XML</small><h1>${u.feed}</h1><p>${u.rss}</p>${copy(root+home+'feed.xml',u.copyurl,'rss')}${local('feed.xml',u.open)}</article>`)
  page('privacy/',u.privacy+' · '+brand,u.data,`<article>${back}<h1>${u.privacy}</h1><p>${u.data}</p>${link('https://vercel.com/docs/analytics/privacy-policy','Vercel Web Analytics')}</article>`)
  for (const [id,price,term] of offers) {

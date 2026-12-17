@@ -217,3 +217,6 @@ Object.assign(ui.zh, {
   more: '更多环境诊断练习',
   guideLabel: '环境诊断指南'
 })
+Object.assign(ui.en,{install:'Install the Agent Drills skill',installNote:'Inspect the skill before installing it with the Vercel Skills CLI. Ask your agent to audit one task in read-only mode. Only share anonymized examples.'})
+Object.assign(ui.es,{install:'Instala la skill de Agent Drills',installNote:'Revisa la skill antes de instalarla con Vercel Skills CLI. Pide al agente que audite una tarea en modo de solo lectura. Comparte únicamente ejemplos anonimizados.'})
+Object.assign(ui.zh,{install:'安装 Agent Drills 技能',installNote:'使用 Vercel Skills CLI 安装前，请先检查技能内容。让智能体以只读方式检查一项任务，并且只提供匿名示例。'})

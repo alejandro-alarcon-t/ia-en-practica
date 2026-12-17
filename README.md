@@ -70,3 +70,17 @@ https://agentdrills.vercel.app/api/mcp
 `DIGEST_FROM` · `RESEND_API_KEY` · `RESEND_SEGMENT_EN` · `RESEND_SEGMENT_ES` · `RESEND_SEGMENT_ZH`
 
 [Resend Broadcasts](https://resend.com/docs/api-reference/broadcasts/create-broadcast) · [Vercel Analytics](https://vercel.com/docs/analytics)
+
+## Agent Skills
+
+```sh
+npx skills add https://agentdrills.vercel.app --skill agent-drills
+```
+
+[SKILL.md](skills/agent-drills/SKILL.md) · [Discovery](https://agentdrills.vercel.app/.well-known/agent-skills/index.json) · [Radar](https://github.com/alejandro-alarcon-t/ia-en-practica/actions/workflows/radar.yml) · [last30days](https://github.com/mvanhorn/last30days-skill/tree/736e2ea715d52645f14542f448980166d49d5a05)
+
+**EN** · Inspect the read-only skill before installing it. Every Sunday at 04:17 UTC, GitHub Actions collects a sample of public links from Hacker News via a pinned last30days engine and recent commits from Matt Pocock’s skills repository via GitHub. Run locally with Python 3.12+ using `python3 scripts/radar.py`. No keys or browser sessions are required. The review queue contains dates and links only. It never publishes stories.
+
+**ES** · Revisa la skill de solo lectura antes de instalarla. Cada domingo a las 04:17 UTC, GitHub Actions recoge una muestra de enlaces públicos de Hacker News con una versión fija de last30days y cambios recientes del repositorio de skills de Matt Pocock desde GitHub. Para ejecutarlo en local usa `python3 scripts/radar.py` con Python 3.12 o superior. Funciona sin claves ni sesiones. La cola de revisión solo guarda fechas y enlaces. Nunca publica artículos.
+
+**中文** · 安装前请检查只读技能。每周日 04:17 UTC，GitHub Actions 使用固定版本的 last30days 从 Hacker News 收集部分公开链接，并通过 GitHub 获取 Matt Pocock 技能仓库的近期提交。可使用 Python 3.12 或更高版本在本地运行 `python3 scripts/radar.py`。无需密钥或浏览器会话。审核队列仅保留日期和链接，不会发布文章。
