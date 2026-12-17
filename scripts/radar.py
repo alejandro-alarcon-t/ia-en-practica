@@ -10,6 +10,8 @@ import sys
 import tarfile
 import tempfile
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+import xml.etree.ElementTree as ET
 
 REVISION = '736e2ea715d52645f14542f448980166d49d5a05'
 SHA256 = 'e969b9c3ac004191cf78eba3d69d9a263673e989991f7ebcc69c4b2ea004c77a'
@@ -19,7 +21,10 @@ START = TODAY - dt.timedelta(days=30)
 
 
 def retrieve(url, limit):
-    with urlopen(Request(url, headers={'User-Agent': 'AgentDrills/1.0'}), timeout=40) as res:
+    headers = {'User-Agent': 'AgentDrills/1.0'}
+    if url.startswith(f'https://api.github.com/repos/{REPO}/commits?') and os.getenv('GH_READ_TOKEN'):
+        headers['Authorization'] = 'Bearer ' + os.environ['GH_READ_TOKEN']
+    with urlopen(Request(url, headers=headers), timeout=40) as res:
         data = res.read(limit+1)
         if len(data) > limit:
             raise ValueError('oversize')
@@ -71,9 +76,17 @@ def community(engine, folder, topic):
 
 def commits():
     url = f'https://api.github.com/repos/{REPO}/commits?since={START}T00:00:00Z&per_page=20'
-    for change in json.loads(retrieve(url, 5_000_000)):
-        sha = change['sha']
-        date = change['commit']['committer']['date'][:10]
+    try:
+        changes = [(item['sha'], item['commit']['committer']['date'][:10])
+                   for item in json.loads(retrieve(url, 5_000_000))]
+    except HTTPError as err:
+        print('GitHub API', err.code, '· Atom')
+        xml = retrieve(f'https://github.com/{REPO}/commits/main.atom', 2_000_000)
+        changes = [(entry.findtext('{*}id').split('/')[-1], entry.findtext('{*}updated')[:10])
+                   for entry in ET.fromstring(xml).findall('{*}entry')]
+        if not changes:
+            raise ValueError('missing commit feed')
+    for sha, date in changes:
         if re.fullmatch('[0-9a-f]{40}', sha) and in_range(date):
             yield date, f'https://github.com/{REPO}/commit/{sha}'
 
@@ -93,6 +106,7 @@ def main():
             failed.append(label)
             print('::warning::', label, type(error).__name__)
     collect(REPO, commits(), 6)
+    os.environ.pop('GH_READ_TOKEN', None)
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         engine = prepare(folder)

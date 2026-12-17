@@ -7,3 +7,5 @@ reports/
 
 .vercel
 offline/
+
+__pycache__/
