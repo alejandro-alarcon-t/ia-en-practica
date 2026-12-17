@@ -10,6 +10,7 @@ const routes = [
   "/feed.xml",
   "/sitemap.xml",
   "/v1/index.json",
+  "/v1/setup.json",
   ...catalog.flatMap((x) => [
     "/p/" + x.id + "/",
     "/v1/" + x.id + ".json",

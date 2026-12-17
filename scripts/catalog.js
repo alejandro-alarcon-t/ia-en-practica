@@ -47,6 +47,7 @@ export const catalog = readdirSync(folder)
   .sort(
     (a, b) =>
       b.date.localeCompare(a.date) ||
+      Number(b.topic === "Entorno") - Number(a.topic === "Entorno") ||
       Number(b.id === "doble-clic") - Number(a.id === "doble-clic") ||
       a.id.localeCompare(b.id),
   );

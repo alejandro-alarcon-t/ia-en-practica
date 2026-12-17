@@ -1,0 +1,37 @@
+{
+  "id": "contexto",
+  "date": "2026-12-17",
+  "topic": "Entorno",
+  "title": "¿Dónde se pierde tu agente al empezar?",
+  "summary": "Detecta búsquedas repetidas y diseña un mapa mínimo para la siguiente sesión.",
+  "minutes": 15,
+  "input": "Dos recorridos anonimizados de tareas parecidas y el índice de documentación del proyecto.",
+  "idea": "Karpathy propone mantener un índice de conocimiento. Pocock busca zonas del código donde los cambios se concentran. Combinamos ambos enfoques para decidir qué documentar primero.",
+  "steps": [
+    "Compara qué documentos abrió el agente antes de localizar el punto de entrada en cada tarea.",
+    "Distingue navegación útil de desvíos y nombres ambiguos.",
+    "Propón un índice de hasta cinco enlaces y mide otra sesión equivalente."
+  ],
+  "prompt": "Trabaja en modo de solo lectura. Usa exclusivamente el material que te facilite o autorice. No accedas a secretos, historiales completos ni servicios externos. No ejecutes comandos ni edites archivos. Compara estos dos recorridos sin explorar otros historiales. Señala en qué paso el agente encontró el primer archivo útil. Identifica una pregunta repetida y su respuesta con ruta verificable. Diseña un mapa de entrada de cinco líneas como máximo, ordenado por tipo de tarea. Si un enlace no se puede comprobar, márcalo pendiente. Devuelve un diagnóstico con evidencia, un único cambio reversible, cómo medir el antes y el después y cuándo descartarlo. Si faltan datos, pídeme el mínimo imprescindible y detente.",
+  "success": "Una sesión nueva llega al primer archivo relevante en menos consultas y mantiene las mismas comprobaciones.",
+  "limit": "Cambiar de tarea o de modelo puede alterar la medición. No confundas rapidez con acierto.",
+  "sources": [
+    {
+      "author": "Andrej Karpathy",
+      "title": "LLM Wiki",
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+    },
+    {
+      "author": "Matt Pocock",
+      "title": "Improve codebase architecture",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+    }
+  ],
+  "tags": [
+    "navigation",
+    "context",
+    "docs",
+    "mapa",
+    "memoria"
+  ]
+}

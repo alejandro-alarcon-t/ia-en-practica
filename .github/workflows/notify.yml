@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     env:
-      SITE_URL: ${{ vars.SITE_URL }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://traza-ia.vercel.app' }}
       ITEM: ${{ inputs.experiment }}
     steps:
       - uses: actions/checkout@v6

@@ -28,5 +28,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/mcp.js": {
+      "includeFiles": "content/*.json"
+    }
+  }
 }

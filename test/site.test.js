@@ -41,7 +41,7 @@ test('MCP por stdio inicializa, descubre, consulta y rechaza ids inexistentes',(
  const results=r.stdout.trim().split('\n').map(s=>JSON.parse(s).result)
  assert.equal(results[0].protocolVersion,'2025-06-18')
  assert.equal(results[1].tools.length,2)
- assert.equal(JSON.parse(results[2].content[0].text)[0].id,'wiki-viva')
+ assert(JSON.parse(results[2].content[0].text).some(x=>x.id==='wiki-viva'))
  assert.equal(JSON.parse(results[3].content[0].text).id,'demo')
  assert.equal(results[4].isError,true)
 })
@@ -49,4 +49,19 @@ test('El boletín se genera sin enviar y falla cerrado si faltan secretos',()=>{
  const run=(args)=>spawnSync(process.execPath,['scripts/notify.js','demo',...args],{encoding:'utf8',env:{SITE_URL:'https://example.org'}})
  assert.match(run([]).stdout,/example.org\/p\/demo/)
  assert.notEqual(run(['--send']).status,0)
+})
+test('Los diagnósticos declaran permisos, límites y criterios de mejora',()=>{
+ const setup=JSON.parse(read('v1/setup.json'))
+ assert.equal(setup.mode,'read_only')
+ assert(setup.items.length>=4)
+ for(const x of setup.items)assert(/solo lectura/i.test(x.prompt)&&x.success&&x.limit)
+})
+test('MCP por HTTP solo atiende peticiones JSON de lectura',async()=>{
+ const handler=(await import('../api/mcp.js')).default
+ const res={setHeader(){},status(s){this.code=s;return this},json(x){this.data=x},end(){}}
+ const req={method:'POST',headers:{'content-type':'application/json'},body:{jsonrpc:'2.0',id:1,method:'tools/list'}}
+ await handler(req,res)
+ assert.equal(res.code,200);assert(res.data.result.tools.every(x=>x.annotations.readOnlyHint))
+ req.headers.origin='https://invalid.example'
+ await handler(req,res);assert.equal(res.code,403)
 })

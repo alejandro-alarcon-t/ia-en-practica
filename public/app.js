@@ -46,3 +46,12 @@ for (const b of all("[data-copy]"))
     }
     setTimeout(() => (b.textContent = label), 2200);
   };
+if (one('#today')) {
+ const picks=all('.row[data-topic="Entorno"]')
+ if(picks.length){
+ const featured=picks[Math.floor(Date.now()/86400000)%picks.length]
+ const today=one('#today')
+ today.href=featured.getAttribute('href')
+ today.textContent='Hoy · '+featured.querySelector('h3').textContent
+ }
+}

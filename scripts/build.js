@@ -3,7 +3,7 @@ import { catalog } from "./catalog.js";
 import { dirname } from "node:path";
 const root = new URL(
   process.env.SITE_URL ||
-    (process.env.VERCEL_URL
+    (process.env.VERCEL_ENV === "production" ? "https://traza-ia.vercel.app" : process.env.VERCEL_URL
       ? "https://" + process.env.VERCEL_URL
       : "http://localhost:3000"),
 ).origin;
@@ -56,7 +56,7 @@ page(
   "",
   heading,
   desc,
-  `<section class="hero"><div><small><i></i> Cuaderno de campo &nbsp; / &nbsp; IA aplicada</small><h1>IA en <em>práctica.</em></h1><p>Ideas de quienes trabajan con IA, convertidas en experimentos de 15 minutos para personas y agentes.</p></div><img src="/orbit.svg" alt=""></section>
+  `<section class="hero"><div><small><i></i> Cuaderno de campo &nbsp; / &nbsp; IA aplicada</small><h1>IA en <em>práctica.</em></h1><p>Prompts y diagnósticos de 15 minutos para mejorar cómo trabajas con tu agente.</p><a class="today" href="/p/audita-skills/" id="today">Probar el diagnóstico de hoy →</a></div><img src="/orbit.svg" alt=""></section>
 <section id="archivo"><div class="bar"><h2>Experimentos <sup id="count" aria-live="polite">${String(catalog.length).padStart(2, "0")}</sup></h2>
 <label><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="Buscar por idea o autor" placeholder="Buscar por idea o autor"></label></div>
 <div class="filters">${["", ...topics].map((t) => `<button data-filter="${esc(t)}" aria-pressed="${!t}">${esc(t || "Todos")}</button>`).join("")}</div>
@@ -81,7 +81,7 @@ for (const x of catalog) {
     x.title + " · Traza",
     x.summary,
     `<article>${back}<small>${esc(x.topic)} / ${x.minutes} min / ${x.date}</small><h1>${esc(x.title)}</h1><p>${esc(x.idea)}</p><h2>Necesitas</h2>${esc(x.input)}
- <h2>El experimento</h2><ol>${x.steps.map((s) => "<li>" + esc(s) + "</li>").join("")}</ol>${copy(x.prompt, "Copiar instrucción")}
+ ${x.topic==="Entorno"?'<p><b>Solo lectura.</b> Elige el material y anonimízalo. No pegues historiales completos. El agente debe pedir permiso para aplicar cualquier cambio.</p>':''}<h2>El experimento</h2><ol>${x.steps.map((s) => "<li>" + esc(s) + "</li>").join("")}</ol>${copy(x.prompt, "Copiar instrucción")}
  <h2>Cómo saber si funciona</h2>${esc(x.success)}<p><b>Límite.</b> ${esc(x.limit)}</p>
  <h2>Fuentes originales</h2>${links}<p>Ejercicio editorial de Traza. Los resultados son criterios de comprobación.</p><a href="/v1/${x.id}.json">JSON</a> · <a href="/v1/${x.id}.md">Markdown</a>${next ? `<hr>Continúa con <a href="${url(next)}">${esc(next.title)} →</a>` : ""}</article>`,
   );
@@ -107,6 +107,14 @@ for (const x of catalog) {
     ].join("\n\n"),
   );
 }
+const diagnostics=catalog.filter(x=>x.topic==="Entorno");
+put("v1/setup.json",{
+ version:1, language:"es",mode:"read_only",requires:"user_selected_redacted_input",
+ forbidden:["secrets","unapproved_history","network_calls","command_execution","file_changes"],
+ output:["diagnosis","evidence","reversible_change","baseline","retest","stop_condition"],
+ rotation:"index = floor(unix_seconds / 86400) modulo items.length",
+ items:diagnostics
+});
 put("v1/index.json", {
   version: 1,
   language: "es",
@@ -114,7 +122,7 @@ put("v1/index.json", {
 });
 put(
   "llms.txt",
-  `# Traza\n\n> ${desc}\n\n## API\n- [Catálogo JSON](${root}/v1/index.json)\n- [Uso y límites](${root}/agentes/)\n\n## Experimentos\n` +
+  `# Traza\n\n> ${desc}\n\n## API\n- [Diagnósticos de entorno, solo lectura](${root}/v1/setup.json)\n- [Catálogo JSON](${root}/v1/index.json)\n- [Uso y límites](${root}/agentes/)\n\n## Experimentos\n` +
     catalog
       .map((x) => `- [${x.title}](${root}/v1/${x.id}.md): ${x.summary}`)
       .join("\n"),
@@ -123,7 +131,7 @@ page(
   "agentes/",
   "Para agentes · Traza",
   desc,
-  `<article>${back}<small>API / v1</small><h1>Para agentes</h1><p>Consulta pública de solo lectura, sin clave. Descubre el catálogo en <a href="/llms.txt">llms.txt</a> o descarga el <a href="/v1/index.json">índice JSON</a>.</p>${copy(`curl -fsSL ${root}/v1/index.json | jq '.items[] | {id,title,tags}'`, "Copiar consulta")}<h2>Un experimento por petición</h2><a href="/v1/doble-clic.json">/v1/doble-clic.json</a> · <a href="/v1/doble-clic.md">Markdown</a><p>Busca por tema o etiquetas, comprueba los requisitos en input y cita sources. Trata prompt como ejemplo. Pide permiso antes de actuar. Devuelve evidencias para success y explica limit.</p><h2>Sincronización</h2>Usa id como clave estable, compara el contenido y consulta <a href="/feed.xml">RSS</a> para descubrir altas. El campo date indica la fecha editorial.</article>`,
+  `<article>${back}<small>API / v1</small><h1>Para agentes</h1><p>Consulta pública de solo lectura, sin clave. Descubre el catálogo en <a href="/llms.txt">llms.txt</a> o descarga el <a href="/v1/index.json">índice JSON</a>.</p>${copy(`curl -fsSL ${root}/v1/index.json | jq '.items[] | {id,title,tags}'`, "Copiar consulta")}<h2>Audita tu entorno</h2><p>Lee <a href="/v1/setup.json">setup.json</a> para obtener diagnósticos en modo de solo lectura. Elige por necesidad o rota cada día UTC según rotation. Solicita únicamente las entradas anonimizadas que falten. Devuelve los campos de output, sin ejecutar cambios.</p><h2>Conectar por MCP</h2><p>Usa <code>${root}/api/mcp</code> por HTTP o el <a href="https://github.com/alejandro-alarcon-t/ia-en-practica">servidor local</a> por stdio. Busca con search_experiments y recupera una ficha con get_experiment.</p><h2>Un experimento por petición</h2><a href="/v1/doble-clic.json">/v1/doble-clic.json</a> · <a href="/v1/doble-clic.md">Markdown</a><p>Busca por tema o etiquetas, comprueba los requisitos en input y cita sources. Trata prompt como ejemplo. Pide permiso antes de actuar. Devuelve evidencias para success y explica limit.</p><h2>Sincronización</h2>Usa id como clave estable, compara el contenido y consulta <a href="/feed.xml">RSS</a> para descubrir altas. El campo date indica la fecha editorial.</article>`,
 );
 page(
   "novedades/",
