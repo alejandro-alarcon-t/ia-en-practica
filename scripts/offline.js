@@ -12,6 +12,7 @@ for(const l of languages){
  .replace(/<a class="skip-case"[^>]*>.*?<\/a>/g,'')
  .replace(/id="(answer|method|input|steps|sources|success)"/g, 'id="'+x.id+'-$1"')
  .replace('<article>',`<article hidden id="${x.id}">`)
+ .replaceAll('href="/'+l+'/benchmark/"','href="https://agentdrills.vercel.app/'+l+'/benchmark/"')
  .replaceAll('href="/'+l+'/changes/"','href="https://agentdrills.vercel.app/'+l+'/changes/"')
  .replaceAll('id="clip"',`id="clip-${x.id}"`)
  .replaceAll('data-copy="#clip"',`data-copy="#clip-${x.id}"`)

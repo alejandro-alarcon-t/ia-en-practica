@@ -1,5 +1,7 @@
 import { catalog, search, languages } from "./catalog.js";
 import {diagnose,ids,choices} from '../public/checkup.js'
+import {suite,keys,verdicts,challenge,compare} from '../public/benchmark.js'
+const answers={type:'object',additionalProperties:false,required:keys,properties:Object.fromEntries(keys.map(id=>[id,{type:'string',enum:verdicts}]))}
 const permalink=(id,lang)=>(process.env.SITE_URL||'https://agentdrills.vercel.app')+'/'+lang+'/drills/'+id+'/'
 const tools = [
   {
@@ -38,6 +40,13 @@ const tools = [
         errors:{type:'boolean',description:'New errors appeared'}
       }}
     }}
+  },
+  {
+    name:'agent_benchmark',
+    description:'Get public cases with language only. To grade, add suite, A and B with eight labels each. Casos y puntuación de dos pruebas. 获取案例或比较两次判定。',
+    inputSchema:{type:'object',additionalProperties:false,properties:{
+      language:{type:'string',enum:languages,default:'en'},suite:{type:'string',enum:[suite]},A:answers,B:answers
+    },oneOf:[{not:{anyOf:[{required:['A']},{required:['B']},{required:['suite']}]}},{required:['A','B','suite']}]}
   },
 ].map((t) => ({
   ...t,
@@ -97,6 +106,13 @@ export function rpc(req) {
           }));
       else if (name === tools[1].name && typeof a.id === "string")
         {const item=catalog(lang).find((x)=>x.id===a.id); if(item)data={...item,href:permalink(item.id,lang)}}
+      else if(name==='agent_benchmark'){
+        if(Object.keys(a).some(k=>!['language','suite','A','B'].includes(k)))return fail(-32602,'Unexpected field')
+        if(Object.keys(a).every(k=>k==='language'))data=challenge(lang)
+        else if(a.suite===suite){
+          try{data=compare(lang,a.A,a.B)}catch{return fail(-32602,'Invalid verdicts')}
+        }else return fail(-32602,'Invalid suite')
+      }
       else if(name==='agent_checkup'){
         if(Object.keys(a).some(k=>!['counts','followup','language'].includes(k)))return fail(-32602,'Unexpected field')
         try{data=diagnose(lang,a.counts,a.followup)}catch{return fail(-32602,'Invalid checkup')}

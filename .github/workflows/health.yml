@@ -16,12 +16,23 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      - name: Replay benchmark controls
+        run: |
+          npm run build
+          node --test test/benchmark.test.js
+          mkdir -p reports
+          for lang in en es zh; do
+            node scripts/benchmark.js "$lang" --controls > "reports/benchmark-$lang.json"
+          done
       - run: npm run monitor
+        if: always()
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://agentdrills.vercel.app' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: health
-          path: reports/health.json
+          path: |
+            reports/health.json
+            reports/benchmark-*.json
           retention-days: 14

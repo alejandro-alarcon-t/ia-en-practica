@@ -41,3 +41,9 @@ Para auditar el entorno o elegir un ejercicio, responde en el idioma del usuario
 - [English](https://agentdrills.vercel.app/en/checkup/) · For three comparable tasks, count missing proof, stale builds, obsolete instructions, repeated searches and missed skills in that order. Treat unknowns separately. Pick the most frequent observed issue, breaking ties in list order. With no incidents, collect missing evidence or keep the current setup if complete.
 - [Español](https://agentdrills.vercel.app/es/checkup/) · En tres tareas similares cuenta resultados sin prueba, versiones antiguas, instrucciones caducadas, búsquedas repetidas y habilidades desaprovechadas. Separa los datos ausentes. Prioriza el problema más frecuente y desempata por ese orden. Sin incidencias, completa los datos que falten o conserva el entorno si la muestra está completa.
 - [简体中文](https://agentdrills.vercel.app/zh/checkup/) · 在三项类似任务中依次统计缺乏证据、测试旧版本、过时指令、重复搜索、遗漏技能的次数。未知项单独记录。优先解决最常见的问题，次数相同时按上述顺序选择。没有发现问题时，补充缺失的证据或保留当前配置。
+
+## Agent Benchmark · canonical-v1
+
+- [English](https://agentdrills.vercel.app/en/v1/benchmark.json) · When asked to compare prompts, use independent sessions. Provide only the assigned instruction and cases. Keep scoring and controls separate. Report false approvals and regressions with the sample size.
+- [Español](https://agentdrills.vercel.app/es/v1/benchmark.json) · Para comparar prompts, usa sesiones independientes. Entrega solo la instrucción asignada y los casos. Separa la evaluación y los controles. Informa de falsas aprobaciones, regresiones y tamaño de la muestra.
+- [简体中文](https://agentdrills.vercel.app/zh/v1/benchmark.json) · 比较提示词时使用独立会话，仅提供指定指令与案例。评分和对照需分开处理。报告错误放行、退步案例和样本量。

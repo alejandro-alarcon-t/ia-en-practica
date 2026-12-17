@@ -28,7 +28,7 @@ test('Parity, links, canonical metadata and feeds · '+l,()=>{
  assert(read('sitemap.xml').includes(href))
  assert(read(p+'drills/'+x.id+'/index.html').includes('data-copy'))
  }
- for(const path of ['','checkup/','changes/','subscribe/','agents/','labs/','labs/teams/','labs/batch/','labs/sponsor/','privacy/',...items.map(x=>'drills/'+x.id+'/')]){
+ for(const path of ['','benchmark/','checkup/','changes/','subscribe/','agents/','labs/','labs/teams/','labs/batch/','labs/sponsor/','privacy/',...items.map(x=>'drills/'+x.id+'/')]){
  const page=read(p+path+'index.html')
  for(const alt of languages)assert(page.includes('/'+alt+'/'+path+'"'))
  for(const [,url] of page.matchAll(/(?:href|src)="(\/[^"#]*)/g))if(!url.startsWith('/_vercel/'))assert(existsSync('dist'+url+(url.endsWith('/')?'index.html':'')),url)
@@ -48,7 +48,7 @@ test('MCP stdio · '+l,()=>{
  assert.equal(r.status,0)
  const results=r.stdout.trim().split('\n').map(s=>JSON.parse(s))
  assert.equal(results[0].result.protocolVersion,'2025-06-18')
- assert.equal(results[1].result.tools.length,3)
+ assert.equal(results[1].result.tools.length,4)
  assert(JSON.parse(results[2].result.content[0].text).some(x=>x.id==='living-wiki'))
  assert.equal(JSON.parse(results[3].result.content[0].text).language,l)
  assert.equal(results[4].result.isError,true)

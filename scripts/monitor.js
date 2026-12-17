@@ -1,5 +1,6 @@
 import { records as catalog, languages } from "./catalog.js";
 import { mkdirSync, writeFileSync } from "node:fs";
+import {challenge} from '../public/benchmark.js'
 const root = process.env.SITE_URL;
 const sources = [
   ...new Set(catalog.flatMap((x) => x.sources.map((s) => s.url))),
@@ -7,8 +8,8 @@ const sources = [
 const discovery='/.well-known/agent-skills/'
 const evidence = new Map(catalog.filter(x=>x.experiment).flatMap(({experiment:e})=>
   [e.report,e.script].map(url=>[new URL(url).pathname,e.revision])))
-const routes = ['/checkup.js','/checkup-ui.js',...evidence.keys(),discovery+'index.json',discovery+'agent-drills/SKILL.md','/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
- '','checkup/','changes/','v1/checkup.json','v1/sources.json','setup-audit/','agents/','labs/','privacy/','labs/batch/','labs/sponsor/','labs/teams/','subscribe/','llms.txt','feed.xml','v1/index.json','v1/setup.json',
+const routes = ['/benchmark.js','/benchmark-ui.js','/checkup.js','/checkup-ui.js',...evidence.keys(),discovery+'index.json',discovery+'agent-drills/SKILL.md','/llms.txt','/sitemap.xml','/robots.txt', ...languages.flatMap(l=>[
+ '','benchmark/','v1/benchmark.json','checkup/','changes/','v1/checkup.json','v1/sources.json','setup-audit/','agents/','labs/','privacy/','labs/batch/','labs/sponsor/','labs/teams/','subscribe/','llms.txt','feed.xml','v1/index.json','v1/setup.json',
  ...catalog.flatMap(x=>['drills/'+x.id+'/','v1/'+x.id+'.json','v1/'+x.id+'.md'])
  ].map(p=>'/'+l+'/'+p))]
 if (root && !/^https:\/\/[a-z0-9.-]+$/.test(root))
@@ -26,6 +27,12 @@ async function inspect(url) {
     if (site && ok) {
       const text = await r.text();
       ok = text.length > 25 && !text.includes("localhost:");
+      if(url.endsWith('/benchmark.js')||url.endsWith('/benchmark-ui.js')){
+        const {readFileSync}=await import('node:fs')
+        ok &&= text===readFileSync('public'+new URL(url).pathname,'utf8')
+      }
+      if(url.endsWith('/benchmark/'))ok &&= text.includes('id="bench-form"')&&text.includes('/benchmark-ui.js')
+      if(url.endsWith('/v1/benchmark.json'))ok &&= JSON.stringify(JSON.parse(text))===JSON.stringify(challenge(new URL(url).pathname.split('/')[1]))
       if(url.endsWith('/checkup/'))ok &&= text.includes('id="check-form"')&&text.includes('/checkup-ui.js')
       if(url.endsWith('/v1/checkup.json'))ok &&= JSON.parse(text).questions.length===5
       if(url.endsWith('/v1/sources.json'))ok &&= new Set(JSON.parse(text).sources.flatMap(s=>s.drills.map(d=>d.id))).size===catalog.length

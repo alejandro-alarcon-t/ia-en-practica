@@ -22,7 +22,7 @@ export function validate(x){
    assert.equal(typeof r.canonical,'boolean')
   }
  }
- str(x.id);assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.id)&&!['index','setup','sources','checkup'].includes(x.id))
+ str(x.id);assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.id)&&!['index','setup','sources','checkup','benchmark'].includes(x.id))
  assert(new Date(x.date).toISOString().slice(0,10)===x.date)
  assert(Number.isInteger(x.minutes)&&x.minutes>0&&x.minutes<=60)
  assert(Object.hasOwn(topics,x.category))

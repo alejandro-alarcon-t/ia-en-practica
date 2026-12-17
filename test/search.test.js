@@ -9,7 +9,7 @@ const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const origin = new URL(urls[0]).origin
 const tags={zh:'zh-Hans',es:'es',en:'en'}
 test('Discovery excludes offer receipts and lists every canonical once',()=>{
- assert.equal(urls.length, languages.length*(catalog().length+7))
+ assert.equal(urls.length, languages.length*(catalog().length+8))
  assert.equal(new Set(urls).size,urls.length)
  assert(read('robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'))
  for(const url of urls) {

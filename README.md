@@ -111,3 +111,30 @@ npx skills add https://agentdrills.vercel.app --skill agent-drills
 - Daily at 03:17 UTC, compare selected public passages against the last successful hashes in the Actions cache, falling back to scripts/source-baseline.json. An inaccessible source retains its previous hash. A digest change triggers editorial review. Append verified revisions to the drill’s updates with date, cited source URL and text in en, es and zh.
 - A las 03:17 UTC se comparan pasajes públicos seleccionados con las últimas huellas válidas en caché o con la referencia inicial. Si una fuente falla se conserva su huella. Cada diferencia requiere revisión. Añade a updates las correcciones verificadas con fecha, URL citada y texto en los tres idiomas.
 - 每天 03:17 UTC，将选定的公开段落与缓存中上次成功读取的哈希值或初始基线比较。访问失败时保留上次的值。差异需经编辑核实。确认后在练习的 updates 中追加日期、已引用的来源网址和三种语言的说明。
+
+## Agent Benchmark · canonical-v1
+
+[English](https://agentdrills.vercel.app/en/benchmark/) · [Español](https://agentdrills.vercel.app/es/benchmark/) · [简体中文](https://agentdrills.vercel.app/zh/benchmark/)
+
+- Compare the same model in two fresh sessions. Send one prompt per session. Save only its JSON labels as A.json and B.json. Grade separately. The controls are deterministic examples. Eight public cases cannot establish a general model improvement.
+- Abre dos sesiones nuevas del mismo modelo. Envía un prompt a cada una. Guarda solo los veredictos JSON en A.json y B.json. Evalúa por separado. Los controles son ejemplos programados. Ocho casos públicos no demuestran una mejora general del modelo.
+- 在同一模型的两个新会话中分别发送一个提示词，仅将 JSON 判定存为 A.json 和 B.json。单独评分。对照结果由规则生成。八个公开案例不足以证明模型整体改进。
+
+```sh
+node scripts/benchmark.js es A
+node scripts/benchmark.js es B
+node scripts/benchmark.js es A.json B.json
+node scripts/benchmark.js es --controls
+```
+
+MCP `agent_benchmark` · `{"language":"es"}` → `instructions` + `cases` · `{"language":"es","suite":"canonical-v1","A":{…},"B":{…}}` → `before`, `after`, `fixed`, `regressed`, `decisions`.
+
+GitHub Actions · Agent Drills health · `reports/benchmark-{en,es,zh}.json`
+
+```sh
+node scripts/benchmark.js es --run /path/to/trusted-stateless-adapter
+```
+
+- Two local processes, one per prompt. Use a trusted executable that starts a clean session on every call, reads UTF-8 from stdin and writes only the verdict JSON to stdout within 120 seconds. It inherits your environment and permissions. Provider fees may apply. The scheduled job only runs the deterministic controls.
+- El comando inicia dos procesos locales. Usa un ejecutable de confianza que abra una sesión limpia por llamada, lea UTF-8 por stdin y devuelva solo el JSON por stdout en 120 segundos. Hereda tu entorno y permisos. Tu proveedor podría cobrar por las llamadas. La tarea programada solo ejecuta los controles deterministas.
+- 每条提示词对应一个本地进程。请使用可信程序，每次启动新会话，从标准输入读取 UTF-8 文本，在 120 秒内仅向标准输出写入 JSON 判定结果。程序继承当前环境和权限。提供商可能收费。定时任务仅执行确定性对照。
