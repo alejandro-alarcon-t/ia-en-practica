@@ -4,9 +4,31 @@ const lang=document.body.dataset.lang,w=words[lang]
 const byId=id=>document.getElementById(id)
 const input=byId('instructions'),list=byId('findings'),heading=byId('outcome')
 const initial=list.cloneNode(true)
-let report
+const poll=byId('outcome-poll')
+let report,voted=false,pending=false,sample=false
+for(const button of poll.querySelectorAll('button')){
+ button.onclick=async()=>{
+  if(pending||voted||poll.hidden)return
+  pending=true
+  const buttons=poll.querySelectorAll('button')
+  for(const b of buttons)b.disabled=true
+  try{
+   const r=await fetch('https://agentdrills-outcomes.aleibz12.workers.dev/doctor/1.1.0',{
+    method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+    headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),
+    body:JSON.stringify({language:lang,outcome:button.dataset.outcome})})
+   if(r.status!==204)throw Error()
+   voted=true
+   byId('response').textContent=w.feedback[6]
+  }catch{
+   byId('response').textContent=w.feedback[7]
+   for(const b of buttons)b.disabled=false
+  }finally{pending=false}
+ }
+}
 function reset(){
  byId("sample").disabled=!!input.value.trim()&&input.value!==w.example
+ poll.hidden=true
  report=null
  byId('export').hidden=true
  byId('problem').textContent=''
@@ -54,13 +76,14 @@ function analyze(){
  report.warnings.forEach(row)
  report.coverage.filter(c=>!c.line).forEach(row)
  report.coverage.filter(c=>c.line).forEach(row)
+ poll.hidden=sample||voted||input.value===w.example
  byId('export').hidden=false
  heading.focus({preventScroll:true})
  if(matchMedia('(max-width:760px)').matches)heading.scrollIntoView({block:'start'})
 }
-input.oninput=reset
-byId('sample').onclick=()=>{input.value=w.example;analyze()}
-byId('wipe').onclick=()=>{input.value='';reset();input.focus()}
+input.oninput=()=>{if(!input.value.trim())sample=false;reset()}
+byId('sample').onclick=()=>{sample=true;input.value=w.example;analyze()}
+byId('wipe').onclick=()=>{sample=false;input.value='';reset();input.focus()}
 byId('analyze').onclick=analyze
 byId('export').onclick=()=>{
  if(!report)return

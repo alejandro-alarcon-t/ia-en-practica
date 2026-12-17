@@ -18,3 +18,28 @@ jobs:
         uses: ./
         with:
           strict: 'true'
+      - name: Evaluate Doctor against synthetic cases
+        run: node eval/run.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doctor-evaluation
+          path: reports/doctor-*.json
+          retention-days: 30
+  langfuse:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DOCTOR_LANGFUSE_BASE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Export synthetic metrics to Langfuse
+        run: node eval/run.js --langfuse
+        env:
+          LANGFUSE_BASE_URL: ${{ vars.DOCTOR_LANGFUSE_BASE_URL }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.DOCTOR_LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.DOCTOR_LANGFUSE_SECRET_KEY }}

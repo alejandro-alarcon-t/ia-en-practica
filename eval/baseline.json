@@ -1,0 +1,146 @@
+{
+  "dataset": "doctor-synthetic-v1",
+  "engine": "local-rules",
+  "model": null,
+  "inferenceCostUsd": 0,
+  "overall": {
+    "n": 84,
+    "tp": 29,
+    "tn": 31,
+    "fp": 11,
+    "fn": 13,
+    "precision": 0.725,
+    "recall": 0.6905,
+    "f1": 0.7073
+  },
+  "byRule": {
+    "scope": {
+      "n": 12,
+      "tp": 3,
+      "tn": 3,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "check": {
+      "n": 12,
+      "tp": 6,
+      "tn": 3,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.6667,
+      "recall": 1,
+      "f1": 0.8
+    },
+    "proof": {
+      "n": 12,
+      "tp": 3,
+      "tn": 4,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.6,
+      "recall": 0.5,
+      "f1": 0.5455
+    },
+    "limits": {
+      "n": 12,
+      "tp": 3,
+      "tn": 3,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "duplicate": {
+      "n": 12,
+      "tp": 5,
+      "tn": 6,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.8333,
+      "f1": 0.9091
+    },
+    "managers": {
+      "n": 12,
+      "tp": 3,
+      "tn": 6,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "conflict": {
+      "n": 12,
+      "tp": 6,
+      "tn": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "byLanguage": {
+    "en": {
+      "n": 28,
+      "tp": 10,
+      "tn": 9,
+      "fp": 5,
+      "fn": 4,
+      "precision": 0.6667,
+      "recall": 0.7143,
+      "f1": 0.6897
+    },
+    "es": {
+      "n": 28,
+      "tp": 10,
+      "tn": 11,
+      "fp": 3,
+      "fn": 4,
+      "precision": 0.7692,
+      "recall": 0.7143,
+      "f1": 0.7407
+    },
+    "zh": {
+      "n": 28,
+      "tp": 9,
+      "tn": 11,
+      "fp": 3,
+      "fn": 5,
+      "precision": 0.75,
+      "recall": 0.6429,
+      "f1": 0.6923
+    }
+  },
+  "failures": [
+    "scope-2-en",
+    "scope-2-es",
+    "scope-2-zh",
+    "scope-3-en",
+    "scope-3-es",
+    "scope-3-zh",
+    "check-3-en",
+    "check-3-es",
+    "check-3-zh",
+    "proof-2-en",
+    "proof-2-es",
+    "proof-2-zh",
+    "proof-3-en",
+    "proof-3-zh",
+    "limits-2-en",
+    "limits-2-es",
+    "limits-2-zh",
+    "limits-3-en",
+    "limits-4-en",
+    "limits-4-es",
+    "duplicate-2-zh",
+    "managers-2-en",
+    "managers-2-es",
+    "managers-2-zh"
+  ]
+}

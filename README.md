@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - uses: alejandro-alarcon-t/ia-en-practica@doctor-v1.0.0
+      - uses: alejandro-alarcon-t/ia-en-practica@doctor-v1.1.0
         with:
           language: en
           strict: 'false'

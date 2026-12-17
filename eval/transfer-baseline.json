@@ -1,0 +1,140 @@
+{
+  "dataset": "doctor-transfer-v1",
+  "engine": "local-rules",
+  "model": null,
+  "inferenceCostUsd": 0,
+  "overall": {
+    "n": 42,
+    "tp": 12,
+    "tn": 12,
+    "fp": 9,
+    "fn": 9,
+    "precision": 0.5714,
+    "recall": 0.5714,
+    "f1": 0.5714
+  },
+  "byRule": {
+    "scope": {
+      "n": 6,
+      "tp": 3,
+      "tn": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1,
+      "f1": 0.6667
+    },
+    "check": {
+      "n": 6,
+      "tp": 3,
+      "tn": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1,
+      "f1": 0.6667
+    },
+    "proof": {
+      "n": 6,
+      "tp": 3,
+      "tn": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1,
+      "f1": 0.6667
+    },
+    "limits": {
+      "n": 6,
+      "tp": 1,
+      "tn": 3,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.3333,
+      "f1": 0.5
+    },
+    "duplicate": {
+      "n": 6,
+      "tp": 2,
+      "tn": 3,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.6667,
+      "f1": 0.8
+    },
+    "managers": {
+      "n": 6,
+      "tp": 0,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    "conflict": {
+      "n": 6,
+      "tp": 0,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    }
+  },
+  "byLanguage": {
+    "en": {
+      "n": 14,
+      "tp": 5,
+      "tn": 4,
+      "fp": 3,
+      "fn": 2,
+      "precision": 0.625,
+      "recall": 0.7143,
+      "f1": 0.6667
+    },
+    "es": {
+      "n": 14,
+      "tp": 4,
+      "tn": 4,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.5714,
+      "recall": 0.5714,
+      "f1": 0.5714
+    },
+    "zh": {
+      "n": 14,
+      "tp": 3,
+      "tn": 4,
+      "fp": 3,
+      "fn": 4,
+      "precision": 0.5,
+      "recall": 0.4286,
+      "f1": 0.4615
+    }
+  },
+  "failures": [
+    "scope-2-en",
+    "scope-2-es",
+    "scope-2-zh",
+    "check-2-en",
+    "check-2-es",
+    "check-2-zh",
+    "proof-2-en",
+    "proof-2-es",
+    "proof-2-zh",
+    "limits-1-es",
+    "limits-1-zh",
+    "duplicate-1-zh",
+    "managers-1-en",
+    "managers-1-es",
+    "managers-1-zh",
+    "conflict-1-en",
+    "conflict-1-es",
+    "conflict-1-zh"
+  ]
+}

@@ -560,3 +560,6 @@ progress{height:9px;width:62%;accent-color:#d9401a}
  .doctor h2{font-size:23px}
 }
 .doctor button:disabled{opacity:.5;cursor:default}
+#outcome-poll{border-top:1px solid #c8c9bc;margin-top:30px;padding-top:24px}
+#outcome-poll p{font-size:15px;margin:12px 0;max-width:760px;color:#51544a}
+#outcome-poll button{min-width:88px}

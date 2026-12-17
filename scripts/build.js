@@ -149,7 +149,7 @@ for(const lang of languages){
  const doctor=doctorWords[lang]
  const doctorLink=`<a class="doctor-link" href="${home}agents-md-doctor/">${doctor.title} →</a>`
  page('agents-md-doctor/','AGENTS.md Doctor · '+doctor.title,doctor.intro,doctorPage(lang))
- save('v1/doctor.json',{version:1,language:lang,mode:'local_only',maxBytes,limitations:doctor.limit,
+ save('v1/doctor.json',{version:1,language:lang,mode:'local_only',engine:'local-rules',engineVersion:'1.1.0',model:null,inferenceCostUsd:0,maxBytes,limitations:doctor.limit,
    url:root+home+'agents-md-doctor/',rules:ruleIds.map((id,i)=>({id,kind:i<4?'coverage':'warning',title:doctor.rules[id][0],tip:doctor.rules[id][1]}))})
  const topics=[...new Set(items.map(x=>x.topic))]
  page('',heading,u.desc,`<section class="hero"><div><small><i></i> ${u.field}</small><h1>${u.hero}</h1><p>${u.desc}</p>${doctorLink}<ul class="entry-points">${['agent-instructions','skill-audit','verification-map'].map((id,i)=>'<li>'+local(pathOf({id}),u.starts[i]+' →')+'</li>').join('')}</ul></div><img src="/orbit.svg" alt=""></section>
@@ -198,7 +198,7 @@ for(const lang of languages){
  const weekly=weeklyPage({lang,items,root,home,esc,back})
  save('weekly.xml',weekly.xml)
  page('subscribe/','Agent Drills Weekly · '+u.subscribe,weekly.intro,weekly.html+`<h2>RSS · ${u.library}</h2><p>${u.rss}</p>${copy(root+home+'feed.xml',u.copyurl,'rss')}${local('feed.xml',u.open)}</article>`)
- page('privacy/',u.privacy+' · '+brand,u.data,`<article>${back}<h1>${u.privacy}</h1><p>${u.data}</p><p>${u.checkPrivacy}</p><p>AGENTS.md Doctor · ${doctor.privacy}</p><p>${weekly.privacy}</p>${link('https://vercel.com/docs/analytics/privacy-policy','Vercel Web Analytics')}</article>`)
+ page('privacy/',u.privacy+' · '+brand,u.data,`<article>${back}<h1>${u.privacy}</h1><p>${u.data}</p><p>${u.checkPrivacy}</p><p>AGENTS.md Doctor · ${doctor.privacy} ${doctor.feedback[5]}</p><p>${weekly.privacy}</p>${link('https://vercel.com/docs/analytics/privacy-policy','Vercel Web Analytics')}</article>`)
  for (const [id,price,term] of offers) {
  page('labs/'+id+'/',u[id]+' · '+brand,u[id+'Desc'],`<article>${back}<small>${u.plans}</small><h1>${u[id]}</h1><p>${u[id+'Desc']}</p><strong>${price} / ${u[term]}</strong><p id="receipt" data-offer="${id}" hidden>${u.thanks}</p><p>${u.intro}</p><h2>${u.example}</h2>${local(pathOf(items.find(x=>x.id===({teams:'skill-audit',batch:'model-evals',sponsor:'daily-routines'})[id])),u.steps)}<hr>${local('labs/',u.plans)}</article>`)
  }
