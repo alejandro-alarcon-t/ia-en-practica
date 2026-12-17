@@ -50,6 +50,9 @@ function art(i) {
 }
 
 import {ui} from './ui.js'
+import {checkupPage} from './checkup-page.js'
+import {questionnaire,messages} from '../public/checkup.js'
+import {lineage} from './lineage.js'
 const brand='Agent Drills'
 const names={en:'EN',es:'ES',zh:'中文'}
 const tag=l=>l==='zh'?'zh-Hans':l
@@ -64,7 +67,7 @@ function metadata({root,home,lang,path,canonical,title,description,drill,list}){
  if(drill){
    const resource={'@type':'LearningResource','@id':canonical+'#drill',url:canonical,
      name:drill.title,description,author:{'@type':'Organization',name:brand,url:root+'/'},
-     inLanguage:tag(lang),datePublished:drill.date,timeRequired:'PT'+drill.minutes+'M',
+     inLanguage:tag(lang),datePublished:drill.date,dateModified:drill.updates?.at(-1)?.date??drill.date,timeRequired:'PT'+drill.minutes+'M',
      isAccessibleForFree:true,learningResourceType:'exercise',about:drill.topic,
      citation:drill.sources.map(s=>({'@type':'CreativeWork',name:s.title,url:s.url,author:{'@type':['Agent Drills','Qwen Code','QwenLM'].includes(s.author)?'Organization':'Person',name:s.author}}))}
    graph.push(resource)
@@ -113,7 +116,7 @@ const pathOf=x=>'drills/'+x.id+'/'
 const link=(path,label)=>`<a href="${path}">${label}</a>`
 const offers=[['teams','49 €','one'],['batch','9 €','month'],['sponsor','150 €','issue']]
 for(const lang of languages){
- const u=ui[lang],items=catalog(lang),home=href(lang)
+ const u=ui[lang],items=catalog(lang),home=href(lang),c=messages[lang]
  const local=(path,label)=>link(home+path,label)
  const save=(path,data)=>put(lang+'/'+path,data)
  const format=x=>x.experiment?u.experiment:x.story?u.caseStudy:''
@@ -127,20 +130,30 @@ for(const lang of languages){
  const switcher=languages.map(l=>`<a lang="${tag(l)}" hreflang="${tag(l)}" ${l===lang?'aria-current="page"':''} href="${href(l,path)}">${names[l]}</a>`).join('')
  save(path+'index.html',`<!doctype html><html lang="${tag(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}">${meta}<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" href="${home}feed.xml"><link rel="canonical" href="${canonical}">${alternate}<link rel="alternate" hreflang="x-default" href="${root+href('en',path)}"><script defer src="/app.js"></script><script defer src="/_vercel/insights/script.js"></script></head><body data-lang="${lang}" data-copy-ok="${u.copied}" data-copy-error="${u.manual}">
  <header><a class="brand" href="${home}"><img src="/mark.svg" width="36" alt="">${brand}</a>
- <nav>${local('#library',u.library)}${local('agents/',u.agents)}${local('labs/',u.plans)}<a class="rss" href="${home}subscribe/">${u.subscribe}</a></nav><div class="langs">${switcher}</div></header>
- <main>${body}</main><footer><b>${brand}</b>${local('privacy/',u.privacy)}${local('llms.txt','llms.txt')}${local('v1/index.json','JSON')}${local('feed.xml','RSS')}</footer></body></html>`)
+ <nav>${local('#library',u.library)}${local('checkup/',c.nav)}${local('agents/',u.agents)}${local('labs/',u.plans)}<a class="rss" href="${home}subscribe/">${u.subscribe}</a></nav><div class="langs">${switcher}</div></header>
+ <main>${body}</main><footer><b>${brand}</b>${local('changes/',u.updates)}${local('privacy/',u.privacy)}${local('llms.txt','llms.txt')}${local('v1/index.json','JSON')}${local('feed.xml','RSS')}</footer></body></html>`)
  }
  const back=`<a class="back" href="${home}#library">${u.back}</a>`
  const copy=(text,label,id)=>`<aside><button data-copy="#clip" data-item="${id}">${label}</button><pre id="clip">${esc(text)}</pre></aside>`
  const setup=items.filter(x=>x.category==='setup')
  const guideLink=`<a class="guide-link" href="${home+guidePath}">${u.guideLabel} →</a>`
  const topics=[...new Set(items.map(x=>x.topic))]
- page('',heading,u.desc,`<section class="hero"><div><small><i></i> ${u.field}</small><h1>${u.hero}</h1><p>${u.desc}</p><a class="today" href="${home+pathOf(setup[0])}" id="today" data-label="${u.today}">${u.today} · ${esc(setup[0].title)}</a>${guideLink}</div><img src="/orbit.svg" alt=""></section>
+ page('',heading,u.desc,`<section class="hero"><div><small><i></i> ${u.field}</small><h1>${u.hero}</h1><p>${u.desc}</p><a class="check-link" href="${home}checkup/">${c.cta} →</a><a class="today" href="${home+pathOf(setup[0])}" id="today" data-label="${u.today}">${u.today} · ${esc(setup[0].title)}</a>${guideLink}</div><img src="/orbit.svg" alt=""></section>
  <section id="library"><div class="bar"><h2>${u.drills} <sup id="count" aria-live="polite">${String(items.length).padStart(2,'0')}</sup></h2>
  <label><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="${u.search}" placeholder="${u.search}"></label></div>
  <div class="filters">${['',...topics].map(t=>`<button data-filter="${esc(t)}" aria-pressed="${!t}">${esc(t||u.all)}</button>`).join('')}</div>
  ${items.map((x,i)=>`<a href="${home+pathOf(x)}" class="row" data-category="${x.category}" data-topic="${esc(x.topic)}" data-words="${esc([x.id,x.title,x.summary,x.topic,authors(x),...languages.flatMap(l=>catalog(l)[i].tags)].join(' '))}">${art(i)}<div><small>${x.story?`<span class="edition">${format(x)}</span> `:""}${esc(x.topic)} &nbsp; / &nbsp; ${x.minutes} ${u.mins}</small><h3>${esc(x.title)}</h3><span>${esc(x.summary)}</span></div><div class="by">${esc(authors(x))}</div><b><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19 19 3M4 3H19V18"/></svg></b></a>`).join('')}
  <div id="empty" hidden><p>${u.empty}</p><button id="reset">${u.reset}</button></div></section>`)
+ const index=lineage(items,root+home)
+ save('v1/sources.json',{language:lang,...index})
+ save('v1/checkup.json',questionnaire(lang))
+ page('checkup/','Agent Checkup · '+c.title,c.intro,checkupPage(lang))
+ page('changes/',u.updates+' · '+brand,u.history,`<article>${back}<small>Agent Drills</small><h1>${u.updates}</h1>
+ <p>${u.history}</p>
+ ${index.updates.map(e=>`<section class="revision"><small>${e.date}</small><h2>${local(pathOf(e.drill),esc(e.drill.title))}</h2><p>${esc(e.text)}</p>${link(esc(e.source),u.sources)}</section>`).join('')}
+ <h2>${u.sourceMap}</h2>${local('v1/sources.json','JSON')}
+ ${index.sources.map(s=>`<details class="source"><summary>${esc(s.author)} · ${esc(s.title)} (${s.drills.length})</summary><ul>${s.drills.map(d=>'<li>'+local(pathOf(d),esc(d.title))+'</li>').join('')}</ul>${link(esc(s.url),u.sources)}</details>`).join('')}
+ </article>`)
  const extra=setup.filter(x=>!guideIds.includes(x.id))
  page(guidePath,u.guideTitle+' · '+brand,u.guideIntro,`<article>${back}<small>${u.guideLabel}</small><h1>${u.guideTitle}</h1>
  <p class="answer" id="answer">${u.guideIntro}</p><p><b>${u.readonly}</b></p>
@@ -155,17 +168,17 @@ for(const lang of languages){
  page(pathOf(x),x.title+' · '+brand,x.summary,`<article>${back}<small>${x.story?`<span class="edition">${format(x)}</span> `:""}${x.topic} / ${x.minutes} ${u.mins} / ${x.date}</small><h1>${esc(x.title)}</h1><p class="answer" id="answer">${esc(x.summary)}</p>${x.story?`<a class="skip-case" href="#steps">${u.toPrompt} ↓</a>`+caseBody(x,u):""}<h2 id="method">${u.method}</h2><p>${esc(x.idea)}</p><h2 id="input">${u.input}</h2>${esc(x.input)}
  ${x.category==='setup'?'<p><b>'+u.readonly+'</b></p>':''}<h2 id="steps">${u.steps}</h2><ol>${x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>${copy(x.prompt,u.copy,x.id)}${x.story?`<h2>${u.example}</h2><p>${inline(x.story.example)}</p>`:""}
  <h2 id="success">${u.success}</h2>${esc(x.success)}<p><b>${u.limit}</b> · ${esc(x.limit)}</p>
- <h2 id="sources">${u.sources}</h2>${links}<p>${x.experiment?u.measured:u.original}</p><span class="formats">${local('v1/'+x.id+'.json','JSON')} · ${local('v1/'+x.id+'.md','Markdown')}</span>${next?`<hr>${u.next} · ${local(pathOf(next),esc(next.title))}`:''}${x.category==='setup'?guideLink:''}</article>`,x)
+ ${x.updates?`<h2>${local("changes/",u.updates)}</h2>`+x.updates.map(e=>`<p><small>${e.date}</small> · ${esc(e.text)} ${link(esc(e.source),"↗")}</p>`).join(""):""}<h2 id="sources">${u.sources}</h2>${links}<p>${x.experiment?u.measured:u.original}</p><span class="formats">${local('v1/'+x.id+'.json','JSON')} · ${local('v1/'+x.id+'.md','Markdown')}</span>${next?`<hr>${u.next} · ${local(pathOf(next),esc(next.title))}`:''}${x.category==='setup'?guideLink:''}</article>`,x)
  save('v1/'+x.id+'.json',x)
- save('v1/'+x.id+'.md',['# '+x.title,x.date,root+home+pathOf(x),x.summary,...(x.story?[caseBody(x,u,true)]:[]),'## '+u.method,x.idea,'## '+u.input,x.input,'## '+u.steps,x.steps.map((s,i)=>i+1+'. '+s).join('\n'),'## '+u.prompt,x.prompt,...(x.story?['## '+u.example,x.story.example]:[]),'## '+u.success,x.success,'## '+u.limit,x.limit,'## '+u.sources,...x.sources.map(s=>`- [${s.author} — ${s.title}](${s.url})`)].join('\n\n'))
+ save('v1/'+x.id+'.md',['# '+x.title,x.date,root+home+pathOf(x),x.summary,...(x.story?[caseBody(x,u,true)]:[]),'## '+u.method,x.idea,'## '+u.input,x.input,'## '+u.steps,x.steps.map((s,i)=>i+1+'. '+s).join('\n'),'## '+u.prompt,x.prompt,...(x.story?['## '+u.example,x.story.example]:[]),'## '+u.success,x.success,'## '+u.limit,x.limit,...(x.updates?['## '+u.updates,...x.updates.map(e=>e.date+' · '+e.text+' '+e.source)]:[]),'## '+u.sources,...x.sources.map(s=>`- [${s.author} — ${s.title}](${s.url})`)].join('\n\n'))
  }
  save('v1/index.json',{version:1,language:lang,items:items.map(x=>({...x,href:root+home+pathOf(x)}))})
  save('v1/setup.json',{version:1,language:lang,mode:'read_only',requires:'user_selected_redacted_input',forbidden:['secrets','unapproved_history','network_calls','command_execution','file_changes'],output:['diagnosis','evidence','reversible_change','baseline','retest','stop_condition'],rotation:'floor(unix_seconds / 86400) % items.length',items:setup})
- save('llms.txt',`# ${brand}\n\n> ${u.desc}\n\n[${u.guideTitle}](${root+home+guidePath})\n\n## API\n- [Agent Skills](${root}/${skillPath}index.json)\n- [${u.setup}](${root+home}v1/setup.json)\n- [JSON](${root+home}v1/index.json)\n- [${u.agents}](${root+home}agents/)\n- MCP: ${root}/api/mcp (language="${lang}")\n\n## ${u.drills}\n`+items.map(x=>`- [${x.title}](${root+home}v1/${x.id}.md): ${x.summary}`).join('\n'))
+ save('llms.txt',`# ${brand}\n\n> ${u.desc}\n\n[${u.guideTitle}](${root+home+guidePath})\n\n## API\n- [Agent Checkup](${root+home}v1/checkup.json) · MCP agent_checkup\n- [${u.sourceMap}](${root+home}v1/sources.json)\n- [Agent Skills](${root}/${skillPath}index.json)\n- [${u.setup}](${root+home}v1/setup.json)\n- [JSON](${root+home}v1/index.json)\n- [${u.agents}](${root+home}agents/)\n- MCP: ${root}/api/mcp (language="${lang}")\n\n## ${u.drills}\n`+items.map(x=>`- [${x.title}](${root+home}v1/${x.id}.md): ${x.summary}`).join('\n'))
 
- page('agents/',u.apiTitle+' · '+brand,u.api,`<article>${back}<small>API / v1</small><h1>${u.agents}</h1><p>${u.api}</p>${local('llms.txt','llms.txt')} · ${local('v1/index.json','JSON')}${copy(`curl -fsSL ${root+home}v1/index.json | jq '.items[] | {id,title,tags}'`,u.copyquery,'api')}<h2>${u.install}</h2><p>${u.installNote}</p>${link('/'+skillPath+'agent-drills/SKILL.md','SKILL.md')} · ${link('/'+skillPath+'index.json','JSON')}<pre>npx skills add ${root} --skill agent-drills</pre><h2>${u.setup}</h2>${local('v1/setup.json','setup.json')}<p>${u.how}</p><h2>${u.mcp}</h2><code>${root}/api/mcp</code><p>${u.protocol}</p><pre>{"name":"search_experiments","arguments":{"language":"${lang}","query":"skills"}}</pre><pre>{"name":"get_experiment","arguments":{"language":"${lang}","id":"skill-audit"}}</pre><p>${link('https://github.com/alejandro-alarcon-t/ia-en-practica',u.local)}</p><h2>${u.example}</h2>${local('v1/skill-audit.json','JSON')} · ${local('v1/skill-audit.md','Markdown')}</article>`)
+ page('agents/',u.apiTitle+' · '+brand,u.api,`<article>${back}<small>API / v1</small><h1>${u.agents}</h1><p>${u.api}</p>${local('llms.txt','llms.txt')} · ${local('v1/index.json','JSON')}${copy(`curl -fsSL ${root+home}v1/index.json | jq '.items[] | {id,title,tags}'`,u.copyquery,'api')}<h2>${u.install}</h2><p>${u.installNote}</p>${link('/'+skillPath+'agent-drills/SKILL.md','SKILL.md')} · ${link('/'+skillPath+'index.json','JSON')}<pre>npx skills add ${root} --skill agent-drills</pre><h2>${u.setup}</h2>${local('v1/setup.json','setup.json')}<p>${u.how}</p><h2>${u.mcp}</h2><code>${root}/api/mcp</code><p>${u.protocol}</p><pre>{"name":"search_experiments","arguments":{"language":"${lang}","query":"skills"}}</pre><pre>{"name":"get_experiment","arguments":{"language":"${lang}","id":"skill-audit"}}</pre><p>${link('https://github.com/alejandro-alarcon-t/ia-en-practica',u.local)}</p><h2>${local('checkup/','Agent Checkup')}</h2><p>${u.checkAPI}</p>${local('v1/checkup.json','JSON')} · ${local('v1/sources.json',u.sourceMap)}<pre>{"name":"agent_checkup","arguments":{"language":"${lang}","counts":{"verification-map":2,"stale-build":0,"agent-instructions":1,"context-map":null,"skill-audit":0}}}</pre><h2>${u.example}</h2>${local('v1/skill-audit.json','JSON')} · ${local('v1/skill-audit.md','Markdown')}</article>`)
  page('subscribe/',u.subscribe+' · '+brand,u.rss,`<article>${back}<small>RSS / XML</small><h1>${u.feed}</h1><p>${u.rss}</p>${copy(root+home+'feed.xml',u.copyurl,'rss')}${local('feed.xml',u.open)}</article>`)
- page('privacy/',u.privacy+' · '+brand,u.data,`<article>${back}<h1>${u.privacy}</h1><p>${u.data}</p>${link('https://vercel.com/docs/analytics/privacy-policy','Vercel Web Analytics')}</article>`)
+ page('privacy/',u.privacy+' · '+brand,u.data,`<article>${back}<h1>${u.privacy}</h1><p>${u.data}</p><p>${u.checkPrivacy}</p>${link('https://vercel.com/docs/analytics/privacy-policy','Vercel Web Analytics')}</article>`)
  for (const [id,price,term] of offers) {
  page('labs/'+id+'/',u[id]+' · '+brand,u[id+'Desc'],`<article>${back}<small>${u.plans}</small><h1>${u[id]}</h1><p>${u[id+'Desc']}</p><strong>${price} / ${u[term]}</strong><p id="receipt" data-offer="${id}" hidden>${u.thanks}</p><p>${u.intro}</p><h2>${u.example}</h2>${local(pathOf(items.find(x=>x.id===({teams:'skill-audit',batch:'model-evals',sponsor:'daily-routines'})[id])),u.steps)}<hr>${local('labs/',u.plans)}</article>`)
  }

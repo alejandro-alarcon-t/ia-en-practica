@@ -9,3 +9,4 @@ reports/
 offline/
 
 __pycache__/
+.watch/

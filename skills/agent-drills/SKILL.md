@@ -35,3 +35,9 @@ Para auditar el entorno o elegir un ejercicio, responde en el idioma del usuario
 - [Check AGENTS.md against CI](https://agentdrills.vercel.app/en/v1/agent-instructions.md) · [Contrasta AGENTS.md con la integración continua](https://agentdrills.vercel.app/es/v1/agent-instructions.md) · [对照持续集成检查 AGENTS.md](https://agentdrills.vercel.app/zh/v1/agent-instructions.md)
 - [Count lookups to the first relevant file](https://agentdrills.vercel.app/en/v1/context-map.md) · [Cuenta búsquedas hasta el primer archivo útil](https://agentdrills.vercel.app/es/v1/context-map.md) · [统计找到首个相关文件的查询次数](https://agentdrills.vercel.app/zh/v1/context-map.md)
 - [Match requirements to tests](https://agentdrills.vercel.app/en/v1/verification-map.md) · [Asocia requisitos con pruebas](https://agentdrills.vercel.app/es/v1/verification-map.md) · [将验收标准与测试对应](https://agentdrills.vercel.app/zh/v1/verification-map.md)
+
+## Agent Checkup
+
+- [English](https://agentdrills.vercel.app/en/checkup/) · For three comparable tasks, count missing proof, stale builds, obsolete instructions, repeated searches and missed skills in that order. Treat unknowns separately. Pick the most frequent observed issue, breaking ties in list order. With no incidents, collect missing evidence or keep the current setup if complete.
+- [Español](https://agentdrills.vercel.app/es/checkup/) · En tres tareas similares cuenta resultados sin prueba, versiones antiguas, instrucciones caducadas, búsquedas repetidas y habilidades desaprovechadas. Separa los datos ausentes. Prioriza el problema más frecuente y desempata por ese orden. Sin incidencias, completa los datos que falten o conserva el entorno si la muestra está completa.
+- [简体中文](https://agentdrills.vercel.app/zh/checkup/) · 在三项类似任务中依次统计缺乏证据、测试旧版本、过时指令、重复搜索、遗漏技能的次数。未知项单独记录。优先解决最常见的问题，次数相同时按上述顺序选择。没有发现问题时，补充缺失的证据或保留当前配置。

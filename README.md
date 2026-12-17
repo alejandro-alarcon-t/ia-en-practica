@@ -95,3 +95,19 @@ npx skills add https://agentdrills.vercel.app --skill agent-drills
 **ES** · Elige el formato según la evidencia. Para un caso documentado, sigue content/qwen-context.json. Incluye una decisión, un ejemplo resuelto, una excepción y una comprobación. Identifica los ejemplos ficticios. Publica mediciones solo si existe un registro verificable y un procedimiento de reproducción revisado.
 
 **中文** · 根据证据选择形式。编写有文档依据的案例时参考 content/qwen-context.json，包含决策、具体示例、例外情况和验证方法。注明虚构场景。只有在具备可验证的记录和已审核的复现步骤时，才能发布实测结果。
+
+## Agent Checkup · Source watch
+
+- [English](https://agentdrills.vercel.app/en/checkup/) · Count symptoms across three comparable tasks. The browser computes locally. MCP `agent_checkup` receives counts. Pass `null` for missing evidence. Repeat the same counts with `followup` to compare. [Updates](https://agentdrills.vercel.app/en/changes/) link each change to its source.
+- [Español](https://agentdrills.vercel.app/es/checkup/) · Cuenta incidencias en tres tareas comparables. La web calcula el diagnóstico localmente. MCP `agent_checkup` recibe recuentos. Usa `null` si faltan datos. Repite los mismos recuentos con `followup` para comparar. [Actualizaciones](https://agentdrills.vercel.app/es/changes/) enlaza cada cambio con su fuente.
+- [简体中文](https://agentdrills.vercel.app/zh/checkup/) · 统计三项类似任务中出现问题的次数。网页在本机计算，MCP 工具 `agent_checkup` 接收统计数据。未知时用 `null`。再次提交原统计数据并加上 `followup` 即可比较。[更新记录](https://agentdrills.vercel.app/zh/changes/)列出每次修改及来源。
+
+```json
+{"name":"agent_checkup","arguments":{"language":"en","counts":{"verification-map":2,"stale-build":0,"agent-instructions":1,"context-map":null,"skill-audit":0},"followup":{"count":1,"errors":false}}}
+```
+
+`/{en,es,zh}/v1/checkup.json` · `/{en,es,zh}/v1/sources.json` · `python3 scripts/freshness.py` → `reports/freshness.json`
+
+- Daily at 03:17 UTC, compare selected public passages against the last successful hashes in the Actions cache, falling back to scripts/source-baseline.json. An inaccessible source retains its previous hash. A digest change triggers editorial review. Append verified revisions to the drill’s updates with date, cited source URL and text in en, es and zh.
+- A las 03:17 UTC se comparan pasajes públicos seleccionados con las últimas huellas válidas en caché o con la referencia inicial. Si una fuente falla se conserva su huella. Cada diferencia requiere revisión. Añade a updates las correcciones verificadas con fecha, URL citada y texto en los tres idiomas.
+- 每天 03:17 UTC，将选定的公开段落与缓存中上次成功读取的哈希值或初始基线比较。访问失败时保留上次的值。差异需经编辑核实。确认后在练习的 updates 中追加日期、已引用的来源网址和三种语言的说明。

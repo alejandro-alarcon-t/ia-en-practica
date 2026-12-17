@@ -23,6 +23,11 @@
       "author": "Agent Drills",
       "title": "Validate drills · 0576755",
       "url": "https://github.com/alejandro-alarcon-t/ia-en-practica/blob/0576755283d1bb3a07026b2a350c141ecbb39e48220bac8bdd871daafd7524e0/.github/workflows/check.yml"
+    },
+    {
+      "author": "Agent Drills",
+      "title": "package.json · fcd1b31",
+      "url": "https://github.com/alejandro-alarcon-t/ia-en-practica/blob/fcd1b31379ac0189dc3cd1a1b43a31fc8a935ad0905c048f7134b308ea616f12/package.json"
     }
   ],
   "experiment": {
@@ -231,5 +236,16 @@
         ]
       }
     }
-  }
+  },
+  "updates": [
+    {
+      "date": "2026-12-17",
+      "source": "https://github.com/alejandro-alarcon-t/ia-en-practica/blob/fcd1b31379ac0189dc3cd1a1b43a31fc8a935ad0905c048f7134b308ea616f12/package.json",
+      "text": {
+        "en": "In Agent Drills, npm test now rebuilds the site before testing. Use revision 0576755 to reproduce the original false positive.",
+        "es": "En Agent Drills, npm test ya reconstruye la web antes de ejecutar las pruebas. Para reproducir el falso positivo original usa la revisión 0576755.",
+        "zh": "Agent Drills 现在会在运行 npm test 时先重新构建网站。要复现原先误报通过的情况，请使用提交 0576755。"
+      }
+    }
+  ]
 }

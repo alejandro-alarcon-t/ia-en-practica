@@ -1,4 +1,5 @@
 import { catalog, search, languages } from "./catalog.js";
+import {diagnose,ids,choices} from '../public/checkup.js'
 const permalink=(id,lang)=>(process.env.SITE_URL||'https://agentdrills.vercel.app')+'/'+lang+'/drills/'+id+'/'
 const tools = [
   {
@@ -22,6 +23,21 @@ const tools = [
       required: ["id"],
       additionalProperties: false,
     },
+  },
+  {
+    name:'agent_checkup',
+    description:'Diagnose the last three comparable tasks. Count affected tasks per symptom, null if unknown. Diagnóstico de tres tareas. 三项任务诊断。',
+    inputSchema:{type:'object',additionalProperties:false,required:['counts'],properties:{
+      language:{type:'string',enum:languages,default:'en'},
+      counts:{type:'object',additionalProperties:false,required:ids,
+        properties:Object.fromEntries(ids.map((id,i)=>[id,{enum:choices,description:[
+         'Finished without evidence','Tested stale output','Used outdated instructions','Repeated file searches','Missed an installed skill'
+        ][i]}]))},
+      followup:{type:'object',additionalProperties:false,required:['count','errors'],properties:{
+        count:{type:'integer',minimum:0,maximum:3,description:'Affected tasks in the next three, for the previous priority'},
+        errors:{type:'boolean',description:'New errors appeared'}
+      }}
+    }}
   },
 ].map((t) => ({
   ...t,
@@ -61,7 +77,8 @@ export function rpc(req) {
       break;
     case "tools/call": {
       const { name, arguments: a = {} } = params;
-      const lang=a.language??"en"
+      if(!a||typeof a!=='object'||Array.isArray(a))return fail(-32602,"Invalid arguments")
+      const lang=a.language===undefined?'en':a.language
       if(!languages.includes(lang))return fail(-32602,"language: en, es, zh")
       let data;
       if (
@@ -80,6 +97,10 @@ export function rpc(req) {
           }));
       else if (name === tools[1].name && typeof a.id === "string")
         {const item=catalog(lang).find((x)=>x.id===a.id); if(item)data={...item,href:permalink(item.id,lang)}}
+      else if(name==='agent_checkup'){
+        if(Object.keys(a).some(k=>!['counts','followup','language'].includes(k)))return fail(-32602,'Unexpected field')
+        try{data=diagnose(lang,a.counts,a.followup)}catch{return fail(-32602,'Invalid checkup')}
+      }
       else return fail(-32602, "Invalid tool or arguments");
 
       result = {

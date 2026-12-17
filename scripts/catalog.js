@@ -6,7 +6,7 @@ const exact=(obj,keys)=>assert.deepEqual(Object.keys(obj).sort(),[...keys].sort(
 function str(s){assert(typeof s==='string'&&s.trim()&&s.length<=2500&&!/[<>\x00-\x1f]/.test(s))}
 export function validate(x){
  const measured=Object.hasOwn(x,'experiment')
- exact(x,['id','date','category','minutes','sources','locales',...(measured?['experiment']:[])])
+ exact(x,['id','date','category','minutes','sources','locales',...(measured?['experiment']:[]),...(Object.hasOwn(x,'updates')?['updates']:[])])
  if(measured){
   const e=x.experiment
   exact(e,['revision','report','script','runs'])
@@ -22,12 +22,25 @@ export function validate(x){
    assert.equal(typeof r.canonical,'boolean')
   }
  }
- str(x.id);assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.id)&&!['index','setup'].includes(x.id))
+ str(x.id);assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.id)&&!['index','setup','sources','checkup'].includes(x.id))
  assert(new Date(x.date).toISOString().slice(0,10)===x.date)
  assert(Number.isInteger(x.minutes)&&x.minutes>0&&x.minutes<=60)
  assert(Object.hasOwn(topics,x.category))
  assert(Array.isArray(x.sources)&&x.sources.length)
  for(const s of x.sources){exact(s,['author','title','url']);Object.values(s).forEach(str);const u=new URL(s.url);assert(u.protocol==='https:'&&!u.username&&!u.password)}
+ if(Object.hasOwn(x,'updates')){
+  assert(Array.isArray(x.updates)&&x.updates.length>0)
+  let last=x.date
+  for(const entry of x.updates){
+   exact(entry,['date','source','text'])
+   assert(new Date(entry.date).toISOString().slice(0,10)===entry.date&&entry.date>=last)
+   last=entry.date
+   assert(x.sources.some(s=>s.url===entry.source))
+   exact(entry.text,languages)
+   Object.values(entry.text).forEach(str)
+   assert(/\p{Script=Han}/u.test(entry.text.zh))
+  }
+ }
  exact(x.locales,languages)
  for(const lang of languages){
  const t=x.locales[lang]
@@ -67,7 +80,7 @@ export const records=readdirSync(folder).filter(n=>n.endsWith('.json')).map(n=>{
 }).sort((a,b)=>b.date.localeCompare(a.date)||Number(!!b.experiment)-Number(!!a.experiment)||Number(!!b.locales.en.story)-Number(!!a.locales.en.story)||Number(b.category==='setup')-Number(a.category==='setup')||Number(b.id==='skill-audit')-Number(a.id==='skill-audit')||a.id.localeCompare(b.id))
 export function catalog(lang='en'){
  assert(languages.includes(lang))
- return records.map(({locales,...base})=>({...base,language:lang,topic:topics[base.category][languages.indexOf(lang)],...locales[lang]}))
+ return records.map(({locales,updates,...base})=>({...base,...(updates?{updates:updates.map(u=>({...u,text:u.text[lang]}))}:{}),language:lang,topic:topics[base.category][languages.indexOf(lang)],...locales[lang]}))
 }
 for(const lang of languages)assert(records.length&&new Set(catalog(lang).map(x=>x.title)).size===records.length)
 export function search(q='',lang='en'){

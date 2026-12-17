@@ -1,0 +1,36 @@
+name: Source watch
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: agent-drills-source-watch
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .watch/state.json
+          key: source-watch-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: source-watch-v1-
+      - run: python scripts/freshness.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: freshness
+          path: reports/freshness.json
+          retention-days: 14
+      - uses: actions/cache/save@v4
+        with:
+          path: .watch/state.json
+          key: source-watch-v1-${{ github.run_id }}-${{ github.run_attempt }}
