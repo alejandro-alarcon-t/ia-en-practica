@@ -1,0 +1,10 @@
+reports
+dist
+.github
+.env*
+*.log
+README.md
+
+test
+traza.html
+traza.json

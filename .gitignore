@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.log
+reports/
+
+.vercel
+traza.html
+traza.json

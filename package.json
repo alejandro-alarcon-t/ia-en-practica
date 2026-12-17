@@ -1,0 +1,15 @@
+{
+  "name": "ia-en-practica",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node scripts/server.js",
+    "test": "node --test",
+    "check": "npm run build && npm test",
+    "monitor": "node scripts/monitor.js"
+  }
+}

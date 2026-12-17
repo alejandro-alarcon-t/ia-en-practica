@@ -1,0 +1,41 @@
+{
+  "id": "doble-clic",
+  "date": "2026-12-17",
+  "topic": "Agentes",
+  "title": "Un doble clic, dos pedidos",
+  "summary": "Cómo saber si tu agente corrigió el fallo o solo ocultó el síntoma.",
+  "minutes": 15,
+  "input": "Un entorno local con pedidos ficticios y un flujo de compra con reintentos.",
+  "idea": "Pocock recomienda observar una prueba fallida antes de corregir. Tan sitúa las restricciones en el sistema y Willison pide probar el producto. Combinamos las tres ideas en un caso ficticio.",
+  "steps": [
+    "Reproduce dos envíos de la misma operación. Guarda el recuento en la base de datos.",
+    "Simula dos compras voluntarias idénticas con identificadores de operación distintos.",
+    "Tras el cambio, repite ambos casos con latencia y contrasta el historial con los registros."
+  ],
+  "prompt": "En local y sin pagos reales, reproduce un pedido duplicado. Muestra los comandos, los recuentos y una prueba fallida. Propón el cambio mínimo. No modifiques código hasta mi revisión. Indica si no puedes abrir el navegador.",
+  "success": "Un reintento simultáneo deja un pedido. Dos compras voluntarias dejan dos.",
+  "limit": "Bloquear por contenido podría impedir una compra legítima. No uses producción.",
+  "sources": [
+    {
+      "author": "Lauren Tan",
+      "title": "All Code Is Slop (Except Mine)",
+      "url": "https://ai.engineer/code/2026/talks/lauren-tan"
+    },
+    {
+      "author": "Matt Pocock",
+      "title": "Skills for Real Engineers",
+      "url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "author": "Simon Willison",
+      "title": "Agentic manual testing",
+      "url": "https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/"
+    }
+  ],
+  "tags": [
+    "pruebas",
+    "idempotencia",
+    "testing",
+    "debugging"
+  ]
+}

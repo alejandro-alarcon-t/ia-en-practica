@@ -1,0 +1,31 @@
+{
+  "id": "reglas",
+  "date": "2026-12-17",
+  "topic": "Agentes",
+  "title": "De una corrección repetida a una regla",
+  "summary": "Decide si una instrucción debería convertirse en una restricción del código.",
+  "minutes": 15,
+  "input": "Una corrección que aparezca en dos revisiones de código.",
+  "idea": "Tan propone usar interfaces, tipos y verificaciones automáticas cuando la restricción se puede expresar con precisión.",
+  "steps": [
+    "Encuentra dos ejemplos del mismo error.",
+    "Escribe un contraejemplo válido que se parezca al error.",
+    "Pide una comprobación que distinga los tres casos y revisa sus falsos positivos."
+  ],
+  "prompt": "Analiza estas revisiones y propón una regla comprobable. Clasifícala como tipo, prueba, análisis estático o criterio humano. Demuestra su comportamiento con dos casos prohibidos y uno válido. No edites archivos.",
+  "success": "La regla detecta los dos fallos y conserva el caso válido.",
+  "limit": "Un criterio de diseño subjetivo puede necesitar ejemplos y revisión humana.",
+  "sources": [
+    {
+      "author": "Lauren Tan",
+      "title": "All Code Is Slop (Except Mine)",
+      "url": "https://ai.engineer/code/2026/talks/lauren-tan"
+    }
+  ],
+  "tags": [
+    "guardrails",
+    "constraints",
+    "tipos",
+    "código"
+  ]
+}
