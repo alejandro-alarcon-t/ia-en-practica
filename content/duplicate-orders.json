@@ -22,8 +22,8 @@
   ],
   "locales": {
     "es": {
-      "title": "Un doble clic, dos pedidos",
-      "summary": "Cómo saber si tu agente corrigió el fallo o solo ocultó el síntoma.",
+      "title": "¿Cómo probar si un agente corrigió los pedidos duplicados?",
+      "summary": "Reintenta una operación en paralelo y luego haz dos compras con identificadores distintos. Comprueba que se guarda un pedido en el primer caso y dos en el segundo.",
       "input": "Un entorno local con pedidos ficticios y un flujo de compra con reintentos.",
       "idea": "Pocock recomienda observar una prueba fallida antes de corregir. Tan sitúa las restricciones en el sistema y Willison pide probar el producto. Combinamos las tres ideas en un caso ficticio.",
       "steps": [
@@ -42,8 +42,8 @@
       ]
     },
     "en": {
-      "title": "One double click, two orders",
-      "summary": "Did the agent fix the bug or just hide the symptom?",
+      "title": "How do you test an agent’s fix for duplicate orders?",
+      "summary": "Retry one operation concurrently, then place two intentional orders with different operation IDs. Verify one record for the retry and two for the purchases.",
       "input": "A local checkout with fake orders and retries.",
       "idea": "Pocock recommends seeing a test fail first. Tan puts constraints in the system and Willison tests the actual product. This fictional checkout combines their ideas.",
       "steps": [
@@ -62,8 +62,8 @@
       ]
     },
     "zh": {
-      "title": "双击一次，怎么多了一笔订单？",
-      "summary": "判断智能体是真修好了问题，还是只隐藏了症状。",
+      "title": "如何验证智能体是否修复了重复下单问题？",
+      "summary": "并发重试同一操作，再用不同的操作标识分别下两笔订单。核对数据库，前者应只生成一笔订单，后者应生成两笔。",
       "input": "支持重试的本地下单流程和虚构订单。",
       "idea": "Pocock 建议先观察测试失败，Tan 强调系统约束，Willison 主张实际操作产品。这个虚构案例结合了三者。",
       "steps": [

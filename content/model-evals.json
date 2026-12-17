@@ -12,8 +12,8 @@
   ],
   "locales": {
     "es": {
-      "title": "¿Cómo sabes si mejoró el modelo?",
-      "summary": "Compara dos versiones de un asistente con una prueba que puedas repetir.",
+      "title": "¿Cómo detectar regresiones entre dos modelos de IA?",
+      "summary": "Define un fallo observable. Compara pares de respuestas sin ver el nombre del modelo y cuenta los casos que pasaron de correctos a incorrectos.",
       "input": "Cinco preguntas anonimizadas y dos versiones del asistente.",
       "idea": "Husain propone evaluar con criterios propios del producto. Este ejercicio pequeño ayuda a decidir qué investigar.",
       "steps": [
@@ -32,8 +32,8 @@
       ]
     },
     "en": {
-      "title": "Did the model actually improve?",
-      "summary": "Compare two assistant versions with a repeatable test.",
+      "title": "How do you compare two AI models for regressions?",
+      "summary": "Define one observable failure. Review paired answers without seeing model names and count cases that went from correct to incorrect.",
       "input": "Five anonymized questions and two versions of an assistant.",
       "idea": "Husain recommends product-specific evaluation criteria. This small exercise helps you decide what to investigate.",
       "steps": [
@@ -52,8 +52,8 @@
       ]
     },
     "zh": {
-      "title": "模型真的变好了吗？",
-      "summary": "用可重复的测试比较两个版本的助手。",
+      "title": "如何比较两个 AI 模型并发现性能退化？",
+      "summary": "先定义一个可观察的错误。隐藏模型名称，逐对评审回答，统计从正确变为错误的案例。",
       "input": "五个匿名问题和两个版本的助手。",
       "idea": "Husain 建议根据具体产品制定评估标准。用小规模练习找出值得深挖的问题。",
       "steps": [

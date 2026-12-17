@@ -17,8 +17,8 @@
   ],
   "locales": {
     "es": {
-      "title": "¿Tu AGENTS.md ayuda o estorba?",
-      "summary": "Encuentra una instrucción obsoleta y una regla que el proyecto pueda comprobar por sí mismo.",
+      "title": "¿Cómo detectar instrucciones obsoletas en AGENTS.md?",
+      "summary": "Compara los comandos de AGENTS.md con los scripts y la integración continua. Corrige una discrepancia y prueba el comando en una sesión nueva sin pistas.",
       "input": "AGENTS.md o instrucciones equivalentes, README y configuración de pruebas autorizados.",
       "idea": "Tan prioriza restricciones ejecutables. Usamos ese criterio para separar las decisiones que requieren juicio de las que el proyecto ya puede validar.",
       "steps": [
@@ -38,8 +38,8 @@
       ]
     },
     "en": {
-      "title": "Is your AGENTS.md getting in the way?",
-      "summary": "Find a stale instruction and a rule your project can enforce automatically.",
+      "title": "How do you audit AGENTS.md for stale instructions?",
+      "summary": "Compare commands in AGENTS.md with project scripts and CI. Fix one mismatch, then check whether a fresh session selects the right command unaided.",
       "input": "AGENTS.md or equivalent instructions, the README and test configuration you authorize.",
       "idea": "Tan favors executable constraints. Use that idea to separate judgment calls from rules the project already checks.",
       "steps": [
@@ -59,8 +59,8 @@
       ]
     },
     "zh": {
-      "title": "AGENTS.md 在帮忙还是添乱？",
-      "summary": "找出过时的指令和项目本身就能检查的规则。",
+      "title": "如何找出 AGENTS.md 中过时的指令？",
+      "summary": "对照项目脚本和持续集成配置检查 AGENTS.md 中的命令。修正一处冲突，再看智能体能否在新会话中独立选对命令。",
       "input": "你授权查看的 AGENTS.md 或同类说明、README 和测试配置。",
       "idea": "Tan 主张用可执行的约束来减少重复纠错。这里要区分哪些规则需要人工判断，哪些已有自动检查。",
       "steps": [

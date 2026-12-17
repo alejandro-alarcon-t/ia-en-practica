@@ -174,3 +174,46 @@ export const ui = {
     "decline": "投票未成功，请重试。"
   }
 }
+
+Object.assign(ui.en, {
+  pageTitle: 'AI agent prompts, setup audits and tests',
+  apiTitle: 'Use Agent Drills via MCP, Markdown and JSON',
+  guideTitle: 'How do you audit your AI agent setup?',
+  guideIntro: 'Start with one task you had to correct. Find the first place the agent went off track, change one thing and repeat three comparable tasks.',
+  symptoms: ['The agent ignores a useful skill', 'It runs an outdated command', 'It keeps searching for the same file', 'It claims success without evidence'],
+  exampleAudit: 'A worked example',
+  exampleBody: 'Suppose an agent runs npm test in a project that uses pnpm. Compare AGENTS.md with the command in CI. If the file is stale, propose a one-line fix and ask for approval. Start a fresh session without naming the package manager. Record which command the agent chooses.',
+  measure: 'Record a baseline',
+  baseline: 'For each task, record the expected result, prompts you had to add, failed checks and the evidence. Keep the change only if corrections decrease without new failures. Three tasks can reveal a problem but cannot establish a general improvement.',
+  method: 'Where this exercise comes from',
+  more: 'More setup drills',
+  guideLabel: 'Setup guide'
+})
+Object.assign(ui.es, {
+  pageTitle: 'Prompts, diagnósticos y pruebas para agentes de IA',
+  apiTitle: 'Cómo usar Agent Drills con MCP, Markdown y JSON',
+  guideTitle: '¿Cómo auditar el entorno de tu agente de IA?',
+  guideIntro: 'Elige una tarea que tuviste que corregir. Localiza el primer desvío del agente, cambia una sola cosa y repite tres tareas comparables.',
+  symptoms: ['El agente ignora una habilidad útil', 'Ejecuta un comando obsoleto', 'Busca el mismo archivo una y otra vez', 'Da la tarea por terminada sin pruebas'],
+  exampleAudit: 'Un ejemplo paso a paso',
+  exampleBody: 'Imagina que el agente ejecuta npm test en un proyecto que usa pnpm. Compara AGENTS.md con el comando de integración continua. Si el archivo está desactualizado, propón corregir una línea y pide permiso. Abre otra sesión sin mencionar el gestor de paquetes. Anota qué comando elige el agente.',
+  measure: 'Cómo medir el cambio',
+  baseline: 'En cada tarea anota el resultado esperado, las indicaciones extra, las pruebas fallidas y la evidencia. Conserva el cambio si hay menos correcciones sin nuevos fallos. Tres tareas ayudan a encontrar un problema, pero son insuficientes para demostrar una mejora general.',
+  method: 'De dónde sale el ejercicio',
+  more: 'Más diagnósticos',
+  guideLabel: 'Guía de diagnóstico'
+})
+Object.assign(ui.zh, {
+  pageTitle: 'AI 智能体提示词、环境诊断与测试',
+  apiTitle: '如何通过 MCP、Markdown 和 JSON 使用 Agent Drills',
+  guideTitle: '如何检查 AI 智能体的工作环境？',
+  guideIntro: '选择一项需要你纠正的任务。找出智能体最先偏离预期的地方，只改一处，再用三项类似的任务复测。',
+  symptoms: ['智能体忽略了实用的技能', '执行了过时的命令', '反复搜索同一文件', '声称任务已完成却没有提供证据'],
+  exampleAudit: '操作示例',
+  exampleBody: '假设项目使用 pnpm，智能体却运行了 npm test。对照持续集成中的命令检查 AGENTS.md。如果文件已过时，提出只改一行的建议并请求批准。开启新会话，不提示包管理器的名称，记录智能体选择的命令。',
+  measure: '如何衡量改动的效果',
+  baseline: '每项任务都要记录预期结果、额外提示次数、未通过的检查和相关证据。只有在人工纠正次数减少且没有新增错误时才保留改动。三项任务可以帮助发现问题，但不足以证明整体表现得到提升。',
+  method: '练习依据',
+  more: '更多环境诊断练习',
+  guideLabel: '环境诊断指南'
+})

@@ -1,4 +1,5 @@
 import { catalog, search, languages } from "./catalog.js";
+const permalink=(id,lang)=>(process.env.SITE_URL||'https://agentdrills.vercel.app')+'/'+lang+'/drills/'+id+'/'
 const tools = [
   {
     name: "search_experiments",
@@ -74,10 +75,11 @@ export function rpc(req) {
             id,
             title,
             summary,
+            href:permalink(id,lang),
             sources,
           }));
       else if (name === tools[1].name && typeof a.id === "string")
-        data = catalog(lang).find((x) => x.id === a.id);
+        {const item=catalog(lang).find((x)=>x.id===a.id); if(item)data={...item,href:permalink(item.id,lang)}}
       else return fail(-32602, "Invalid tool or arguments");
 
       result = {

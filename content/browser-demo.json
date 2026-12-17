@@ -12,8 +12,8 @@
   ],
   "locales": {
     "es": {
-      "title": "Pide una demostración reproducible",
-      "summary": "Descubre lo que las pruebas verdes no te cuentan sobre una interfaz.",
+      "title": "¿Cómo probar en el navegador un formulario corregido por IA?",
+      "summary": "Envía un dato inválido en local y corrígelo sin recargar. Repite el envío y comprueba que los demás campos se conservan y solo se guarda un registro.",
       "input": "Una aplicación de prueba con un flujo que puedas ejecutar de principio a fin.",
       "idea": "Willison recomienda que el agente use la aplicación y muestre los resultados. El ejercicio traslada esa práctica a un formulario.",
       "steps": [
@@ -32,8 +32,8 @@
       ]
     },
     "en": {
-      "title": "Ask for a reproducible demo",
-      "summary": "Discover what passing tests miss about an interface.",
+      "title": "How do you verify an AI agent’s form fix in a browser?",
+      "summary": "Submit invalid data locally, correct the field without reloading and submit again. Confirm that other fields retain their values and only one record is saved.",
       "input": "A test app with a flow you can run end to end.",
       "idea": "Willison suggests having the agent operate the application and show its work. Try it on a form.",
       "steps": [
@@ -52,8 +52,8 @@
       ]
     },
     "zh": {
-      "title": "让智能体演示可复现的操作",
-      "summary": "发现自动化测试通过后仍然存在的界面问题。",
+      "title": "如何在浏览器中验证 AI 修复的表单？",
+      "summary": "在本地提交无效数据，不刷新页面就修正该字段并重新提交。确认其他字段的值仍在，且只保存了一条记录。",
       "input": "一个可以完整跑完流程的测试应用。",
       "idea": "Willison 建议让智能体实际操作应用并展示结果。这里用表单练习。",
       "steps": [

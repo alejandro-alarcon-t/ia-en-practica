@@ -425,3 +425,10 @@ nav{flex-wrap:wrap;font-size:12px}
 nav .rss{border:none;padding:0;text-decoration:underline}
 .filters button{padding:5px 10px}
 }
+article h1 {font-size:clamp(36px,5.2vw,66px);line-height:1.07;letter-spacing:-.05em;text-wrap:balance}
+.answer{font-size:1.12em;line-height:1.55}
+.guide-link{display:block;width:fit-content;margin-top:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#e94820}
+.guide-list{padding:0;list-style:none}
+.guide-list li{padding:18px 0;border-top:1px solid #ccc;margin:0}
+.guide-list b{display:block}
+article :target{background:#fff1cf}

@@ -12,8 +12,8 @@
   ],
   "locales": {
     "es": {
-      "title": "De una corrección repetida a una regla",
-      "summary": "Decide si una instrucción debería convertirse en una restricción del código.",
+      "title": "¿Cuándo convertir una instrucción del agente en una regla de código?",
+      "summary": "Prueba la regla con dos errores repetidos y un caso válido parecido. Automatízala solo si detecta ambos errores y respeta el caso válido.",
       "input": "Una corrección que aparezca en dos revisiones de código.",
       "idea": "Tan propone usar interfaces, tipos y verificaciones automáticas cuando la restricción se puede expresar con precisión.",
       "steps": [
@@ -32,8 +32,8 @@
       ]
     },
     "en": {
-      "title": "Turn a repeated correction into a rule",
-      "summary": "Decide when an instruction belongs in the code.",
+      "title": "When should an agent instruction become a code check?",
+      "summary": "Try the proposed check on two repeated errors and one similar valid case. Automate the rule only if it catches both errors and lets the valid case pass.",
       "input": "A correction that appears in two code reviews.",
       "idea": "Tan recommends interfaces, types and automated checks when a constraint can be defined precisely.",
       "steps": [
@@ -52,8 +52,8 @@
       ]
     },
     "zh": {
-      "title": "把反复纠正的问题变成规则",
-      "summary": "判断一条指令是否应该由代码直接约束。",
+      "title": "何时应把智能体指令变成代码检查？",
+      "summary": "用两个重复出现的错误和一个相似的合法案例测试规则。只有在两个错误都能被拦截、合法案例也能通过时，才考虑自动化。",
       "input": "在两次代码审查中都出现过的纠正意见。",
       "idea": "Tan 建议在约束可以精确定义时使用接口、类型和自动检查。",
       "steps": [

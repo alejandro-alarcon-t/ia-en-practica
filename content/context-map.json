@@ -17,8 +17,8 @@
   ],
   "locales": {
     "es": {
-      "title": "¿Dónde se pierde tu agente al empezar?",
-      "summary": "Detecta búsquedas repetidas y diseña un mapa mínimo para la siguiente sesión.",
+      "title": "¿Cómo ayudar a un agente a encontrar el archivo correcto?",
+      "summary": "Identifica búsquedas repetidas en tareas similares. Crea un índice de hasta cinco enlaces y mide cuántas consultas ahorra hasta el primer archivo útil.",
       "input": "Dos recorridos anonimizados de tareas parecidas y el índice de documentación del proyecto.",
       "idea": "Karpathy propone mantener un índice de conocimiento. Pocock busca zonas del código donde los cambios se concentran. Combinamos ambos enfoques para decidir qué documentar primero.",
       "steps": [
@@ -38,8 +38,8 @@
       ]
     },
     "en": {
-      "title": "Where does your agent get lost at startup?",
-      "summary": "Spot repeated searches and sketch a short map for the next session.",
+      "title": "How can an AI agent find the right files faster?",
+      "summary": "Trace repeated searches across similar tasks. Build an index of up to five links and compare how many lookups it takes to reach the first relevant file.",
       "input": "Two anonymized paths through similar tasks and the project documentation index.",
       "idea": "Karpathy maintains an index of knowledge. Pocock looks for frequently changed code. Together they help decide what to document first.",
       "steps": [
@@ -59,8 +59,8 @@
       ]
     },
     "zh": {
-      "title": "智能体从哪一步开始迷路？",
-      "summary": "找出重复搜索的原因，为下一次会话画一张简短的导航图。",
+      "title": "如何让智能体更快找到相关文件？",
+      "summary": "找出相似任务中反复出现的搜索，整理一份最多含五个链接的索引。比较使用前后找到首个相关文件所需的查询次数。",
       "input": "两份同类任务的匿名操作记录和项目文档索引。",
       "idea": "Karpathy 提倡维护知识索引，Pocock 关注频繁变化的代码。结合两者可以判断先补哪部分文档。",
       "steps": [

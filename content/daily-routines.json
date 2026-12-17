@@ -12,8 +12,8 @@
   ],
   "locales": {
     "es": {
-      "title": "¿Qué merece automatizarse cada mañana?",
-      "summary": "Convierte una tarea editorial repetida en una rutina con una salida verificable.",
+      "title": "¿Cómo automatizar un resumen diario sin duplicados?",
+      "summary": "Define la entrada, el borrador y cuándo parar. Procesar dos veces la misma entrada debe producir un solo borrador. Sin novedades, no se publica nada.",
       "input": "Un listado de tareas habituales y tres ejemplos de entregas anteriores.",
       "idea": "Finn describe revisiones de salud y del boletín antes del envío. Adaptamos esa separación a un proceso que prepara borradores.",
       "steps": [
@@ -32,8 +32,8 @@
       ]
     },
     "en": {
-      "title": "What should you automate every morning?",
-      "summary": "Give a repeated editorial task a checkable outcome.",
+      "title": "How do you automate a daily brief without duplicates?",
+      "summary": "Define an input, a draft and a stop condition. Run the same input twice and expect one draft. With no new data, nothing should be published.",
       "input": "A list of recurring tasks and three past editions.",
       "idea": "Finn describes separate health and newsletter checks. Apply that separation to a draft-only workflow.",
       "steps": [
@@ -52,8 +52,8 @@
       ]
     },
     "zh": {
-      "title": "每天早上哪些工作值得自动化？",
-      "summary": "为重复的编辑任务设计可以核对的结果。",
+      "title": "如何自动生成每日简报并避免重复？",
+      "summary": "明确输入、草稿和停止条件。同一份输入处理两次应只生成一份草稿。没有新内容时不发布。",
       "input": "日常任务清单和往期三份内容样本。",
       "idea": "Finn 将系统健康检查与简报发送前审核分开。这里把这种分工用于只生成草稿的流程。",
       "steps": [

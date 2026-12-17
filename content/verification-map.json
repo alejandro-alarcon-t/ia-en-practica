@@ -12,8 +12,8 @@
   ],
   "locales": {
     "es": {
-      "title": "¿Cómo sabe el agente que ha terminado?",
-      "summary": "Descubre el hueco entre las pruebas que ejecuta tu agente y lo que necesita el usuario.",
+      "title": "¿Cómo verificar que un agente de código terminó la tarea?",
+      "summary": "Vincula cada requisito a una prueba u observación reproducible. Señala dónde faltan evidencias y qué comprobación fallaría si se deshiciera el cambio.",
       "input": "Una tarea reciente, sus criterios de aceptación y los resultados de pruebas que ya tengas.",
       "idea": "Pocock describe cómo los agentes mejoran al observar el efecto del código. Aquí buscamos un criterio de aceptación que aún no produce evidencia.",
       "steps": [
@@ -33,8 +33,8 @@
       ]
     },
     "en": {
-      "title": "How does your agent know it is done?",
-      "summary": "Find the gap between passing tests and a working user journey.",
+      "title": "How do you verify that a coding agent finished a task?",
+      "summary": "Match each acceptance criterion to a reproducible observation or test. Flag missing evidence and ask which check would fail if the change were undone.",
       "input": "A recent task, acceptance criteria and existing test results.",
       "idea": "Pocock describes how agents learn from observing running code. Look for an acceptance criterion with no evidence.",
       "steps": [
@@ -54,8 +54,8 @@
       ]
     },
     "zh": {
-      "title": "智能体怎么知道任务完成了？",
-      "summary": "找出测试通过与用户能完成操作之间的差距。",
+      "title": "如何验证编程智能体是否完成了任务？",
+      "summary": "为每项验收标准匹配可复现的观察结果或测试。标明缺少证据的地方，并说明撤销改动后哪项检查会失败。",
       "input": "一项近期任务、验收标准和已有的测试结果。",
       "idea": "Pocock 强调运行代码带来的反馈。这里要找到缺乏证据支持的验收标准。",
       "steps": [

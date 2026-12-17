@@ -12,8 +12,8 @@
   ],
   "locales": {
     "es": {
-      "title": "Una wiki que cambia de opinión",
-      "summary": "Integra una fuente que contradice lo que ya sabes sin borrar el argumento anterior.",
+      "title": "¿Cómo resolver fuentes contradictorias en una wiki con IA?",
+      "summary": "Conserva ambos originales y compara sus supuestos. Indica cuándo aplicar cada recomendación, enlaza las dos fuentes y registra qué cambió.",
       "input": "Dos fuentes con recomendaciones distintas sobre la misma decisión.",
       "idea": "Karpathy separa los originales, la síntesis y las reglas de mantenimiento. Usamos esa separación para conservar un desacuerdo útil.",
       "steps": [
@@ -32,8 +32,8 @@
       ]
     },
     "en": {
-      "title": "A wiki that changes its mind",
-      "summary": "Add a conflicting source without erasing the earlier argument.",
+      "title": "How should an LLM wiki handle conflicting sources?",
+      "summary": "Keep both originals and compare their assumptions. Write a decision rule for when each applies, link both sources and log what changed.",
       "input": "Two sources that recommend different approaches to the same decision.",
       "idea": "Karpathy separates originals, synthesis and maintenance rules. Use this structure to preserve a useful disagreement.",
       "steps": [
@@ -52,8 +52,8 @@
       ]
     },
     "zh": {
-      "title": "让知识库保留不同意见",
-      "summary": "纳入观点相反的新来源，同时保留原有论据。",
+      "title": "大模型知识库应如何处理互相矛盾的来源？",
+      "summary": "保留两份原文，对比各自的前提。写明每种建议适用的条件，链接两份来源，并记录本次改动。",
       "input": "对同一决策给出不同建议的两份资料。",
       "idea": "Karpathy 将原始资料、综合分析和维护规则分开。用这个结构保留有价值的分歧。",
       "steps": [
