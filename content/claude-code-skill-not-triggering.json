@@ -1,0 +1,195 @@
+{
+  "id": "claude-code-skill-not-triggering",
+  "date": "2026-12-18",
+  "category": "setup",
+  "minutes": 10,
+  "sources": [
+    {
+      "author": "Anthropic",
+      "title": "Extend Claude with skills",
+      "url": "https://code.claude.com/docs/en/skills"
+    },
+    {
+      "author": "Anthropic",
+      "title": "Claude Code changelog · 2.1.129",
+      "url": "https://github.com/anthropics/claude-code/blob/dc2e70de4650595249c843864e907b77c6a63682/CHANGELOG.md#21129"
+    },
+    {
+      "author": "anthropics/claude-code · #38588",
+      "title": "Skills not invoked on first turn despite matching description",
+      "url": "https://github.com/anthropics/claude-code/issues/38588"
+    },
+    {
+      "author": "OpenAI",
+      "title": "Build skills · Codex",
+      "url": "https://developers.openai.com/codex/skills"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Why does Claude Code list my skill but never trigger it?",
+      "summary": "Check who can invoke the skill and what description Claude receives. If the menu says user-only, manual invocation may be exactly what was configured.",
+      "input": "Claude Code version, the name and description of a read-only skill, relevant invocation settings, the exact request and minimal evidence of whether the skill ran. Omit secrets, code and full histories.",
+      "idea": "Anthropic documents user invocation and model invocation separately. Our exercise checks both paths before editing a description and adds a similar task where the skill should stay out of the way.",
+      "story": {
+        "opening": "You ask Claude to summarize the weekly notes. It writes its own summary. When you type /brief, you get the template you expected. Does the description need better keywords? In this fictional example, there is a more useful question to ask first.",
+        "sections": [
+          {
+            "heading": "One menu, different permissions",
+            "paragraphs": [
+              "In /skills, user-only corresponds to user-invocable-only. You can call the skill, but Claude does not see it as an option. Check the effective skillOverrides setting. The menu can save a preference in .claude/settings.local.json even when the shared SKILL.md is unchanged.",
+              "The file itself can reserve invocation for a person with disable-model-invocation: true. For a release workflow, that boundary may be deliberate. In the other direction, user-invocable: false reserves invocation for Claude. In that case, a failed /name command is expected."
+            ]
+          },
+          {
+            "heading": "Which observation would change the diagnosis?",
+            "paragraphs": [
+              "With name-only, Claude gets the name without the description. Adding words to a description Claude cannot see gives it no extra context. With off, the skill is hidden from both sides. If the evidence conflicts, check the version, exact skill name and effective setting in this session.",
+              "In public issue #38588, Claude Code 2.1.83 skipped a visible Helm skill on the first turn. The report was closed for inactivity. The 2.1.129 changelog says skillOverrides now works. That note cannot establish the cause of the earlier report or promise that an upgrade fixes it."
+            ]
+          },
+          {
+            "heading": "A test that can favor keeping the current setup",
+            "paragraphs": [
+              "When both modes are allowed, use fresh sessions with the same model and project. Choose a harmless skill. Compare “summarize the weekly notes” with the same request preceded by /brief. Look for an invocation event. Separately check whether the summary retained the decisions and action items from the notes.",
+              "If only the manual path works and Claude sees the description, compare “process” with “summarize weekly notes and extract decisions and action items” in an authorized copy. Keep everything else fixed. Also try “translate the weekly notes into French”. If that now triggers a summary, discard the change."
+            ]
+          },
+          {
+            "heading": "If you also work in Codex",
+            "paragraphs": [
+              "In Codex CLI, an enabled skill can have allow_implicit_invocation: false under policy in agents/openai.yaml. You can still call it with $brief. Keep that policy when a person should choose when to invoke it."
+            ]
+          }
+        ],
+        "example": "Illustrative verdict. /brief works, the menu says user-only and the team wants manual control. Keep the setting and description. If the team expected automation, first confirm the intended policy."
+      },
+      "steps": [
+        "Record the version and whether the user, the model or both should be able to invoke the skill.",
+        "Compare effective permissions and visibility with a record of invocation. Stop if a deliberate restriction explains the behavior.",
+        "If both paths are available, compare natural and explicit requests. Include a task that should stay outside the skill’s scope.",
+        "Keep an adjustment only if it improves the intended task without triggering on the control or weakening permissions."
+      ],
+      "prompt": "Work in read-only mode on the redacted excerpts I supply. Use no tools and change no files. Separate version, intended caller, what the model can see and what the trace proves. Preserve deliberate restrictions. If evidence is missing, ask only for what would change your decision. If both paths are allowed, propose a test with one relevant request and a similar request the skill should ignore. State what result would make you revert.",
+      "success": "You can justify keeping or revisiting a specific setting and distinguish observed invocation, correct output and missing evidence.",
+      "limit": "A familiar output format does not prove a skill ran. One missed invocation cannot establish a Claude Code bug. Avoid testing commands that publish, send or modify data.",
+      "tags": [
+        "Claude Code",
+        "skills",
+        "skillOverrides",
+        "invocation",
+        "Codex"
+      ]
+    },
+    "es": {
+      "title": "¿Por qué Claude Code muestra mi skill pero no la activa?",
+      "summary": "Comprueba quién puede invocarla y qué descripción recibe Claude. Si figura como user-only, la ejecución manual puede ser exactamente lo que se configuró.",
+      "input": "Versión de Claude Code, nombre y descripción de una skill de lectura, ajustes de invocación aplicables, petición literal y evidencia mínima de si se invocó. Omite secretos, código e historiales completos.",
+      "idea": "Anthropic documenta por separado la invocación por el usuario y por el modelo. Proponemos comprobar esas dos vías antes de cambiar una descripción y añadir una tarea parecida en la que la skill deba quedarse quieta.",
+      "story": {
+        "opening": "Escribes «resume las notas semanales» y Claude redacta el resumen por su cuenta. Al escribir /boletin aparece la plantilla que esperabas. ¿Le faltan palabras clave a la descripción? En este ejemplo ficticio, esa pregunta llega un paso demasiado pronto.",
+        "sections": [
+          {
+            "heading": "La misma lista contiene permisos distintos",
+            "paragraphs": [
+              "En el menú /skills, user-only corresponde a user-invocable-only. La persona puede llamar a la skill, pero Claude no la recibe para elegirla. Revisa el valor efectivo de skillOverrides. El menú puede guardar una preferencia en .claude/settings.local.json aunque el SKILL.md compartido no haya cambiado.",
+              "El propio archivo también puede reservar la invocación a la persona mediante disable-model-invocation: true. En una acción como publicar una versión, ese límite puede ser deliberado. En cambio, user-invocable: false reserva la invocación a Claude. En ese caso, que falle /nombre no demuestra que la skill esté rota."
+            ]
+          },
+          {
+            "heading": "Qué dato cambiaría el diagnóstico",
+            "paragraphs": [
+              "Con name-only, Claude ve el nombre sin la descripción. Ampliar una descripción invisible no le da más contexto. Con off, la skill queda oculta para ambos. Si ves una contradicción, comprueba la versión, el nombre exacto de la skill y qué ajuste tiene efecto en esa sesión.",
+              "En la incidencia pública #38588, una skill de Helm visible en Claude Code 2.1.83 se omitió en el primer turno. El informe se cerró por inactividad. La nota de 2.1.129 indica que skillOverrides ya funciona. No permite atribuirle el problema anterior ni afirmar que actualizar lo resuelva."
+            ]
+          },
+          {
+            "heading": "Una prueba que puede dar la razón a la configuración actual",
+            "paragraphs": [
+              "Si ambos modos están permitidos, prueba en sesiones nuevas con el mismo modelo y proyecto. Usa una skill inocua. Compara «resume las notas semanales» con la misma petición precedida por /boletin. Busca evidencia de la invocación y comprueba por separado si la respuesta conserva las decisiones y tareas pendientes de las notas.",
+              "Si solo funciona la vía manual y Claude sí recibe la descripción, compara en una copia autorizada «procesar» con «resume las notas semanales y extrae decisiones y tareas». Mantén el resto igual. Prueba también «traduce las notas semanales al inglés». Si ahora activa el resumen al traducir, descarta el cambio."
+            ]
+          },
+          {
+            "heading": "Si usas también Codex",
+            "paragraphs": [
+              "En Codex CLI, una skill habilitada puede tener allow_implicit_invocation: false dentro de policy en agents/openai.yaml. En ese caso puedes llamarla con $boletin. Conserva la política cuando el objetivo sea que la persona elija el momento."
+            ]
+          }
+        ],
+        "example": "Ejemplo de decisión con datos simulados. /boletin funciona, el estado es user-only y el equipo quiere control manual. Conservar el ajuste y la descripción. Si el equipo esperaba automatización, confirmar primero qué política se pretende."
+      },
+      "steps": [
+        "Anota la versión y comprueba si el usuario, el modelo o ambos deben poder invocar la skill.",
+        "Contrasta los permisos y la visibilidad efectiva con una evidencia de uso. Si la restricción es intencionada, termina aquí.",
+        "Si ambos modos están disponibles, compara la petición natural y la explícita. Incluye una tarea que deba quedar fuera.",
+        "Solo conserva un ajuste si mejora la tarea prevista sin activar la skill en el control ni debilitar permisos."
+      ],
+      "prompt": "Trabaja en modo de solo lectura con los fragmentos anonimizados que te doy. No uses herramientas ni cambies archivos. Distingue versión, quién debe poder invocar la skill, qué ve el modelo y qué demuestra el registro. Si hay una restricción intencionada, consérvala. Si faltan datos, pide solo el que cambiaría la decisión. Si ambos modos están permitidos, propón una prueba con una petición pertinente y otra que deba quedar fuera. Indica qué resultado justificaría retirar el cambio.",
+      "success": "Puedes justificar por qué mantener o revisar un ajuste concreto. Distingues invocación observada, resultado correcto y evidencia ausente.",
+      "limit": "Una respuesta con el formato esperado no prueba que se haya invocado la skill. Una sola omisión tampoco demuestra un fallo de Claude Code. Evita probar comandos que publiquen, envíen o modifiquen datos.",
+      "tags": [
+        "Claude Code",
+        "skills",
+        "skillOverrides",
+        "invocación",
+        "Codex"
+      ]
+    },
+    "zh": {
+      "title": "为什么 Claude Code 列出了我的技能，却没有自动调用？",
+      "summary": "先确认谁有权调用技能，以及 Claude 能看到哪些描述。如果菜单显示 user-only，仅允许手动调用可能正是预期设置。",
+      "input": "提供 Claude Code 版本、只读技能的名称和描述、相关调用设置、原始请求，以及能说明是否调用的最少记录。省略密钥、代码和完整历史。",
+      "idea": "Anthropic 分别说明了用户调用和模型调用。我们据此设计了一个练习，先检查两种调用途径，再考虑改写描述，并加入一项相近但不应触发技能的任务。",
+      "story": {
+        "opening": "你让 Claude 总结每周会议记录，它却自行写了一份摘要。输入 /brief 后，熟悉的模板才出现。是因为技能描述缺了关键词吗？在这个虚构案例中，还有一个更值得先问的问题。",
+        "sections": [
+          {
+            "heading": "同一个菜单，不同的调用权限",
+            "paragraphs": [
+              "在 /skills 中，user-only 对应 user-invocable-only。你可以手动调用，但 Claude 看不到这项选择。请核对实际生效的 skillOverrides。即使共享的 SKILL.md 没有改动，菜单也能将个人偏好保存到 .claude/settings.local.json。",
+              "技能文件也可以通过 disable-model-invocation: true 将调用权留给用户。例如，发布新版本时，团队可能刻意保留这道限制。反过来，user-invocable: false 表示只有 Claude 能调用。此时输入 /名称 失败符合预期。"
+            ]
+          },
+          {
+            "heading": "什么证据会改变判断？",
+            "paragraphs": [
+              "在 name-only 状态下，Claude 只能看到名称。给不可见的描述增加关键词不会带来额外信息。设为 off 时，双方都看不到该技能。若记录相互矛盾，请检查版本、技能的准确名称和当前会话中生效的设置。",
+              "公开问题 #38588 报告了 Claude Code 2.1.83 在首轮跳过可见 Helm 技能的情况。该问题因长期无活动而关闭。2.1.129 的更新日志说明 skillOverrides 已能正常工作。仅凭这条记录，无法确定早期问题的原因，也无法保证升级就能解决。"
+            ]
+          },
+          {
+            "heading": "让测试也能支持保留原设置",
+            "paragraphs": [
+              "如果两种方式都允许，请选择无副作用的技能，在相同模型和项目的新会话中进行对比。一次直接要求“总结每周会议记录”，另一次在相同请求前加上 /brief。先找调用记录，再独立检查摘要是否保留了原文中的决定和待办事项。",
+              "如果只有手动调用成功，且 Claude 确实看得到描述，请在获准使用的副本上，将“处理”与“总结每周会议记录并提取决定和待办事项”进行对比，其他条件保持不变。再试试“把每周会议记录翻译成英文”。如果翻译请求也触发了摘要，就撤回修改。"
+            ]
+          },
+          {
+            "heading": "如果你同时使用 Codex",
+            "paragraphs": [
+              "在 Codex CLI 中，已启用的技能可以在 agents/openai.yaml 的 policy 下设置 allow_implicit_invocation: false。此时仍能用 $brief 显式调用。如果团队希望由人决定调用时机，就保留这项设置。"
+            ]
+          }
+        ],
+        "example": "模拟结论。/brief 可以运行，菜单显示 user-only，团队要求手动控制。保留设置和描述。如果团队原本期望自动化，先确认预期的调用权限。"
+      },
+      "steps": [
+        "记录版本，确认应由用户、模型还是双方调用该技能。",
+        "结合一次调用记录核对实际权限和可见性。如果有意设置的限制已能解释现象，到此为止。",
+        "若两条途径都可用，比较自然请求和显式调用，并加入一项不应触发的相近任务。",
+        "仅在目标任务得到改善、对照任务未误触发且权限没有放宽时保留修改。"
+      ],
+      "prompt": "只读分析我提供的脱敏片段。不要使用工具或修改文件。分别说明版本、预期调用者、模型可见信息和记录能证明的事实。保留有意设置的限制。缺少信息时，只询问会改变判断的那一项。若两种调用方式都允许，请设计一个相关请求和一个相近但不应触发的请求，并说明什么结果意味着应该撤回修改。",
+      "success": "能够说明保留或复查某项设置的理由，并区分实际调用、输出正确和证据不足。",
+      "limit": "输出格式符合预期不能证明技能已被调用。漏掉一次调用也无法证明 Claude Code 存在缺陷。避免测试会发布、发送或修改数据的命令。",
+      "tags": [
+        "Claude Code",
+        "技能",
+        "skillOverrides",
+        "调用",
+        "Codex"
+      ]
+    }
+  }
+}
