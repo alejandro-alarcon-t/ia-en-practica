@@ -24,3 +24,12 @@ export function checkupPage(language){
  <p id="check-message" role="status"></p><noscript>JavaScript · <a href="/${language}/setup-audit/">${t.nav}</a></noscript></div>
  </section><script type="module" src="/checkup-ui.js"></script>`
 }
+
+export function budgetPanel(t){
+ const fields=[['prior',30720],['end',2560],['cap',32768]]
+ return `<section class="budget" id="budget" hidden>
+ <small>AGENTS.md / UTF-8</small><h2>${t.title}</h2><p>${t.hint}</p>
+ <label>${t.selection}<select id="budget-selection">${['yes','unknown','outside','shadowed'].map(v=>`<option value="${v}">${t[v]}</option>`).join('')}</select></label>
+ ${fields.map(([id,n])=>`<label>${t[id]}<input id="budget-${id}" type="text" inputmode="numeric" autocomplete="off" maxlength="16" value="${n}"></label>`).join('')}
+ <output aria-live="polite"></output><button type="button">${t.reset} ↺</button></section>`
+}

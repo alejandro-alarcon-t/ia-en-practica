@@ -48,7 +48,7 @@ test('MCP stdio · '+l,()=>{
  assert.equal(r.status,0)
  const results=r.stdout.trim().split('\n').map(s=>JSON.parse(s))
  assert.equal(results[0].result.protocolVersion,'2025-06-18')
- assert.equal(results[1].result.tools.length,4)
+ assert.deepEqual(results[1].result.tools.map(t=>t.name),['search_experiments','get_experiment','agent_checkup','agent_benchmark','instruction_budget'])
  assert(JSON.parse(results[2].result.content[0].text).some(x=>x.id==='living-wiki'))
  assert.equal(JSON.parse(results[3].result.content[0].text).language,l)
  assert.equal(results[4].result.isError,true)

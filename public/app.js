@@ -70,3 +70,35 @@ for(const el of all('[data-offer], [data-vote]')){
  else el.hidden=false
  }}catch{}
 }
+
+const budgetPanel = one('#budget')
+if (budgetPanel) import('./checkup.js').then(({instructionBudget,budgetCopy})=>{
+  const labels=budgetCopy[language]
+  const number=key=>{
+    const value=one('#budget-'+key).value.trim()
+    return value===''?null:/^[0-9]+$/.test(value)?Number(value):NaN
+  }
+  const output=budgetPanel.querySelector('output')
+  function refreshBudget(){
+    try{
+      const data=instructionBudget({
+        selection:one('#budget-selection').value,prior:number('prior'),
+        end:number('end'),cap:number('cap')
+      },language)
+      const score=data.margin===undefined?'':(data.margin<0?labels.deficit:labels.margin)+' · '+Math.abs(data.margin)+'\n'
+      output.textContent=score+data.advice
+      output.dataset.status=data.status
+    }catch{
+      output.textContent=labels.invalid
+      output.dataset.status='invalid'
+    }
+  }
+  budgetPanel.addEventListener('input',refreshBudget)
+  budgetPanel.querySelector('button').onclick=()=>{
+    for(const input of budgetPanel.querySelectorAll('input'))input.value=input.defaultValue
+    one('#budget-selection').selectedIndex=0
+    refreshBudget()
+  }
+  refreshBudget()
+  budgetPanel.hidden=false
+})

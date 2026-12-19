@@ -1,0 +1,70 @@
+{
+  "id":"agents-md-byte-limit","date":"2026-12-19","category":"setup","minutes":10,
+  "sources":[
+    {"author":"OpenAI","title":"Custom instructions with AGENTS.md","url":"https://developers.openai.com/codex/agent-configuration/agents-md"},
+    {"author":"Codex community","title":"What budget remains for nested files? #37956","url":"https://github.com/openai/codex/issues/37956"},
+    {"author":"Ryan Snodgrass","title":"Audit the AGENTS.md chain by path","url":"https://x.com/rsnodgrass/status/2134143249560617405"}
+  ],
+  "locales":{
+    "es":{
+      "title":"¿Por qué Codex ignora el final de AGENTS.md al llegar a 32 KiB?",
+      "summary":"Codex CLI comparte un límite de 32 768 bytes por defecto entre los archivos de instrucciones del proyecto. Aunque empiece a leer el archivo de un paquete, la última regla puede quedar cortada. Comprueba primero qué archivos entran en la ruta.",
+      "input":"Versión de la CLI, carpeta de inicio anonimizada, selección por carpeta, límite efectivo, bytes anteriores y posición del último byte de la regla. No compartas archivos ni el contexto completo.",
+      "idea":"Separa tres preguntas. ¿Se eligió el archivo? ¿Cabía la regla completa? ¿Cambió la decisión del agente? Cada pregunta requiere evidencia distinta.",
+      "steps":["Traza la ruta desde la raíz hasta la carpeta de inicio. En cada nivel cuenta solo el primer archivo no vacío que corresponda, por orden de prioridad. Excluye las instrucciones globales.","Suma los bytes UTF-8 anteriores y los del archivo local hasta el final de la regla, incluido su último byte. Compara con project_doc_max_bytes. Si desconoces el límite, etiqueta el cálculo como hipótesis.","Si falta espacio, prueba en una copia a quitar solo texto redundante anterior. Conserva la regla. Pide el mismo plan de prueba sin pistas en tres sesiones nuevas por variante y comprueba otro paquete."],
+      "prompt":"Solo lectura. Usa solo los metadatos anonimizados que te dé. Sin comandos ni ediciones. Antes de proponer cambios, comprueba si el archivo está en la ruta de inicio y si otro lo sustituye. Suma bytes de archivos de proyecto seleccionados antes del archivo local y posición final de la regla, contando desde 1. Compara con el límite efectivo. Si falta un dato, pídelo y evita afirmar la causa. Devuelve diagnóstico, cálculo, evidencia que lo refutaría, un cambio reversible si procede y una prueba en sesión nueva con un paquete de control. Distingue entrada visible de cumplimiento.",
+      "success":"La regla vuelve a estar completa en la entrada. Para afirmar una mejora de comportamiento, registra además cuántas veces se eligió el comando correcto sin pistas en cada variante y comprueba que el control no empeoró.",
+      "limit":"Una regla que cabe puede seguir sin aplicarse. Si ya era visible o el control empeora, revierte el recorte e investiga conflictos y alcance. No extrapoles estos resultados a otras versiones o agentes.",
+      "tags":["AGENTS.md","instrucciones truncadas","32 KiB","Codex CLI","project_doc_max_bytes","diagnóstico"],
+      "story":{
+        "opening":"El equipo de API quiere que se proponga npm run verify:juniper. La raíz recomienda npm test. ¿Añadirías otra advertencia en mayúsculas? Si la instrucción se corta al cargarla, añadir texto al principio puede empeorarlo.",
+        "sections":[
+          {"heading":"Un archivo puede entrar a medias","paragraphs":["Desde api/, el archivo raíz ocupa 30 720 bytes. Quedan 2 048. La regla termina en el byte 2 560 de api/AGENTS.md. Faltan 512 bytes, aunque ninguno de los archivos supera por sí solo el límite.","En cada carpeta, AGENTS.override.md tiene prioridad sobre AGENTS.md y después vienen los nombres alternativos configurados. Sumar todos los archivos del repositorio daría un falso positivo."]},
+          {"heading":"Qué cambió al quitar 512 bytes","paragraphs":["En un repositorio sintético, Codex CLI 0.172.0-alpha.2 mostró el comienzo del archivo local en las tres inspecciones y la regla completa en cero. Al recortar 512 bytes de relleno en la raíz, apareció completa en tres de tres. Recortar 511 dejó fuera el último byte. Al restaurar el tamaño inicial volvió a faltar.","La regla de web/ permaneció completa antes y después. Con el límite configurado en 65 536 bytes, la regla de API también cabía sin recortar. Se inspeccionó la entrada de la CLI mediante debug prompt-input. Estas mediciones no evalúan respuestas del modelo."]},
+          {"heading":"Cómo descartar el diagnóstico","paragraphs":["Si arrancaste en la raíz, api/ puede quedar fuera de la ruta. Si se seleccionó otro archivo, el tamaño tampoco lo explica. Si la regla ya estaba completa, pregunta qué comando propondría el agente y compara su elección con la comprobación real del paquete."]}
+        ],
+        "example":"Entrada de ejemplo para instruction_budget: selection=yes, prior=30720, end=2560, cap=32768. Resultado esperado: over, margen −512. Si prior baja a 30208, el margen es cero y la regla cabe justo."
+      }
+    },
+    "en":{
+      "title":"Why does Codex ignore the end of AGENTS.md at 32 KiB?",
+      "summary":"Codex CLI shares a default 32,768-byte limit across selected project instruction files. It can load the start of a package file and cut off the last rule. Check which files are on the startup path first.",
+      "input":"CLI version, anonymized starting directory, selected files by level, effective limit, preceding bytes and the position of the last byte of the rule. Keep files and full context private.",
+      "idea":"Separate three questions. Was the file selected? Did the entire rule fit? Did the agent change its decision? Each needs different evidence.",
+      "steps":["Trace the project root to the starting directory. Count only the first matching nonempty file per level in precedence order. Exclude global instructions.","Add preceding UTF-8 bytes to the bytes through the last byte of the rule in its own file. Compare with project_doc_max_bytes. If the limit is unknown, label the calculation hypothetical.","If short on space, remove only earlier redundant text in a copy. Preserve the rule. Ask for the same test plan without hints in three fresh sessions per variant and check another package."],
+      "prompt":"Read-only. Use only supplied anonymized metadata. No commands or edits. Before suggesting changes, check whether the file is on the startup path and whether another file takes precedence. Add the sizes of earlier selected project files in bytes to the 1-based position of the last byte of the rule. Compare with the effective limit. If evidence is missing, ask for it and withhold the diagnosis. Return a diagnosis, arithmetic, disconfirming evidence, one reversible change if warranted and a fresh-session test with a control package. Separate visibility from adherence.",
+      "success":"The entire rule appears in the input again. To claim a behavioral improvement, also record how often the correct command was chosen without hints in each variant and confirm no regression in the control.",
+      "limit":"A rule that fits might still be ignored. If it was already visible or the control regresses, revert the cut and investigate conflicts and scope. Other versions and agents may behave differently.",
+      "tags":["AGENTS.md","truncated instructions","32 KiB","Codex CLI","project_doc_max_bytes","diagnosis"],
+      "story":{
+        "opening":"The API team expects npm run verify:juniper. The root recommends npm test. Would you add another all-caps warning? If the rule gets cut off during loading, adding text at the top might make it worse.",
+        "sections":[
+          {"heading":"A file can load halfway","paragraphs":["Starting in api/, the root file takes 30,720 bytes. That leaves 2,048. The rule ends at byte 2,560 of api/AGENTS.md. It falls short by 512 bytes even though neither file alone exceeds the limit.","At each level AGENTS.override.md takes priority over AGENTS.md, followed by configured fallback names. Counting every file in the repository could give a false positive."]},
+          {"heading":"What removing 512 bytes changed","paragraphs":["In a synthetic repo, Codex CLI 0.172.0-alpha.2 showed the beginning of the local file in three inspections and the full rule in zero. Removing 512 bytes of root filler made the rule visible in three of three. Removing 511 left the last byte out. Restoring the original size hid the full rule again.","The web/ rule stayed intact before and after. With the limit set to 65,536 bytes the API rule fit without trimming. We inspected CLI input with debug prompt-input. These measurements do not evaluate model responses."]},
+          {"heading":"How to rule out truncation","paragraphs":["A session started at the root may never include api/. A different selected file also explains a missing rule without a size issue. If the full rule is present, ask which command the agent would use and compare its choice with the package’s actual check."]}
+        ],
+        "example":"Example input for instruction_budget: selection=yes, prior=30720, end=2560, cap=32768. Expected result: over, margin −512. Reducing prior to 30208 leaves zero bytes to spare and the rule fits exactly."
+      }
+    },
+    "zh":{
+      "title":"为什么 Codex 到了 32 KiB 就会忽略 AGENTS.md 末尾的规则？",
+      "summary":"Codex CLI 默认给选中的项目指令文件总共分配 32,768 字节。子包文件开头可能已加载，末尾规则却被截断。先确认启动路径上选中了哪些文件。",
+      "input":"提供 CLI 版本、脱敏后的启动目录、各层选中的文件、实际字节上限、前面文件的总字节数以及规则末字节的位置。请勿分享文件内容或完整上下文。",
+      "idea":"分开核实三个问题。文件是否被选中？规则能否完整放下？智能体的决定是否改变？每一步都需要不同的证据。",
+      "steps":["从项目根目录追踪到启动目录。按优先级每层只计入第一个匹配的非空文件。排除全局指令。","将前面文件的 UTF-8 字节数与当前文件开头至规则末尾的字节数相加，再与 project_doc_max_bytes 比较。上限未知时应标明是假设。","若空间不足，只在副本中精简前面的重复文字，保留原规则。每组各开三个新会话，不给提示，要求制定同一测试计划，并用另一个包作对照。"],
+      "prompt":"只读。只用我提供的脱敏元数据，不执行命令，不修改文件。提出改动前，确认文件是否在启动路径上，是否有其他文件优先。将此前选中的项目文件总字节数加上规则末字节在当前文件中的位置（从 1 起），与实际字节上限比较。若证据不足，先指出缺失项，暂不下结论。给出诊断、计算过程、可推翻结论的证据、必要时的一项可撤销改动，以及用对照包在新会话中复测的方法。区分规则可见与实际遵守。",
+      "success":"规则重新完整出现在输入中。要证明行为有改善，还需记录各组在无提示下选对命令的次数，并确认对照包没有退步。",
+      "limit":"即使规则放得下，智能体也可能忽略它。如果原本就可见或对照组退步，应撤销精简并排查冲突和适用范围。结果不宜外推至其他版本或智能体。",
+      "tags":["AGENTS.md","指令截断","32 KiB","Codex CLI","project_doc_max_bytes","诊断"],
+      "story":{
+        "opening":"API 团队希望智能体建议 npm run verify:juniper，根目录却推荐 npm test。要再加一条醒目的警告吗？如果加载时规则已被截断，在开头加字可能让情况更糟。",
+        "sections":[
+          {"heading":"文件可能只加载了一部分","paragraphs":["从 api/ 启动时，根文件占 30,720 字节，只剩 2,048 字节。规则结束于 api/AGENTS.md 的第 2,560 字节。两个文件单独都没超限，合起来却差了 512 字节。","每层先看 AGENTS.override.md，再看 AGENTS.md，最后是配置的候选文件名。把仓库里所有文件都加起来可能误报。"]},
+          {"heading":"删去 512 字节后发生了什么","paragraphs":["在合成仓库中，用 Codex CLI 0.172.0-alpha.2 检查三次，每次都看到了本地文件开头，但完整规则一次也没出现。根文件精简 512 字节后，三次都看到了完整规则。只精简 511 字节时，最后一个字节仍然缺失。恢复原大小后，规则再次被截断。","对照包 web/ 的规则始终完整。把上限设为 65,536 字节后，不精简也能放下 API 规则。测量使用 debug prompt-input 检查 CLI 输入，未评估模型的回答。"]},
+          {"heading":"如何排除截断","paragraphs":["从根目录启动时，api/ 可能不在加载路径上。如果选中了别的文件，也不能归因于大小。规则已完整出现时，询问智能体会选择哪条命令，并对照该包实际使用的检查。"]}
+        ],
+        "example":"instruction_budget 示例输入：selection=yes，prior=30720，end=2560，cap=32768。预期结果为 over，余量 −512。把 prior 改为 30208，余量为零，规则刚好放得下。"
+      }
+    }
+  }
+}
