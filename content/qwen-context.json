@@ -18,22 +18,47 @@
       "author": "QwenLM",
       "title": "Auto-compaction · PR #4345",
       "url": "https://github.com/QwenLM/qwen-code/pull/4345"
+    },
+    {
+      "author": "QwenLM",
+      "title": "v0.30.8 · Release notes",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8"
+    },
+    {
+      "author": "QwenLM",
+      "title": "v0.30.8 · Compaction settings",
+      "url": "https://github.com/QwenLM/qwen-code/blob/v0.30.8/docs/users/configuration/settings.md#L389-L390"
+    },
+    {
+      "author": "QwenLM",
+      "title": "v0.30.8 · Settings schema",
+      "url": "https://github.com/QwenLM/qwen-code/blob/v0.30.8/packages/settings/src/config/settingsSchema.ts#L2636-L2664"
+    },
+    {
+      "author": "QwenLM",
+      "title": "v0.30.8 · computeThresholds",
+      "url": "https://github.com/QwenLM/qwen-code/blob/v0.30.8/packages/core/src/services/chatCompressionService.ts#L296-L332"
+    },
+    {
+      "author": "QwenLM",
+      "title": "v0.30.8 · 自动压缩设计",
+      "url": "https://github.com/QwenLM/qwen-code/blob/v0.30.8/docs/design/qwen-auto-compaction.zh-CN.md#L13"
     }
   ],
   "locales": {
     "es": {
       "title": "¿Por qué Qwen Code ignora mi umbral de compresión?",
-      "summary": "En las versiones descritas por la documentación actual, Qwen Code ignora model.chatCompression.contextPercentageThreshold. El ajuste que lo sustituye, context.autoCompactThreshold, fija un límite superior.",
-      "idea": "Contrastamos el cambio propuesto en el repositorio de Qwen con las guías en inglés y chino. Las dos guías coinciden en la clave vigente. El aviso al arrancar es otro asunto.",
-      "input": "La versión instalada y un extracto anonimizado de los ajustes de compresión. Omite claves de API, rutas y el resto de la configuración.",
+      "summary": "En Qwen Code 0.30.8, comprueba context.autoCompactTokenLimit antes de subir context.autoCompactThreshold. Se aplica el menor entre el tope de tokens y el umbral calculado para la ventana, que puedes contrastar con el valor auto de /stats tras reiniciar.",
+      "idea": "Qwen documenta el cálculo de los umbrales. Nuestro ejercicio compara dos configuraciones para saber si cambiar el porcentaje movería el umbral automático.",
+      "input": "Versión instalada, tamaño de la ventana en tokens, ajustes de compresión anonimizados y, si están disponibles, valores auto y hard de /stats tras reiniciar. Omite rutas, credenciales y conversaciones.",
       "steps": [
-        "Localiza qué nombre de ajuste se usa y anota de qué archivo procede.",
-        "Comprueba si la documentación corresponde a tu versión. Si es anterior al cambio, busca las instrucciones de esa versión antes de proponer una migración.",
-        "Comprueba si el valor expresa una fracción y explica qué observación permitiría distinguir una clave obsoleta de una compresión anticipada."
+        "Comprueba la versión y los nombres de los ajustes. Indica qué falta por verificar.",
+        "Multiplica la ventana por la proporción. Ten en cuenta la reserva para el resumen y el tope opcional de tokens. Contrasta el resultado con el valor auto de /stats que te faciliten.",
+        "Mantén fijo el tope y predice el efecto de otro porcentaje. Si el valor observado difiere, verifica la ventana y los ajustes activos antes de proponer cambios."
       ],
-      "prompt": "Trabaja en modo de solo lectura. Usa exclusivamente la versión, los fragmentos de configuración anonimizados y la documentación que te doy. Clasifica cada clave de compresión como vigente, retirada o sin verificar para esta versión. Separa la validez del número de la vigencia de la clave. Explica qué significa el umbral y si se puede inferir el momento de compresión. Si falta la versión, detente y pídela. No leas otros archivos, ejecutes comandos ni edites nada.",
-      "success": "Puedes identificar la clave compatible con tu versión y explicar por qué una compresión anterior al umbral, por sí sola, no demuestra que la configuración haya fallado.",
-      "limit": "Caso ilustrativo basado en documentación. No ejecutamos Qwen Code. La guía actual no basta para diagnosticar una instalación antigua.",
+      "prompt": "Trabaja en modo de solo lectura. Usa únicamente la versión, la ventana, los ajustes anonimizados, la documentación y los valores opcionales de /stats que te facilito. Si falta la versión, pídela. Identifica claves retiradas, compara porcentaje, reserva y tope de tokens y distingue auto de hard. ¿Cambiaría auto al variar el porcentaje? Indica qué dato refutaría tu diagnóstico. No leas archivos, ejecutes comandos ni edites nada.",
+      "success": "Puedes explicar qué límite manda o qué evidencia falta e identificar un cambio de porcentaje que movería el umbral y otro que lo dejaría igual.",
+      "limit": "Ejemplo simulado para 0.30.8. No ejecutamos Qwen Code. Comprueba otras versiones por separado. El umbral por sí solo no indica si el resumen conservó una decisión.",
       "tags": [
         "Qwen Code",
         "contexto",
@@ -42,13 +67,13 @@
         "settings.json"
       ],
       "story": {
-        "opening": "Imagina que bajas el umbral de compresión del 85 % al 70 %. En la siguiente sesión, tu agente sigue perdiendo una decisión importante al resumir el historial. ¿Bajarías otra vez el número? Antes de tocarlo, comprueba el nombre del ajuste.",
+        "opening": "Caso simulado. Tu ventana admite un millón de tokens. Subes el porcentaje del 70 % al 85 %, reinicias y /stats sigue mostrando 150.000 en auto. Antes de cambiar el porcentaje otra vez, busca el límite más bajo que se aplica.",
         "sections": [
           {
             "heading": "Un número razonable en el lugar equivocado",
             "paragraphs": [
               "Imagina esta entrada en una nota del equipo. «Usamos `model.chatCompression.contextPercentageThreshold` con valor `0.70` para dejar sitio al resumen». El valor parece razonable. La guía de Qwen marca esa clave como eliminada. Probar `0.60` en el mismo sitio tampoco te diría nada sobre el efecto del umbral.",
-              "La guía indica `context.autoCompactThreshold` y acepta una fracción mayor que cero y como máximo uno. Para expresar el 70 % usarías `0.70`. El valor `70` queda fuera del intervalo."
+              "Las guías web hablan de una fracción positiva de hasta 1. El esquema de ajustes de 0.30.8 especifica de 0,01 a 1 para `context.autoCompactThreshold`. Para el 70 % usa `0.70`. El valor `70` queda fuera del intervalo."
             ]
           },
           {
@@ -59,29 +84,29 @@
             ]
           },
           {
-            "heading": "El 70 % tampoco es una cita exacta",
+            "heading": "Por qué el 70 % y el 85 % pueden dar el mismo resultado",
             "paragraphs": [
-              "Incluso con la clave correcta, el umbral actúa como techo. Una ventana pequeña puede necesitar espacio para elaborar el resumen antes de llegar al 70 %. Si observas una compresión al 65 %, sigues sin saber si Qwen leyó el ajuste.",
-              "Y si la inquietud real era perder una decisión, mide eso. En una sesión de prueba guarda una decisión ficticia con su motivo. Tras el resumen pide al agente que recupere ambos. Registra el resultado por separado del porcentaje."
+              "Los porcentajes dan 700.000 y 850.000 tokens. Qwen también reserva espacio para el resumen, lo que puede adelantar la compresión en ventanas pequeñas. Aquí `context.autoCompactTokenLimit` vale 150.000. Este entero positivo opcional limita ambos resultados. El umbral de emergencia `hard` es independiente de ese tope.",
+              "Haz el cálculo con el mismo tope y un 10 %. Ahora prevalecen los 100.000 tokens. Si el tope es intencionado, consérvalo. Si merece la pena probar otro porcentaje, anota el original. Tras un cambio autorizado, reinicia y comprueba `auto` en `/stats`. Recupera el porcentaje anterior si la predicción falla."
             ]
           }
         ],
-        "example": "Ejemplo de diagnóstico. «Versión desconocida. El 0.70 es una fracción válida según la guía actual. La clave que lo contiene figura como retirada. Necesito la versión instalada para recomendar un cambio. No puedo atribuir la pérdida de contexto al umbral con estos datos»."
+        "example": "Ejemplo de diagnóstico. «Versión 0.30.8, ventana de 1.000.000 de tokens, proporción 0,85 y tope de 150.000. Espero 150.000 en auto. Con 0,10 espero 100.000. Si tras reiniciar /stats sigue mostrando 150.000, revisaría qué ajustes se cargaron. Para saber si se perdió una decisión hay que comprobar el recuerdo por separado»."
       }
     },
     "en": {
       "title": "Why is Qwen Code ignoring my compaction threshold?",
-      "summary": "For versions covered by the current docs, Qwen Code ignores model.chatCompression.contextPercentageThreshold. Its replacement, context.autoCompactThreshold, sets an upper bound.",
-      "idea": "We compared the proposed change in the Qwen repository with the English and Chinese guides. Both guides agree on the active key. The startup warning is a different story.",
-      "input": "The installed version and a redacted excerpt of the compaction settings. Leave out API keys, paths and unrelated settings.",
+      "summary": "In Qwen Code 0.30.8, check context.autoCompactTokenLimit before raising context.autoCompactThreshold. The lower of the token cap and the window-based threshold wins, so check the auto value in /stats after restart.",
+      "idea": "Qwen documents how it computes the thresholds. Our exercise compares two proposed settings to see whether a change to the ratio could move the automatic threshold.",
+      "input": "The installed version, context window in tokens, redacted compaction settings and, if available, the auto and hard values from /stats after restart. Omit paths, credentials and conversation text.",
       "steps": [
-        "Find the name of the setting and note which file it comes from.",
-        "Match the documentation to your version. If it predates the change, check the instructions for that release before proposing a migration.",
-        "Check whether the value is a fraction. Explain what evidence would distinguish a retired key from early compaction."
+        "Check the version and the setting names. Mark missing evidence as unknown.",
+        "Multiply the window by the ratio. Account for summary space and any positive integer token cap. Compare with auto in the supplied /stats output.",
+        "Keep the cap fixed. Predict the effect of a different ratio. If the observed threshold disagrees, verify the active window and settings before suggesting a change."
       ],
-      "prompt": "Work in read-only mode. Use only the version, redacted settings and documentation I provide. Classify each compaction key as supported, removed or unverified for this release. Assess the numeric value separately from the key. Explain what the threshold means and whether you can infer when compaction will happen. If the version is missing, stop and ask for it. Do not read other files, run commands or edit anything.",
-      "success": "You can identify the supported key for your version and explain why compaction before the threshold alone does not establish a configuration failure.",
-      "limit": "Illustrative case based on documentation. We did not run Qwen Code. The current guide alone cannot diagnose an older installation.",
+      "prompt": "Work in read-only mode using only the supplied version, window, redacted settings, documentation and optional /stats values. Ask for the version if missing. Identify retired keys, compare the ratio, summary reserve and token cap, and distinguish auto from hard. Predict whether changing the ratio would move auto. Cite what could disprove your diagnosis. Do not read files, run commands or edit anything.",
+      "success": "You can say which limit binds or what evidence is missing, and identify a ratio change that would or would not move auto.",
+      "limit": "Simulated example for 0.30.8. We did not run Qwen Code. Verify other releases separately. A threshold alone cannot show whether a summary preserved a decision.",
       "tags": [
         "Qwen Code",
         "context",
@@ -90,13 +115,13 @@
         "settings.json"
       ],
       "story": {
-        "opening": "Imagine lowering your compaction threshold from 85% to 70%. Next session, the agent still drops an important decision when it summarizes the conversation. Would you lower it again? Before changing the number, check the name of the setting.",
+        "opening": "Simulated case. Your window holds one million tokens. You raise the ratio from 70% to 85%, restart, and /stats still shows auto at 150,000. Before editing the percentage again, find the smallest applicable limit.",
         "sections": [
           {
             "heading": "A reasonable number in the wrong place",
             "paragraphs": [
               "Picture this line in a team note. “We set `model.chatCompression.contextPercentageThreshold` to `0.70` to leave space for the summary.” The number looks reasonable. The Qwen guide marks the key as removed. Trying `0.60` in the same place would teach you nothing about the threshold.",
-              "The guide specifies `context.autoCompactThreshold` and accepts a fraction greater than zero and at most one. For 70%, use `0.70`. The value `70` falls outside the range."
+              "The web guides describe a positive fraction up to 1. The 0.30.8 settings schema specifies 0.01 through 1 for `context.autoCompactThreshold`. Use `0.70` for 70%. A value of `70` is out of range."
             ]
           },
           {
@@ -107,29 +132,29 @@
             ]
           },
           {
-            "heading": "70% is a ceiling",
+            "heading": "Why 70% and 85% can give the same result",
             "paragraphs": [
-              "Even with the right key, a small context window may need room for the summary before it reaches 70%. Seeing compaction at 65% still cannot tell you whether Qwen read the setting.",
-              "If the concern was losing a decision, measure that directly. In a test session, record a fictional decision and its rationale. After compaction, ask the agent to recall both. Record the result separately from the percentage."
+              "The window and ratio give 700,000 or 850,000 tokens. Qwen also leaves room for a summary, which can lower the threshold on small windows. Here, `context.autoCompactTokenLimit` is 150,000. This optional positive integer caps both results. The emergency threshold, `hard`, is independent of that cap.",
+              "For a counterexample, keep the cap and try 10% on paper. Now 100,000 wins. If the cap is intentional, leave it alone. If a ratio test is warranted, first save the original value. After an authorized change, restart and check `auto` in `/stats`. Restore the original ratio if the prediction fails."
             ]
           }
         ],
-        "example": "Example assessment. “Version unknown. The current docs accept the fraction 0.70. They list the key holding it as removed. I need the installed version before recommending a change. The available evidence cannot explain why the agent lost context.”"
+        "example": "Sample diagnosis. “0.30.8, 1,000,000 tokens, ratio 0.85, cap 150,000. Expected auto 150,000. At 0.10 I expect 100,000. If /stats still shows 150,000 after restart, check which settings actually loaded. A missing decision needs a separate recall check.”"
       }
     },
     "zh": {
       "title": "为什么 Qwen Code 忽略了我设定的上下文压缩阈值？",
-      "summary": "当前文档所对应的版本会忽略 model.chatCompression.contextPercentageThreshold。替代它的 context.autoCompactThreshold 设置的是触发上限。",
-      "idea": "我们对照了 Qwen 仓库中的变更提案和中英文指南。两份指南对现行配置项的说明一致，但启动提示的说法值得细看。",
-      "input": "已安装的版本号和脱敏后的压缩配置片段。省略 API 密钥、路径及其他无关设置。",
+      "summary": "在 Qwen Code 0.30.8 中，调高 context.autoCompactThreshold 前先检查 context.autoCompactTokenLimit。自动压缩取 token 上限与窗口计算阈值中的较小值，重启后可在 /stats 中核对 auto。",
+      "idea": "Qwen 文档说明了阈值的计算方法。我们用两组设置来判断调整比例是否会改变自动压缩阈值。",
+      "input": "已安装的版本、上下文窗口的 token 数、脱敏的压缩设置，以及重启后 /stats 中的 auto 和 hard 数值（如有）。请去掉路径、凭据和对话内容。",
       "steps": [
-        "查明配置项名称，并记下它来自哪个文件。",
-        "核实文档是否适用于已安装的版本。如果版本早于此次变更，请先查阅对应版本的说明，再考虑迁移。",
-        "检查数值是否为比例，并说明什么证据可以区分配置项已被移除与压缩提前触发这两种情况。"
+        "核对版本与配置项名称，标出尚未核实的信息。",
+        "用窗口大小乘以比例，再考虑摘要预留空间和可选的 token 上限。与所给 /stats 的 auto 值核对。",
+        "保持上限不变，预测另一比例的结果。若与实际值不符，先核实生效的窗口和配置，再建议修改。"
       ],
-      "prompt": "请以只读方式工作。仅使用我提供的版本号、脱敏配置片段和文档。针对这个版本，把每个压缩配置项标为支持、已移除或待核实。分别检查数值是否合法、配置项是否有效。解释阈值的含义，以及能否据此判断压缩时间。如果缺少版本号，请停下来询问。不得读取其他文件、执行命令或编辑任何内容。",
-      "success": "你能找出当前安装版本支持的配置项，并解释为何提前压缩本身不足以证明配置失效。",
-      "limit": "这是根据文档编写的示例。我们没有运行 Qwen Code。仅凭当前指南无法诊断早期版本。",
+      "prompt": "请以只读方式分析，仅使用我提供的版本、窗口大小、脱敏设置、文档和可选的 /stats 数值。缺少版本时先询问。指出已移除的配置项，比较比例、摘要预留空间与 token 上限，区分 auto 和 hard。改变比例会改变 auto 吗？说明什么证据可以推翻判断。不要读取文件、执行命令或编辑内容。",
+      "success": "能指出哪个限制生效或还缺什么证据，并举例说明何时调整比例会改变自动压缩阈值，何时不会。",
+      "limit": "这是 0.30.8 的模拟案例，未实际运行 Qwen Code。其他版本需单独核实。仅凭阈值无法判断摘要是否保留了某项决定。",
       "tags": [
         "Qwen Code",
         "上下文",
@@ -138,13 +163,13 @@
         "settings.json"
       ],
       "story": {
-        "opening": "假设你把自动压缩阈值从 85% 调到 70%。下一次会话中，智能体在总结对话时仍然漏掉了一项重要决定。你会继续调低阈值吗？改数字之前，先看一下配置项的名字。",
+        "opening": "模拟案例。上下文窗口为 100 万 token。把比例从 70% 调到 85% 并重启后，/stats 中的 auto 仍是 15 万。再次调整比例之前，先找出当前生效的最低上限。",
         "sections": [
           {
             "heading": "数字看起来正确，位置却错了",
             "paragraphs": [
               "假设团队笔记写着“我们把 `model.chatCompression.contextPercentageThreshold` 设为 `0.70`，给生成摘要预留空间”。数值看起来很合理，Qwen 文档却已将这个配置项标为已移除。在同一个位置改成 `0.60` 也无法验证阈值的作用。",
-              "指南指定的新配置项为 `context.autoCompactThreshold`，取值大于零且不超过一。70% 对应 `0.70`，填写 `70` 就超出了范围。"
+              "网页指南说比例应大于零且不超过 1。0.30.8 的配置规范将 `context.autoCompactThreshold` 的范围定为 0.01 至 1。70% 应写成 `0.70`，填写 `70` 会超出范围。"
             ]
           },
           {
@@ -155,15 +180,26 @@
             ]
           },
           {
-            "heading": "70% 是上限",
+            "heading": "为什么 70% 和 85% 的结果可能相同",
             "paragraphs": [
-              "即便配置项正确，较小的上下文窗口也可能需要在达到 70% 之前为生成摘要预留空间。观察到 65% 时触发压缩，仍然无法据此判断 Qwen 是否读取了设置。",
-              "如果真正担心的是决策丢失，就直接衡量这一点。在测试会话中记下一项虚构的决定及其理由。压缩后让智能体复述两者，把结果与压缩百分比分开记录。"
+              "按比例计算，两个阈值分别为 70 万和 85 万 token。Qwen 还会为摘要预留空间，小窗口可能更早触发压缩。本例的 `context.autoCompactTokenLimit` 是 15 万。这个可选的正整数限制了两种结果。紧急压缩阈值 `hard` 独立于该上限。",
+              "上限不变，试算 10% 的情况。此时 10 万更低，因而先触发。如果设置上限有明确目的，就保留它。如需试验其他比例，先记下原值。获准修改后重启，在 `/stats` 中核对 `auto`。结果与预测不符时恢复原比例。"
             ]
           }
         ],
-        "example": "诊断示例。“版本未知。根据当前指南，0.70 是有效比例，但包含该值的配置项已被移除。提出修改建议之前，需要先确认已安装的版本。现有证据不足以把上下文丢失归因于阈值。”"
+        "example": "诊断示例。“版本 0.30.8，窗口 100 万 token，比例 0.85，上限 15 万。预计 auto 为 15 万。改为 0.10 时预计为 10 万。若重启后 /stats 仍显示 15 万，应核查实际加载的配置。是否记住了某项决定需要另行验证。”"
       }
     }
-  }
+  },
+  "updates": [
+    {
+      "date": "2026-12-21",
+      "source": "https://github.com/QwenLM/qwen-code/blob/v0.30.8/docs/users/configuration/settings.md#L389-L390",
+      "text": {
+        "en": "We previously checked the ratio and the space reserved for summaries. Qwen Code 0.30.8 also supports a token cap that can trigger compaction earlier. Compare both settings with the automatic threshold in /stats before changing the ratio.",
+        "es": "Antes comprobábamos el porcentaje y la reserva para el resumen. Qwen Code 0.30.8 admite además un tope de tokens que puede adelantar la compresión. Contrasta ambos ajustes con el umbral automático de /stats antes de cambiar el porcentaje.",
+        "zh": "此前只检查比例和摘要预留空间。Qwen Code 0.30.8 还支持可能让压缩提前触发的 token 上限。调整比例前，先将两项设置与 /stats 中的自动压缩阈值对照。"
+      }
+    }
+  ]
 }
