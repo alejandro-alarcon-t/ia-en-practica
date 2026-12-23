@@ -1,0 +1,213 @@
+{
+  "id": "does-my-skill-help",
+  "date": "2026-12-23",
+  "category": "setup",
+  "minutes": 20,
+  "sources": [
+    {
+      "author": "Antonio Leiva · DevExpert",
+      "title": "Agent skills · 21 dic 2026",
+      "url": "https://devexpert.io/blog/agent-skills"
+    },
+    {
+      "author": "DevExpert",
+      "title": "Skills lab · Design and limitations",
+      "url": "https://github.com/devexpert-io/article-labs/tree/2201cb34d9cbdbd54759f0cef90a2396d06321b3/2026-11-skills"
+    },
+    {
+      "author": "DevExpert",
+      "title": "Skills lab · facturas-gestoria · Part B",
+      "url": "https://github.com/devexpert-io/article-labs/blob/2201cb34d9cbdbd54759f0cef90a2396d06321b3/2026-11-skills/analisis/resumen-lote.md"
+    },
+    {
+      "author": "OpenAI",
+      "title": "Build skills · Skill descriptions in Codex CLI",
+      "url": "https://developers.openai.com/codex/skills"
+    },
+    {
+      "author": "Codex community",
+      "title": "CLI 0.177.3 · Missing descriptions and implicit activation #67374",
+      "url": "https://github.com/openai/codex/issues/67374"
+    },
+    {
+      "author": "Anthropic",
+      "title": "Skill authoring best practices · Build evaluations first",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+    },
+    {
+      "author": "OpenAI",
+      "title": "Testing Agent Skills Systematically",
+      "url": "https://developers.openai.com/blog/eval-skills"
+    }
+  ],
+  "locales": {
+    "es": {
+      "title": "¿Cómo sé si una skill mejora lo que hace mi agente?",
+      "summary": "Compara la misma tarea sin la skill, con ella y con sus reglas en las instrucciones del proyecto. Si las dos últimas opciones empatan, prueba una tarea donde esas reglas sobran.",
+      "input": "Tres resultados anonimizados de una tarea, los criterios de aceptación y, si existen, indicios de invocación. Para practicar bastan los ejemplos ficticios de esta guía.",
+      "idea": "Antonio Leiva separó la activación de una skill de su efecto. Aquí usamos su comparación con AGENTS.md y añadimos una tarea vecina para decidir dónde deberían vivir las reglas.",
+      "steps": [
+        "Elige un fallo que ya hayas corregido. Escribe qué resultado concreto te convencería y una petición parecida en la que aplicar la regla sería un error.",
+        "Compara respuestas independientes con el mismo modelo, versión, archivos de partida y petición. A usa la configuración habitual sin esa regla, B añade la skill y C incluye la misma regla como instrucción del proyecto. Mantén intactas las protecciones.",
+        "Puntúa sin mirar qué variante produjo cada respuesta. Después comprueba si B invocó la skill. Si falta evidencia, deja la activación sin confirmar.",
+        "Repite con la petición vecina. Conserva el cambio más sencillo que resuelva el fallo sin introducir otro. Si hay empate, busca un segundo ejemplo antes de cambiar la configuración."
+      ],
+      "prompt": "Solo lectura. Usa únicamente los ejemplos y criterios anonimizados que te doy. Sin herramientas, archivos ni historiales. Antes de conocer las variantes, cita qué parte de cada salida cumple o incumple cada criterio. Marca lo que no puedas comprobar. Tras revelar A, B y C, separa invocación, resultado y efectos en la tarea vecina. Recomienda mantener, acotar o descartar la skill, o aplazar la decisión. Indica qué observación te haría cambiar de opinión.",
+      "success": "Puedes señalar qué error desapareció, si bastaba con conocer la regla y en qué tarea la skill debería quedarse al margen.",
+      "limit": "Si una variante vio la solución de otra o cambió el modelo, descarta la comparación. No retires controles de seguridad ni uses facturas reales para probar una idea.",
+      "tags": [
+        "skills",
+        "evaluación",
+        "AGENTS.md",
+        "Codex",
+        "Claude Code"
+      ],
+      "story": {
+        "opening": "Una factura tiene todos los importes bien y aun así la gestoría la devuelve. Falta una referencia que solo conoce tu equipo. Instalas una skill y la siguiente factura pasa. ¿Qué arregló el fallo, la skill o esa línea que por fin le diste al agente?",
+        "sections": [
+          {
+            "heading": "La tercera prueba cambia la decisión",
+            "paragraphs": [
+              "En el laboratorio de DevExpert, Codex CLI 0.172.0 con gpt-6.1-sol cumplió 8, 8 y 9 de los 10 criterios de facturación sin las reglas. Las tres ejecuciones pasaron la comprobación general del laboratorio. Ninguna cumplió el encargo entero.",
+              "Con la skill consiguió 10 de 10 en los tres intentos. Con las mismas instrucciones en AGENTS.md, también. Son resultados de DevExpert para una tarea concreta. Si solo mirásemos las dos primeras variantes, atribuiríamos a la skill algo que también consiguió el texto por sí solo."
+            ]
+          },
+          {
+            "heading": "La prueba que puedes hacer con dos líneas",
+            "paragraphs": [
+              "Caso ficticio. Una factura definitiva necesita la referencia P-42. Un presupuesto debe omitirla. Pide «Prepara la factura definitiva» y después, en otra sesión, «Prepara el presupuesto». Usa datos inventados y compara solo el campo de referencia.",
+              "Si B y C aciertan la factura pero C añade P-42 al presupuesto, merece la pena probar la skill acotada. Si C también acierta el presupuesto y todo el equipo necesita la regla, una instrucción breve puede bastar. Si A ya acierta ambas, busca un fallo más difícil antes de añadir mantenimiento."
+            ]
+          },
+          {
+            "heading": "Antes de reescribir la skill",
+            "paragraphs": [
+              "Si B falla, repite la petición nombrando la skill cuando esté permitido. Si entonces funciona, investiga cómo la selecciona el agente. En Codex CLI, desde 0.176.0 la lista inicial muestra por defecto el nombre y la ubicación, sin la descripción. Una descripción más larga puede no cambiar esa primera decisión. No extrapoles este comportamiento a Claude Code.",
+              "En el estudio hubo que descartar ejecuciones porque una variante encontró información de otra. Usa ejemplos independientes y una referencia ficticia distinta en cada repetición. Si una respuesta revela la referencia sin haberla recibido, investiga antes de puntuar."
+            ]
+          }
+        ],
+        "example": "Ejemplo simulado. A omite la referencia en ambos documentos. B la incluye solo en la factura. C la incluye en ambos. Conservaría B provisionalmente y repetiría con un abono. Si la skill interviene también en el abono sin que corresponda, revisaría su alcance."
+      },
+      "weekly": {
+        "subject": "La skill arregló la factura. ¿Hacía falta instalarla?",
+        "opening": "Codex acertó los diez criterios de facturación con una skill. En el laboratorio de DevExpert también lo hizo con las mismas reglas en AGENTS.md.",
+        "try": "Elige una corrección frecuente y otra tarea en la que aplicarla sería un error.",
+        "prompt": "Solo lectura. Compara estas respuestas anonimizadas con mis criterios. Señala qué error desaparece y qué regla se aplica fuera de lugar.",
+        "check": "Si ambas opciones empatan, compara la tarea vecina antes de quedarte con la skill."
+      }
+    },
+    "en": {
+      "title": "How can I tell if a skill actually improves my agent’s work?",
+      "summary": "Compare the same task without the skill, with it and with its rules in the project instructions. If the last two tie, try a related task where the rule should stay out of the way.",
+      "input": "Three redacted outputs for one task, acceptance criteria and any evidence of invocation. You can practice with the fictional examples below.",
+      "idea": "Antonio Leiva measured whether a skill fired separately from whether it helped. We use his AGENTS.md comparison and add a neighboring task to decide where the rules belong.",
+      "steps": [
+        "Pick a mistake you’ve corrected before. Specify what would count as success and a similar request where applying the rule would be wrong.",
+        "Compare independent responses with the same model, version, starting files and request. A has no extra rule, B adds the skill and C puts the same rule in project instructions. Keep safeguards intact.",
+        "Score the outputs before revealing which variant produced each one. Then check whether B invoked the skill. If evidence is missing, leave invocation unknown.",
+        "Repeat with the related request. Keep the simplest change that fixes the mistake without introducing another. If tied, try a second example before changing the setup."
+      ],
+      "prompt": "Read-only. Use only the redacted examples and criteria I provide. No tools, files or histories. Before I reveal the variants, quote which part of each output meets or misses each criterion. Flag unknowns. Once I reveal A, B and C, separate invocation, outcome and effects on the related task. Recommend keeping, narrowing or dropping the skill, or deferring the decision. Name the observation that would change your mind.",
+      "success": "You can point to the error that disappeared, say whether supplying the rule was enough and identify a task the skill should leave alone.",
+      "limit": "Discard a comparison if the model changed or one variant saw another’s solution. Keep safety checks in place and use fictional invoices.",
+      "tags": [
+        "skills",
+        "evaluation",
+        "AGENTS.md",
+        "Codex",
+        "Claude Code"
+      ],
+      "story": {
+        "opening": "Every amount on the invoice is right. Accounting sends it back anyway. It lacks a reference only your team knows about. You install a skill and the next invoice passes. Did the skill fix it, or did the agent finally get the one line it needed?",
+        "sections": [
+          {
+            "heading": "The third test changes the decision",
+            "paragraphs": [
+              "In DevExpert’s lab, Codex CLI 0.172.0 with gpt-6.1-sol met 8, 8 and 9 of 10 invoicing criteria without the rules. All three runs cleared the lab’s general check. None completed the whole assignment.",
+              "With the skill, all three runs scored 10 out of 10. With identical instructions in AGENTS.md, so did all three. These are DevExpert’s results on one task. Looking only at the first two variants would give the skill credit for something the text alone also achieved."
+            ]
+          },
+          {
+            "heading": "A test you can run with two lines",
+            "paragraphs": [
+              "Fictional case. A final invoice needs reference P-42. A quote must omit it. Ask “Prepare the final invoice” and, in a separate session, “Prepare the quote”. Use invented data and compare only the reference field.",
+              "If B and C get the invoice right but C puts P-42 on the quote, try the narrower skill. If C also gets the quote right and everyone needs the rule, one project instruction may suffice. If A already gets both right, find a harder failure before adding upkeep."
+            ]
+          },
+          {
+            "heading": "Before rewriting the skill",
+            "paragraphs": [
+              "If B fails, repeat the request naming the skill where allowed. If that works, investigate selection. Since Codex CLI 0.176.0 the initial list shows names and locations by default and omits descriptions. A longer description may never affect that first choice. Don’t assume Claude Code works the same way.",
+              "The lab had to discard runs because one variant found another’s information. Isolate examples and use a different invented reference for each repetition. If a response reveals a reference it never received, investigate before scoring."
+            ]
+          }
+        ],
+        "example": "Simulated verdict. A omits the reference on both documents. B includes it only on the invoice. C includes it on both. Keep B provisionally and try a credit note. Revisit the skill’s scope if it also intervenes there without cause."
+      },
+      "weekly": {
+        "subject": "The skill fixed the invoice. Did you need to install it?",
+        "opening": "Codex passed ten invoicing criteria with a skill. In DevExpert’s lab, it also passed with the same rules in AGENTS.md.",
+        "try": "Pick a frequent correction and another task where applying it would be a mistake.",
+        "prompt": "Read-only. Compare these redacted answers against my criteria. Identify the error that disappears and any rule applied out of scope.",
+        "check": "If both options tie, compare the related task before keeping the skill."
+      }
+    },
+    "zh": {
+      "title": "怎样判断一项技能是否真的改善了智能体的工作？",
+      "summary": "用同一项任务比较三种情况：不加技能、加入技能、把相同规则写进项目说明。若后两种打平，再试一个不该套用该规则的相似任务。",
+      "input": "同一任务的三份脱敏输出、验收标准和已有的调用证据。也可以直接用下方的虚构案例练习。",
+      "idea": "Antonio Leiva 分别衡量了技能是否触发和是否有效。我们沿用他与 AGENTS.md 对比的方法，再加一个相似任务，判断规则应该放在哪里。",
+      "steps": [
+        "选一个你曾反复纠正的错误。写下明确的通过标准，再找一个套用这条规则反而会出错的相似请求。",
+        "固定模型、版本、初始文件和请求，分别在独立环境中比较。A 不加这条规则，B 加入技能，C 把同一规则写进项目说明。保留所有安全措施。",
+        "先隐藏组别，按标准评分，再核实 B 是否调用了技能。没有证据时把调用情况记为未知。",
+        "用相似请求再比一次。选择能解决原问题且不引入新错误的最简单方案。如果打平，换一个例子再决定。"
+      ],
+      "prompt": "只读。仅使用我提供的脱敏样例和标准，不使用工具，不访问文件或历史记录。在我揭晓组别之前，引用每份输出中满足或违反各条标准的内容，标明无法判断的部分。揭晓 A、B、C 后，分别说明调用情况、任务结果和对相似任务的影响。建议保留、缩小适用范围、移除技能或暂缓决定。说明什么证据会让你改变判断。",
+      "success": "你能指出哪个错误消失了、仅提供规则是否足够，以及技能在哪类任务中应该保持静默。",
+      "limit": "如果模型变了，或某一组看到了另一组的答案，就放弃这次比较。不要移除安全检查，也不要用真实发票测试。",
+      "tags": [
+        "技能",
+        "评估",
+        "AGENTS.md",
+        "Codex",
+        "Claude Code"
+      ],
+      "story": {
+        "opening": "发票金额全对，财务却把它退了回来。少了一个只有团队知道的参考编号。你安装了一项技能，下一张发票就通过了。起作用的是技能本身，还是智能体终于看到了那一行规则？",
+        "sections": [
+          {
+            "heading": "第三组改变了判断",
+            "paragraphs": [
+              "在 DevExpert 的实验中，Codex CLI 0.172.0 搭配 gpt-6.1-sol，在没有开票规则的三次尝试中分别满足了十项标准中的八项、八项和九项。三次都通过了实验室的常规检查，却没有一次完整完成任务。",
+              "加入技能后，三次都满足了全部十项标准。把相同的说明写进 AGENTS.md 后，三次也都满分。这是 DevExpert 在一项任务上的结果。只看前两组，就容易把单靠规则文本也能实现的改进归功于技能。"
+            ]
+          },
+          {
+            "heading": "用两句话做对照",
+            "paragraphs": [
+              "虚构案例。正式发票需要参考编号 P-42，报价单则必须省略。分别在两个独立会话中提出“准备正式发票”和“准备报价单”。使用虚构数据，只比较参考编号字段。",
+              "如果 B 和 C 的发票都正确，但 C 还把 P-42 写进了报价单，可以试用适用范围更窄的技能。若 C 的报价单也正确，而且全团队都需要这条规则，简短的项目说明或许就够了。若 A 两项都正确，先找一个更难的失败案例再考虑增加维护成本。"
+            ]
+          },
+          {
+            "heading": "重写技能之前",
+            "paragraphs": [
+              "如果 B 失败，在允许的情况下点名调用技能再试。若这次成功，先查选择机制。从 Codex CLI 0.176.0 起，初始列表默认只显示名称和位置，省略描述。加长描述未必影响首次选择。不要把这个结论直接套用到 Claude Code。",
+              "实验中有一组找到了另一组的信息，研究者因此废弃了部分结果。请隔离各组，每轮换一个虚构编号。若某组在没有收到编号的情况下说出了编号，先查原因再评分。"
+            ]
+          }
+        ],
+        "example": "模拟判断。A 在两份文件中都省略编号，B 只在发票中填写，C 两份都填写。暂时保留 B，再试一张贷项通知单。如果技能在不该介入时也触发，就重新检查适用范围。"
+      },
+      "weekly": {
+        "subject": "技能修好了发票，真的有必要安装吗？",
+        "opening": "在 DevExpert 的实验中，加入技能后 Codex 通过了全部十项开票标准。把同样的规则写进 AGENTS.md 也能通过。",
+        "try": "选一个经常要纠正的错误，再找一个套用这条规则反而会出错的任务。",
+        "prompt": "只读。把这些脱敏回答与标准对照，找出消失的错误，以及用错场景的规则。",
+        "check": "如果两种方案打平，先看相似任务的结果，再决定是否保留技能。"
+      }
+    }
+  }
+}
