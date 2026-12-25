@@ -6,11 +6,24 @@ Start with the mistake you keep correcting. Each guide includes a prompt and a w
 
 | English | Español | 简体中文 |
 |---|---|---|
+| [Why is AGENTS.md truncated?](eval/instruction-budget/) | [¿Por qué se corta AGENTS.md?](eval/instruction-budget/) | [为什么 AGENTS.md 被截断？](eval/instruction-budget/) |
 | [Codex ignores AGENTS.md](https://agentdrills.vercel.app/en/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [Codex ignora AGENTS.md](https://agentdrills.vercel.app/es/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [Codex 忽略 AGENTS.md](https://agentdrills.vercel.app/zh/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
 | [Why does Claude Code list my skill but never use it?](https://agentdrills.vercel.app/en/drills/claude-code-skill-not-triggering/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [¿Por qué Claude Code muestra mi skill pero no la activa?](https://agentdrills.vercel.app/es/drills/claude-code-skill-not-triggering/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [Claude Code 为什么列出技能却不调用？](https://agentdrills.vercel.app/zh/drills/claude-code-skill-not-triggering/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
 | [Does my skill actually help?](https://agentdrills.vercel.app/en/drills/does-my-skill-help/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [¿Mejora la skill el resultado?](https://agentdrills.vercel.app/es/drills/does-my-skill-help/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [技能真的改善了结果吗？](https://agentdrills.vercel.app/zh/drills/does-my-skill-help/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
 | [Is my agent using its skills?](https://agentdrills.vercel.app/en/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [¿Usa el agente sus skills?](https://agentdrills.vercel.app/es/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [智能体用到了哪些技能？](https://agentdrills.vercel.app/zh/drills/skill-audit/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
 | [The agent says “done” without proof](https://agentdrills.vercel.app/en/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [El agente dice «listo» sin pruebas](https://agentdrills.vercel.app/es/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) | [智能体声称已完成却没有证据](https://agentdrills.vercel.app/zh/drills/verification-map/?utm_source=github&utm_medium=readme&utm_campaign=setup) |
+
+## 32 KiB · Codex CLI
+
+[Evidence · Evidencia · 实验记录](eval/instruction-budget/results.json) · [Method · Método · 复现方法](eval/instruction-budget/)
+
+- **EN** · A 30 KiB root can leave only 2 KiB for the package. Check file selection first. If the rule fits, verify what the agent actually does.
+- **ES** · Una raíz de 30 KiB puede dejar solo 2 KiB para el paquete. Comprueba qué archivos se eligieron. Si la regla cabe, verifica qué hace realmente el agente.
+- **中文** · 根文件用了 30 KiB，子包可能只剩 2 KiB。先确认选中了哪些文件。规则能放下时，再核实智能体的实际行为。
+
+MCP · `instruction_budget` · `{"selection":"yes","prior":30720,"end":2560,"cap":32768}` → `over` (−512 B)
+
+[Codex setup](https://agentdrills.vercel.app/en/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=codex_budget) · [Configuración de Codex](https://agentdrills.vercel.app/es/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=codex_budget) · [Codex 配置](https://agentdrills.vercel.app/zh/drills/agent-instructions/?utm_source=github&utm_medium=readme&utm_campaign=codex_budget)
 
 ## AGENTS.md Doctor
 
@@ -53,7 +66,7 @@ jobs:
 
 [Library](https://agentdrills.vercel.app/en/) · [Agents](https://agentdrills.vercel.app/en/agents/) · [RSS](https://agentdrills.vercel.app/en/feed.xml) · [Labs](https://agentdrills.vercel.app/en/labs/)
 
-15-minute drills to improve a human or AI agent’s workflow. Select a task, share only the requested anonymized input, run the exercise in a safe environment and compare results. The four setup audits are read-only.
+15-minute drills to improve a human or AI agent’s workflow. Select a task, share only the requested anonymized input, run the exercise in a safe environment and compare results. The setup audits are read-only.
 
 Each content file has a stable English id, date, category, duration, original sources and three complete locales. Follow skill-audit.json. Check attribution and translation by hand before adding unverified material. Never publish private notes or credentials.
 
@@ -67,7 +80,7 @@ Vercel Web Analytics measures visits. Short-lived function logs record action ty
 
 [Biblioteca](https://agentdrills.vercel.app/es/) · [Agentes](https://agentdrills.vercel.app/es/agents/) · [RSS](https://agentdrills.vercel.app/es/feed.xml) · [Laboratorio](https://agentdrills.vercel.app/es/labs/)
 
-Ejercicios de 15 minutos para mejorar cómo trabajan las personas y los agentes. Elige una tarea, comparte solo el material anonimizado necesario, prueba en un entorno seguro y compara el resultado. Los cuatro diagnósticos son de solo lectura.
+Ejercicios de 15 minutos para mejorar cómo trabajan las personas y los agentes. Elige una tarea, comparte solo el material anonimizado necesario, prueba en un entorno seguro y compara el resultado. Los diagnósticos son de solo lectura.
 
 Cada fichero tiene un identificador estable en inglés, fecha, categoría, duración, fuentes y tres versiones completas. Sigue el ejemplo de skill-audit.json. Revisa atribución y traducción de las aportaciones dudosas. Nunca publiques notas privadas ni credenciales.
 
@@ -81,7 +94,7 @@ Vercel Web Analytics mide las visitas. Los registros temporales de las funciones
 
 [练习库](https://agentdrills.vercel.app/zh/) · [智能体接入](https://agentdrills.vercel.app/zh/agents/) · [RSS](https://agentdrills.vercel.app/zh/feed.xml) · [实验室](https://agentdrills.vercel.app/zh/labs/)
 
-用 15 分钟的练习改善人与智能体的协作。选择任务，仅提供必要的匿名材料，在安全环境中练习并比较结果。四项环境诊断均为只读。
+用 15 分钟的练习改善人与智能体的协作。选择任务，仅提供必要的匿名材料，在安全环境中练习并比较结果。环境诊断均为只读。
 
 每个内容文件包含固定英文标识、日期、分类、时长、原始来源和三种语言的完整版本。请参考 skill-audit.json。遇到存疑内容，人工核实来源和译文。不得公开私人笔记或凭据。
 
