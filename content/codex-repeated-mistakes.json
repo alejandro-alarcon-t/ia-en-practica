@@ -1,0 +1,160 @@
+{
+  "id": "codex-repeated-mistakes",
+  "date": "2026-12-28",
+  "category": "agents",
+  "minutes": 10,
+  "sources": [
+    {
+      "author": "OpenAI Developer Community",
+      "title": "Why does Codex repeat the same mistakes?",
+      "url": "https://community.openai.com/t/why-does-codex-repeat-the-same-mistakes/1383615"
+    },
+    {
+      "author": "Matt Pocock",
+      "title": "Watch me ship a 21,000-line feature with mattpocock/skills",
+      "url": "https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n"
+    },
+    {
+      "author": "Mig-Sornrakrit",
+      "title": "Coding agent skips the repo's own governing documents and working examples, reimplementing from memory and repeating the same failure",
+      "url": "https://github.com/anthropics/claude-code/issues/81849"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Why does Codex keep making the same mistake after I correct it?",
+      "summary": "Compare two corrections with the example for that exact task. Fix a stale example in a copy, or point to a correct one and ask Codex to quote it before proposing a change.",
+      "input": "Two anonymized review comments, the current requirement, one relevant sample and a third task kept aside. You can use the fictional case below.",
+      "idea": "Matt Pocock traced review comments back to missing standards and conflicting documentation. Our exercise adds a second possibility from Claude Code issue #81849 and a separate task to catch an overcorrection.",
+      "steps": [
+        "Write down the expected value and unit for each comment. Check that the sample covers the same field and version.",
+        "Keep the original proposal. On paper or in a scratch copy, change only the misleading line or supply the correct line explicitly. Compare the proposed values.",
+        "Reveal the third task. Reject the change if it also alters a value that should stay put."
+      ],
+      "prompt": "Read-only. Use only the two comments, requirement and sample I supply. Quote the relevant line. Give the expected and proposed values with units. Does the line conflict, agree or lack context? Say what would show it was consulted. Suggest one reversible change and predict the revised value. No tools or edits.",
+      "success": "Both saved amounts match the requirement, the receipt still shows euros and you can name the evidence that would change your diagnosis.",
+      "limit": "If the sample is for another version or nobody can confirm the unit, ask the owner. A matching mistake alone cannot show what Codex read.",
+      "tags": [
+        "Code review",
+        "Project examples"
+      ],
+      "story": {
+        "opening": "Simulated review. “Save 1250, not 12.50.” A second reviewer writes, “The refund of €3 needs to be stored as 300.” The current contract stores whole cents. The onboarding sample still says save(12.50) for €12.50. What would one more reminder leave behind?",
+        "sections": [
+          {
+            "heading": "Check what the next contributor will copy",
+            "paragraphs": [
+              "A Codex forum user reported repeating constraints many times. The post establishes the symptom. In a separate December 21 account, Pocock found that his written standards missed the concerns behind 12 comments and his docs taught the opposite.",
+              "Another reminder leaves two conflicting instructions. In a temporary copy, replace save(12.50) with save(1250). Ask for the refund value and an explanation of the unit."
+            ]
+          },
+          {
+            "heading": "What if the sample already says save(1250)?",
+            "paragraphs": [
+              "In July, the reporter of Claude Code #81849 described an agent skipping a working sibling implementation. Leave a correct sample intact. Ask for its exact line and the unit it implies before asking for the refund.",
+              "If the agent quotes the correct line and still proposes 3, check where conversion happens. A wrapper may accept euros and convert them internally. Check its contract before multiplying again. A quote now cannot prove earlier access."
+            ]
+          }
+        ],
+        "example": "Simulated output · Direct storage in cents confirmed. Old proposal for €3 → 3 cents. Revised proposal → 300 cents. Held-back task → display €3.00 on the receipt. A receipt for €300.00 disqualifies the fix."
+      },
+      "weekly": {
+        "subject": "Why does Codex keep making the same mistake after I correct it?",
+        "opening": "Two reviews ask for cents, but the sample still saves euros.",
+        "try": "Compare a scratch correction with the original. If the sample is right, ask for its exact line.",
+        "prompt": "Read-only. Quote the sample, name the storage unit and predict what to save for €3. Flag missing evidence.",
+        "check": "Expect 300 cents in storage and €3.00 on the receipt. Once the scope is clear, test a rule with https://agentdrills.vercel.app/en/drills/enforce-rules/"
+      }
+    },
+    "es": {
+      "title": "¿Por qué Codex repite el mismo error aunque ya se lo corregí?",
+      "summary": "Compara dos correcciones con el ejemplo de esa misma tarea. Si está obsoleto, corrígelo en una copia. Si es correcto, señala la línea y pide a Codex que la cite antes de proponer cambios.",
+      "input": "Dos comentarios de revisión anonimizados, el requisito vigente, un ejemplo pertinente y una tercera tarea en reserva. Puedes usar el caso ficticio de abajo.",
+      "idea": "Matt Pocock rastreó los comentarios de una revisión hasta encontrar lagunas en las normas y documentación contradictoria. Añadimos otra posibilidad descrita en la incidencia #81849 de Claude Code y una tarea aparte para detectar si la corrección va demasiado lejos.",
+      "steps": [
+        "Anota el valor y la unidad esperados en cada comentario. Confirma que el ejemplo corresponde al mismo campo y versión.",
+        "Conserva la propuesta inicial. En papel o en una copia temporal, cambia solo la línea engañosa o facilita la línea correcta de forma explícita. Compara los valores propuestos.",
+        "Revela la tercera tarea. Descarta el ajuste si cambia también un valor que debía mantenerse."
+      ],
+      "prompt": "Solo lectura. Usa únicamente los dos comentarios, el requisito y el ejemplo que te doy. Cita la línea pertinente. Indica los valores esperados y propuestos con sus unidades. ¿La línea contradice el requisito, coincide o falta contexto? Di qué demostraría que se consultó. Propón un cambio reversible y anticipa el valor resultante. Sin herramientas ni ediciones.",
+      "success": "Los dos importes guardados cumplen el requisito, el recibo sigue en euros y puedes indicar qué dato cambiaría tu diagnóstico.",
+      "limit": "Si el ejemplo corresponde a otra versión o nadie puede confirmar la unidad, consulta al responsable. La coincidencia del error por sí sola no revela qué leyó Codex.",
+      "tags": [
+        "Revisión de código",
+        "Ejemplos del proyecto"
+      ],
+      "story": {
+        "opening": "Revisión simulada. «Guarda 1250 en vez de 12,50». En otra revisión lees «El reembolso de 3 € se guarda como 300». El contrato vigente exige céntimos enteros. El ejemplo de bienvenida todavía dice save(12.50) para 12,50 €. ¿Qué quedaría sin resolver con otro recordatorio?",
+        "sections": [
+          {
+            "heading": "Comprueba qué copiará la siguiente persona",
+            "paragraphs": [
+              "Un usuario del foro de Codex contó que había repetido las mismas restricciones muchas veces. Eso documenta el síntoma. En otro proyecto, Pocock explicó el 21 de diciembre que sus normas omitían lo señalado en 12 comentarios y la documentación enseñaba lo contrario.",
+              "Otro recordatorio deja dos indicaciones incompatibles. En una copia temporal sustituye save(12.50) por save(1250). Pide que se calcule el reembolso y que se explique la unidad."
+            ]
+          },
+          {
+            "heading": "¿Y si el ejemplo ya dice save(1250)?",
+            "paragraphs": [
+              "En julio, quien abrió la incidencia #81849 de Claude Code relató que el agente pasó por alto una implementación vecina que funcionaba. Conserva el ejemplo correcto. Antes de pedir el reembolso, pide la línea exacta y la unidad que implica.",
+              "Si cita la línea correcta y sigue proponiendo 3, localiza la conversión. Una función intermedia podría aceptar euros y convertirlos internamente. Comprueba su contrato antes de multiplicar otra vez. Que cite la línea ahora no demuestra que la leyera antes."
+            ]
+          }
+        ],
+        "example": "Salida simulada · Se confirma el guardado directo en céntimos. Para 3 €, la propuesta pasa de 3 a 300 céntimos. Tarea reservada → mostrar 3,00 € en el recibo. Si muestra 300,00 €, descarta el ajuste."
+      },
+      "weekly": {
+        "subject": "¿Por qué Codex repite el mismo error aunque ya se lo corregí?",
+        "opening": "Dos revisiones piden céntimos, pero el ejemplo sigue guardando euros.",
+        "try": "Compara una copia corregida con el original. Si el ejemplo está bien, pide la línea exacta.",
+        "prompt": "Solo lectura. Cita el ejemplo, identifica la unidad de almacenamiento y calcula qué guardar para 3 €. Señala qué datos faltan.",
+        "check": "Comprueba que se guardan 300 céntimos y el recibo muestra 3,00 €. Cuando sepas dónde aplicar la regla, ponla a prueba con https://agentdrills.vercel.app/es/drills/enforce-rules/"
+      }
+    },
+    "zh": {
+      "title": "为什么我已经纠正过，Codex 还是反复犯同一个错误？",
+      "summary": "把两条纠错意见与同一任务的示例对照。示例过时就先在副本里改，示例正确就指出具体位置，让 Codex 先引用原文再提修改方案。",
+      "input": "两条已匿名化的评审意见、当前要求、一个相关示例和一道暂不公开的任务。也可以用下面的虚构案例。",
+      "idea": "Matt Pocock 从评审意见追查到规范遗漏和文档冲突。我们结合 Claude Code 的第 81849 号问题，补充另一种解释，并用一道独立任务检查是否矫枉过正。",
+      "steps": [
+        "写下每条意见要求的数值和单位。确认示例对应同一字段和版本。",
+        "保留原方案。在纸上或临时副本中只改误导性的那一行，或明确提供正确的原文。比较前后方案的数值。",
+        "最后给出预留任务。如果本该保留的值也变了，就放弃这次调整。"
+      ],
+      "prompt": "只读。仅使用我提供的两条评审意见、要求和示例。引用相关原文，列出预期值、建议值及其单位。示例与要求一致、冲突，还是信息不足？说明什么证据能证明查阅过示例。提出一项可撤销的调整并预测结果。不要调用工具或编辑文件。",
+      "success": "两笔入库金额均符合要求，收据仍以欧元显示，而且你能指出什么证据会改变判断。",
+      "limit": "如果示例属于其他版本，或无法确认单位，请先询问负责人。仅凭错误相同无法判断 Codex 读过什么。",
+      "tags": [
+        "代码评审",
+        "项目示例"
+      ],
+      "story": {
+        "opening": "模拟评审。第一条意见写着“请存 1250，别存 12.50”。另一条说“退款 3 欧元应存 300”。当前接口要求用整数欧分存储，但入门示例仍用 save(12.50) 保存 12.50 欧元。再提醒一次会留下什么问题？",
+        "sections": [
+          {
+            "heading": "看看下一位开发者会照抄什么",
+            "paragraphs": [
+              "一位 Codex 论坛用户表示自己反复强调过相同的限制。这能说明症状。另一个项目中，Pocock 在 12 月 21 日的文章中指出，书面规范遗漏了 12 条评审意见涉及的要求，而文档教的做法恰好相反。",
+              "再加一句提醒，冲突依然存在。先在临时副本中把 save(12.50) 改成 save(1250)，再请智能体计算退款应存的数值并解释单位。"
+            ]
+          },
+          {
+            "heading": "如果示例本来就写着 save(1250) 呢？",
+            "paragraphs": [
+              "7 月，Claude Code 第 81849 号问题的报告者称，智能体跳过了旁边已有的可用实现。保留正确的示例，让智能体先引用原文并说明单位，再计算退款。",
+              "如果引用正确却仍建议存 3，就检查在哪里换算。中间函数可能接收欧元并在内部换算。再次乘以 100 前先核对接口约定。现在能引用原文，无法证明之前也读过。"
+            ]
+          }
+        ],
+        "example": "模拟输出 · 已确认直接按欧分入库。退款 3 欧元，原方案存 3 欧分，调整后存 300 欧分。预留任务要求收据显示 3.00 欧元。若显示 300.00 欧元，就放弃调整。"
+      },
+      "weekly": {
+        "subject": "为什么我已经纠正过，Codex 还是反复犯同一个错误？",
+        "opening": "两次评审都要求存欧分，示例却还在存欧元。",
+        "try": "对照原文与修正后的副本。如果示例正确，请智能体引用对应的那一行。",
+        "prompt": "只读。引用示例，指出存储单位，计算退款 3 欧元应存什么值。说明还缺哪些证据。",
+        "check": "入库应为 300 欧分，收据应显示 3.00 欧元。明确适用范围后，按这份指南检验规则。 https://agentdrills.vercel.app/zh/drills/enforce-rules/"
+      }
+    }
+  }
+}
