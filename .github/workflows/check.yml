@@ -1,5 +1,5 @@
 name: Validate drills
-on: [push, pull_request]
+on: [push, pull_request, merge_group]
 permissions:
   contents: read
 jobs:
@@ -12,18 +12,19 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: npm run check
-      - run: python3 -m unittest discover -s test -p "*_test.py"
+      - name: Verify the tested revision and run the Cloud checks
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sh .codex/setup.sh
       - name: Check repository instructions
         uses: ./
         with:
           strict: 'true'
-      - name: Evaluate Doctor against synthetic cases
-        run: node eval/run.js
       - uses: actions/upload-artifact@v4
         with:
           name: doctor-evaluation
           path: reports/doctor-*.json
+          if-no-files-found: error
           retention-days: 30
   langfuse:
     needs: check

@@ -1,9 +1,12 @@
+import {verifyReport} from './guard.js'
 import {evaluate} from './doctor.js'
-import {writeFileSync,mkdirSync,appendFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,appendFileSync} from 'node:fs'
 import {publish} from './langfuse.js'
 const start=Date.now()
 for(const extra of [false,true]){
 const report=evaluate(undefined,extra)
+const reference=JSON.parse(readFileSync(new URL(extra?'./transfer-reference.json':'./reference.json',import.meta.url),'utf8'))
+verifyReport(report,reference)
 mkdirSync('reports',{recursive:true})
 writeFileSync('reports/'+report.dataset+'.json',JSON.stringify(report,null,2)+'\n')
 const table=['## AGENTS.md Doctor · '+report.dataset,'Group | n | Precision | Recall | F1 | FP | FN','---|---:|---:|---:|---:|---:|---:',

@@ -1,3 +1,4 @@
+import {verifyReport} from '../eval/guard.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {evaluate} from '../eval/doctor.js'
@@ -30,4 +31,20 @@ test('Additional phrases · compare against recorded 1.1 outcomes separately',()
  const reference=JSON.parse(readFileSync('eval/transfer-reference.json','utf8'))
  assert.equal(report.overall.n,42)
  assert.deepEqual(report.failures.filter(id=>!reference.failures.includes(id)),[])
+})
+
+test('Doctor guard rejects an empty run, missing groups and regressions hidden by a tie',()=>{
+ for(const extra of [false,true]){
+  const reference=JSON.parse(readFileSync(extra?'eval/transfer-reference.json':'eval/reference.json','utf8'))
+  const current=evaluate(undefined,extra)
+  verifyReport(current,reference)
+  assert.throws(()=>verifyReport({...current,overall:{n:0}},reference),/sample count/)
+  assert.throws(()=>verifyReport({...current,byLanguage:{}},reference),/byLanguage/)
+  assert.throws(()=>verifyReport({...current,byRule:{}},reference),/byRule/)
+  assert.throws(()=>verifyReport({...current,failures:[]},reference),/failure list/)
+  assert.throws(()=>verifyReport({...current,failures:current.failures.map(()=>current.failures[0])},reference),/failure list/)
+  assert.throws(()=>verifyReport({...current,overall:{...current.overall,tp:0}},reference),/sample count/)
+  assert.throws(()=>verifyReport({...current,overall:{...current.overall,tp:0,tn:current.overall.tn+current.overall.tp}},reference),/Inconsistent counts/)
+  assert.throws(()=>verifyReport({...current,failures:['new-es',...current.failures.slice(1)]},reference),/new-es/)
+ }
 })
