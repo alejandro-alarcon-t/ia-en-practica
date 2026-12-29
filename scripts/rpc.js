@@ -1,5 +1,5 @@
 import { catalog, search, languages } from "./catalog.js";
-import {diagnose,ids,choices} from '../public/checkup.js'
+import {instructionBudget,diagnose,ids,choices} from '../public/checkup.js'
 import {suite,keys,verdicts,challenge,compare} from '../public/benchmark.js'
 const answers={type:'object',additionalProperties:false,required:keys,properties:Object.fromEntries(keys.map(id=>[id,{type:'string',enum:verdicts}]))}
 const permalink=(id,lang)=>(process.env.SITE_URL||'https://agentdrills.vercel.app')+'/'+lang+'/drills/'+id+'/'
@@ -47,6 +47,17 @@ const tools = [
     inputSchema:{type:'object',additionalProperties:false,properties:{
       language:{type:'string',enum:languages,default:'en'},suite:{type:'string',enum:[suite]},A:answers,B:answers
     },oneOf:[{not:{anyOf:[{required:['A']},{required:['B']},{required:['suite']}]}},{required:['A','B','suite']}]}
+  },
+  {
+    name:'instruction_budget',
+    description:'Codex CLI AGENTS.md · Estimate whether a rule fits. Use only anonymous counts. Solo metadatos. 仅用匿名数值。',
+    inputSchema:{type:'object',additionalProperties:false,required:['selection','prior','end','cap'],properties:{
+      language:{type:'string',enum:languages,default:'en'},
+      selection:{type:'string',enum:['yes','unknown','outside','shadowed'],description:'Selected at startup, unknown, outside startup path, or superseded by another file'},
+      prior:{type:['integer','null'],minimum:0,description:'Total raw bytes of earlier selected project files, excluding global instructions'},
+      end:{type:['integer','null'],minimum:1,description:'1-based inclusive byte position of the final byte of the rule within the selected file'},
+      cap:{type:['integer','null'],minimum:0,description:'Effective project_doc_max_bytes. Use null if unknown.'}
+    }}
   },
 ].map((t) => ({
   ...t,
@@ -112,6 +123,11 @@ export function rpc(req) {
         else if(a.suite===suite){
           try{data=compare(lang,a.A,a.B)}catch{return fail(-32602,'Invalid verdicts')}
         }else return fail(-32602,'Invalid suite')
+      }
+      else if(name==='instruction_budget'){
+        if(Object.keys(a).some(k=>!['selection','prior','end','cap','language'].includes(k)))return fail(-32602,'Unexpected field')
+        try{data={...instructionBudget(a,lang),href:permalink('agents-md-byte-limit',lang)}}
+        catch{return fail(-32602,'Invalid byte counts or selection')}
       }
       else if(name==='agent_checkup'){
         if(Object.keys(a).some(k=>!['counts','followup','language'].includes(k)))return fail(-32602,'Unexpected field')

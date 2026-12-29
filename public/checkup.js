@@ -91,3 +91,57 @@ export function diagnose(language,counts,followup){
  }
  return result
 }
+
+// Input is supplied metadata only. "fits" concerns the byte boundary, never adherence.
+export const budgetCopy = {
+ en: {
+  title:'Will the whole rule fit?', hint:'Try the example or use your own byte counts. Nothing typed here leaves this tab.',
+  selection:'Was this file selected along the startup path?', yes:'Yes', unknown:'Unknown', outside:'Outside the path', shadowed:'Another file wins',
+  prior:'Bytes in earlier selected files', end:'Last byte of the rule in its file (count from 1)', cap:'Project limit in bytes',
+  reset:'Restore example', invalid:'Enter whole byte counts or leave unknown values blank.',
+  missing:'Check the startup path, file selection, effective limit and byte counts first.',
+  off_path:'Start a fresh session in the intended package. Its file is outside the current path.',
+  shadowed_file:'Check which file takes precedence in this directory before changing sizes.',
+  fits:'The rule fits. Check whether it was loaded, then test whether the agent followed it.',
+  over:'The full rule would not fit. Try shortening earlier redundant text in a copy.',
+  margin:'Spare bytes', deficit:'Bytes over the limit', link:'Check whether Codex cuts off a nested rule'
+ },
+ es: {
+  title:'¿Cabe la regla completa?', hint:'Prueba el ejemplo o introduce tus medidas. Los valores se quedan en esta pestaña.',
+  selection:'¿Se eligió este archivo en la ruta de inicio?', yes:'Sí', unknown:'No lo sé', outside:'Fuera de la ruta', shadowed:'Otro archivo tiene prioridad',
+  prior:'Bytes de los archivos seleccionados antes', end:'Último byte de la regla en su archivo (desde 1)', cap:'Límite del proyecto en bytes',
+  reset:'Restaurar ejemplo', invalid:'Usa números enteros o deja en blanco los datos desconocidos.',
+  missing:'Comprueba la ruta inicial, los archivos elegidos, el límite efectivo y los tamaños.',
+  off_path:'Abre una sesión nueva en el paquete correcto. El archivo queda fuera de la ruta actual.',
+  shadowed_file:'Comprueba qué archivo tiene prioridad en esa carpeta antes de recortar.',
+  fits:'La regla cabe. Comprueba si se cargó y después si el agente la siguió.',
+  over:'La regla no cabría completa. Prueba a acortar texto anterior redundante en una copia.',
+  margin:'Bytes libres', deficit:'Bytes de exceso', link:'Comprueba si Codex recorta una regla de un subdirectorio'
+ },
+ zh: {
+  title:'能放下整条规则吗？', hint:'可试用示例或输入自己的字节数。输入的数值仅在当前标签页处理。',
+  selection:'启动路径上是否选中了该文件？', yes:'是', unknown:'不确定', outside:'不在路径上', shadowed:'其他文件优先',
+  prior:'此前选中文件的总字节数', end:'规则末字节在本文件中的位置（从 1 起）', cap:'项目字节上限',
+  reset:'恢复示例', invalid:'请输入整数字节数，未知项请留空。',
+  missing:'请先核实启动目录、选中的文件、实际字节上限和字节数。',
+  off_path:'此文件不在当前路径上。请在目标包目录中开启新会话。',
+  shadowed_file:'先确认此目录下哪个文件优先，再决定是否精简。',
+  fits:'规则放得下。先确认是否加载，再验证智能体是否遵守。',
+  over:'规则无法完整载入。可在副本中精简前面的重复内容。',
+  margin:'剩余字节数', deficit:'超出的字节数', link:'检查 Codex 是否截断了子目录的规则'
+ }
+}
+export function instructionBudget({selection,prior,end,cap}, language='en'){
+ const copy=budgetCopy[language]
+ if(!['yes','unknown','outside','shadowed'].includes(selection))throw Error('selection')
+ for(const [i,n] of [prior,end,cap].entries()){
+  if(n!==null && (!Number.isSafeInteger(n)||n<(i===1?1:0)))throw Error('bytes')
+ }
+ const result=status=>({status,advice:copy[status]})
+ if(selection==='outside')return result('off_path')
+ if(selection==='shadowed')return result('shadowed_file')
+ if(selection==='unknown'||[prior,end,cap].includes(null))return result('missing')
+ if(!Number.isSafeInteger(prior+end))throw Error('total')
+ const margin=cap-prior-end
+ return {...result(margin<0?'over':'fits'),margin,required:prior+end,cap}
+}

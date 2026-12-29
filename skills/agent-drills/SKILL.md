@@ -36,6 +36,12 @@ Para auditar el entorno o elegir un ejercicio, responde en el idioma del usuario
 - [Count lookups to the first relevant file](https://agentdrills.vercel.app/en/v1/context-map.md) · [Cuenta búsquedas hasta el primer archivo útil](https://agentdrills.vercel.app/es/v1/context-map.md) · [统计找到首个相关文件的查询次数](https://agentdrills.vercel.app/zh/v1/context-map.md)
 - [Match requirements to tests](https://agentdrills.vercel.app/en/v1/verification-map.md) · [Asocia requisitos con pruebas](https://agentdrills.vercel.app/es/v1/verification-map.md) · [将验收标准与测试对应](https://agentdrills.vercel.app/zh/v1/verification-map.md)
 
+## Codex CLI · AGENTS.md · 32 KiB
+
+- [English](https://agentdrills.vercel.app/en/v1/agents-md-byte-limit.md) · If a nested or late rule is missing, check startup scope and file precedence first. Compare the sum of earlier selected project file sizes and the final byte position of the rule (1-based, UTF-8) with the effective limit. If evidence is missing, ask for counts only. If it fits, check actual visibility and behavior separately.
+- [Español](https://agentdrills.vercel.app/es/v1/agents-md-byte-limit.md) · Si falta una regla local o final, comprueba la ruta inicial y la prioridad de archivos. Suma el tamaño de los archivos de proyecto seleccionados antes y la posición del último byte de la regla (desde 1, UTF-8). Compara con el límite efectivo. Si faltan datos pide solo cifras. Si cabe, distingue visibilidad de cumplimiento.
+- [中文](https://agentdrills.vercel.app/zh/v1/agents-md-byte-limit.md) · 子目录或末尾规则缺失时，先查启动路径和文件优先级。将此前选中的项目文件字节数加上规则末字节的位置（UTF-8，从 1 起），与实际上限比较。信息不足时只询问数值。能放下时，再分别核实是否可见、是否遵守。
+
 ## Agent Checkup
 
 - [English](https://agentdrills.vercel.app/en/checkup/) · For three comparable tasks, count missing proof, stale builds, obsolete instructions, repeated searches and missed skills in that order. Treat unknowns separately. Pick the most frequent observed issue, breaking ties in list order. With no incidents, collect missing evidence or keep the current setup if complete.

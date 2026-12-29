@@ -563,3 +563,14 @@ progress{height:9px;width:62%;accent-color:#d9401a}
 #outcome-poll{border-top:1px solid #c8c9bc;margin-top:30px;padding-top:24px}
 #outcome-poll p{font-size:15px;margin:12px 0;max-width:760px;color:#51544a}
 #outcome-poll button{min-width:88px}
+.budget{border:1px solid #bbbcb0;border-radius:16px;padding:clamp(16px,4vw,32px);margin:30px 0;background:#f2f1e8}
+.budget h2{margin:8px 0;letter-spacing:-.03em}
+.budget p,.budget label,.budget button{font-size:16px;line-height:1.45}
+.budget label{justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #d5d4cb}
+.budget select,.budget input{font:inherit;background:#fffefa;color:#20221f;padding:8px 12px;border:1px solid #76796e;border-radius:6px;max-width:100%}
+.budget input{width:9em;text-align:right;font-variant-numeric:tabular-nums}
+.budget output{display:block;white-space:pre-line;background:#fffefa;border-left:4px solid #828579;margin:14px 0;padding:14px 18px;font-size:17px}
+.budget output[data-status=over],.budget output[data-status=invalid]{border-color:#c63a14}
+.budget output[data-status=fits]{border-color:#276043}
+.budget button{padding:8px 16px;border:1px solid #878a80}
+@media(max-width:600px){.budget label{align-items:flex-start;flex-direction:column;gap:5px}.budget input,.budget select{width:100%;text-align:left}}
