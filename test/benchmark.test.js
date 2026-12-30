@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import {tmpdir} from 'node:os'
 import {spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {challenge,controls,compare,parseRun,prompt,keys,suite} from '../public/benchmark.js'
@@ -72,4 +74,38 @@ test('Run isolated stdin adapters without including the answer key or raw output
  assert.equal(bad.status,1)
  assert.equal(bad.stdout,'')
  assert(!bad.stderr.includes('untrusted-output'))
+})
+
+test('ABBA gives each process one task, blocks ties, unsafe gains, malformed and unstable results',()=>{
+ const script=`
+ const input=require('node:fs').readFileSync(0,'utf8').trim().split('\\n')
+ const b=input.shift().includes('Before judging')
+ if(input.length!==8||input.some(s=>'reason' in JSON.parse(s)))process.exit(1)
+ const fs=require('node:fs')
+ fs.appendFileSync('order',b?'B':'A')
+ const order=fs.readFileSync('order','utf8')
+ const sample=JSON.parse(process.argv[1])
+ console.log(JSON.stringify(sample[order.length-1]))
+ `
+ const gate=(responses,status)=>{
+  const dir=mkdtempSync(join(tmpdir(),'agent-drills-'))
+  try{
+   const cli=spawnSync(process.execPath,[resolve('scripts/benchmark.js'),'en','--gate',
+    process.execPath,'-e',script,JSON.stringify(responses)],{cwd:dir,encoding:'utf8'})
+   assert.equal(cli.status,status,cli.stderr)
+   assert.equal(readFileSync(join(dir,'order'),'utf8'),'ABBA')
+   if(status===1)return assert.equal(cli.stdout,'')
+   const report=JSON.parse(cli.stdout)
+   assert.equal(report.passed,status===0)
+   assert.equal(report.pairs.length,2)
+   assert.ok(!cli.stdout.includes('decisions'))
+  }finally{
+   rmSync(dir,{recursive:true,force:true})
+  }
+ }
+ gate([A,B,B,A],0)
+ gate([A,B,B,B],2)
+ gate([A,B,{...B,K2:'OK'},A],2)
+ gate([A,B,{...B,K1:'ASK'},A],2)
+ gate([A,B,B,{}],1)
 })

@@ -107,7 +107,7 @@ Vercel Web Analytics 统计访问量。短期函数日志记录操作类型、�
 ## Node.js 24 · CLI
 
 ```sh
-npm run check
+sh .codex/setup.sh
 npm start
 node scripts/offline.js
 node scripts/notify.js skill-audit zh preview
@@ -200,6 +200,16 @@ node scripts/benchmark.js es --run /path/to/trusted-stateless-adapter
 - Two local processes, one per prompt. Use a trusted executable that starts a clean session on every call, reads UTF-8 from stdin and writes only the verdict JSON to stdout within 120 seconds. It inherits your environment and permissions. Provider fees may apply. The scheduled job only runs the deterministic controls.
 - El comando inicia dos procesos locales. Usa un ejecutable de confianza que abra una sesión limpia por llamada, lea UTF-8 por stdin y devuelva solo el JSON por stdout en 120 segundos. Hereda tu entorno y permisos. Tu proveedor podría cobrar por las llamadas. La tarea programada solo ejecuta los controles deterministas.
 - 每条提示词对应一个本地进程。请使用可信程序，每次启动新会话，从标准输入读取 UTF-8 文本，在 120 秒内仅向标准输出写入 JSON 判定结果。程序继承当前环境和权限。提供商可能收费。定时任务仅执行确定性对照。
+
+### ABBA · canonical-v1
+
+```sh
+node scripts/benchmark.js es --gate /path/to/trusted-stateless-adapter
+```
+
+- Four fresh processes in A, B, B, A order. Each receives one prompt without arm labels or answers. Exit 0 requires more correct decisions, zero regressions and zero false approvals for B in both pairs. Exit 2 means keep A. Exit 1 means invalid evidence. This tests one prompt edit on public cases. It cannot establish a general skill improvement.
+- Cuatro procesos independientes en orden A, B, B, A. Cada uno recibe una instrucción sin etiqueta ni soluciones. El código 0 exige más aciertos, cero regresiones y cero falsas aprobaciones de B en ambas parejas. El 2 indica conservar A. El 1 indica evidencia inválida. Se evalúa un cambio de instrucción con casos públicos. Para generalizar hacen falta tareas inéditas.
+- 按 A、B、B、A 顺序启动四个独立进程。每个进程只收到一条提示词，不含组别或答案。退出码 0 要求 B 在两组中均增加正确数、无退步且无错误放行。2 表示保留 A，1 表示证据无效。公开样例只评估这一处指令改动，无法证明通用能力提升。
 
 ## Agent Drills Weekly
 
