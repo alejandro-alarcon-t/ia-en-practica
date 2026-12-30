@@ -28,15 +28,15 @@ El voto opcional acumula totales por día, versión, idioma de interfaz y respue
 ## CI · Langfuse
 
 ```sh
-node eval/run.js
-node --test test/eval.test.js
+sh .codex/preflight.sh
+node --test test/eval.test.js test/preflight.test.js
 ```
 
 [GitHub Actions](../.github/workflows/check.yml) · [OTLP](https://langfuse.com/integrations/native/opentelemetry) · [Scores](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk)
 
-- EN · CI checks for regressions and retains reports for 30 days. Optional Langfuse export on main pushes only sends synthetic summary metrics, dataset name and commit. Use a dedicated project. Set the regional URL as a repository variable and store both keys as Actions secrets.
-- ES · Cada validación detecta regresiones y conserva los informes 30 días. La exportación opcional a Langfuse al publicar en main solo incluye métricas sintéticas agregadas, nombre del conjunto y revisión. Usa un proyecto dedicado. Guarda la URL regional como variable del repositorio y las claves como secretos de Actions.
-- 中文 · CI 检查回归并保留报告 30 天。可选的 Langfuse 导出仅在推送至 main 时发送合成测试汇总指标、数据集名称和提交版本。请使用独立项目，将区域地址保存为仓库变量，两把密钥保存为 Actions 机密。
+- EN · Preflight requires both reports from the current run to pass their reference checks before replacing the files in `reports/`. CI retains reports for 30 days. Optional Langfuse export on main pushes only sends synthetic summary metrics, dataset name and commit. Use a dedicated project. Set the regional URL as a repository variable and store both keys as Actions secrets.
+- ES · El control inicial comprueba ambos informes de la ejecución actual contra sus referencias antes de sustituir los archivos de `reports/`. La CI conserva los informes 30 días. La exportación opcional a Langfuse al publicar en main solo incluye métricas sintéticas agregadas, nombre del conjunto y revisión. Usa un proyecto dedicado. Guarda la URL regional como variable del repositorio y las claves como secretos de Actions.
+- 中文 · 预检将本次运行生成的两份报告分别与基准进行核对，全部通过后才会替换 `reports/` 中的文件。CI 保留报告 30 天。可选的 Langfuse 导出仅在推送至 main 时发送合成测试汇总指标、数据集名称和提交版本。请使用独立项目，将区域地址保存为仓库变量，两把密钥保存为 Actions 机密。
 
 | Type | Name |
 |---|---|
