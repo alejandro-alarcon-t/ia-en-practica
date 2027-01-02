@@ -13,10 +13,26 @@ function filter() {
     );
   const n = rows.filter((r) => !r.hidden).length;
   one("#count").textContent = String(n).padStart(2, "0");
-  one("#empty").hidden = !!n;
+  const empty = one("#empty");
+  empty.hidden = n > 0;
+  for (const group of all(".problem[open]")) group.open = false;
 }
 if (q) {
   q.oninput = filter;
+  const edit = one("#edit-search");
+  if (edit) {
+    edit.onclick = () => {
+      q.focus();
+      q.select();
+    };
+    for (const button of all("[data-back]")) {
+      button.onclick = () => {
+        const group = button.closest("details");
+        group.open = false;
+        group.querySelector("summary").focus();
+      };
+    }
+  }
   for (const b of all("[data-filter]"))
     b.onclick = () => {
       topic = b.dataset.filter;

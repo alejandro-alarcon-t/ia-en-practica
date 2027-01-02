@@ -51,3 +51,18 @@ for(const lang of ['en','es','zh']){
     assert.equal(l.empty.hidden,true)
   })
 }
+
+for (const lang of ['en', 'es', 'zh']) {
+  test('Problem families cover each catalog practice once · ' + lang, () => {
+    const home = readFileSync('dist/' + lang + '/index.html', 'utf8')
+    const catalog = JSON.parse(readFileSync('dist/' + lang + '/v1/index.json', 'utf8'))
+    const groups = [...home.matchAll(/<details name="problem" class="problem">([\s\S]*?)<\/details>/g)]
+    const paths = groups.flatMap(([, group]) => {
+      assert.match(group, /<summary>[^<]+<\/summary>/)
+      const links = [...group.matchAll(/<a href="([^"]+)"/g)]
+      assert(links.length > 0)
+      return links.map(([, path]) => path)
+    })
+    assert.deepEqual(paths.sort(), catalog.items.map(item => '/' + lang + '/drills/' + item.id + '/').sort())
+  })
+}
