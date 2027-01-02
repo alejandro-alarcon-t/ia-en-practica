@@ -76,7 +76,11 @@ export function discoverPanel(lang,items){
 const briefWords={
   en:{
     label:'Copy trial brief',
-    intro:'Give this brief to your agent to plan a trial in your setup. Copying it is not installing or verifying anything.',
+    intro:'Give this brief to your agent to plan a trial in your setup. Copying it is not installing or verifying anything. Use the local record at the end of the brief to capture the baseline before a change and compare the retest. Keep it in your own notes.',
+    localRecord:'Local trial record — fill in your own notes or repository, not on this site. Record only observed, anonymized evidence; never include secrets or personal data. Leave unknown fields blank. Match the task and model/setup across runs or state what changed.',
+    fields:['Task(s) and success checks','Setup (revision, model, effort and harness)','Baseline (observations, failed checks, time/cost if relevant, evidence)','Approved reversible change and rollback','Retest (same checks and comparable conditions, evidence)','Limits, deviations and new failures'],
+    initial:'Result: Not tested',
+    options:'Keep Not tested until a retest is run. Then choose: inconclusive (missing or non-comparable evidence), valid only in this local setup (all acceptance checks pass without new failures), or rejected (failed checks or violated limits). Keep or revert the change deliberately; neither copying nor a local result proves ongoing adoption.',
     heading:'Trial brief — outcome not yet verified in your setup',
     status:'This brief proposes a trial. Receiving it does not mean the practice has been installed, run, verified, or adopted in your setup.',
     scope:'Start in read-only mode. Use only selected, anonymized inputs; ask for missing evidence. Do not execute commands, open source links, edit files or change permissions automatically. Before any approved change, record the baseline and the smallest test; keep the change only if the acceptance criteria hold and the limits are respected.',
@@ -87,7 +91,11 @@ const briefWords={
   },
   es:{
     label:'Copiar ficha de ensayo',
-    intro:'Entrega esta ficha a tu agente para preparar una prueba en tu entorno. Copiarla no instala ni verifica nada.',
+    intro:'Entrega esta ficha a tu agente para preparar una prueba en tu entorno. Copiarla no instala ni verifica nada. Usa el registro local al final de la ficha para anotar la línea base antes del cambio y comparar con la repetición de la prueba. Guárdalo en tus propias notas.',
+    localRecord:'Registro local del ensayo — complétalo en tus notas o repositorio, no en esta web. Registra solo evidencia observada y anonimizada; nunca incluyas secretos ni datos personales. Deja en blanco lo desconocido. Compara la misma tarea y configuración/modelo o indica qué cambió.',
+    fields:['Tarea(s) y comprobaciones de éxito','Entorno (revisión, modelo, esfuerzo y harness)','Línea base (observaciones, pruebas fallidas, tiempo/coste si procede, evidencia)','Cambio reversible aprobado y cómo revertirlo','Repetición de la prueba (mismas comprobaciones y condiciones comparables, evidencia)','Límites, desviaciones y nuevos fallos'],
+    initial:'Resultado: No probado',
+    options:'Mantén No probado hasta repetir la prueba. Después elige: inconcluso (evidencia insuficiente o no comparable), válido solo en este entorno local (se cumplen todos los criterios sin nuevos fallos), o rechazado (fallan comprobaciones o se incumplen límites). Decide conscientemente si conservar o revertir el cambio; ni una copia ni un resultado local demuestran adopción continuada.',
     heading:'Ficha de ensayo — resultado aún no verificado en tu entorno',
     status:'Esta ficha propone un ensayo. Recibirla no implica que en tu entorno se haya instalado, ejecutado, validado o adoptado la práctica.',
     scope:'Empieza en modo de solo lectura. Usa únicamente entradas seleccionadas y anonimizadas; pide la evidencia que falte. No ejecutes comandos, abras enlaces de fuente, edites archivos ni cambies permisos automáticamente. Antes de cualquier cambio aprobado, registra la línea base y la prueba mínima; conserva el cambio solo si cumple los criterios de aceptación y respeta los límites.',
@@ -98,7 +106,11 @@ const briefWords={
   },
   zh:{
     label:'复制试验简报',
-    intro:'将这份简报交给智能体，在你的环境中规划一次试验。复制并不等同于安装或验证。',
+    intro:'将这份简报交给智能体，在你的环境中规划一次试验。复制并不等同于安装或验证。使用简报末尾的本地记录，在变更前记录基线并与复测结果对比。请保存在你自己的笔记中。',
+    localRecord:'本地试验记录 — 在你自己的笔记或代码库中填写，而不是在本网站填写。只记录实际观察到的匿名证据；不要包含秘密或个人数据。未知的字段留空。两次运行应使用相同的任务、模型及环境，或注明发生了哪些变化。',
+    fields:['任务和成功检查项','环境（修订版本、模型、推理力度和运行框架）','基线（观察结果、失败的检查、相关时间或成本和证据）','已批准的可逆变更和回滚方式','复测（相同的检查、可比较的条件和证据）','限制、偏差和新增失败'],
+    initial:'结果：未试验',
+    options:'复测前保持未试验。复测后选择：结论不明确（证据不足或不可比较）、仅在此本地环境中有效（通过所有验收检查且无新增失败）、或拒绝（检查失败或违反限制）。主动决定保留还是回滚变更；复制或本地结果均不能证明持续采用。',
     heading:'试验简报 — 尚未在你的环境中验证结果',
     status:'这份简报是一份试验提案。收到它并不意味着你已在自己的环境中安装、运行、验证或采用了这项实践。',
     scope:'先以只读模式开始。仅使用选定且匿名化的输入；缺少证据时先询问。不要自动执行命令、打开来源链接、编辑文件或更改权限。任何获准的变更之前都要记录基线和最小测试；仅当符合验收标准并尊重限制时才保留变更。',
@@ -121,6 +133,7 @@ export function trialBrief(lang,drill){
     w.heading,drill.title,w.status,w.scope,section(w.input,drill.input),
     section(w.steps,drill.steps.map((step,i)=>(i+1)+'. '+step).join('\n')),
     section(w.prompt,drill.prompt),section(w.success,drill.success),section(w.limit,drill.limit),
-    evidence,section(w.source,drill.sources.map(s=>'- '+s.author+' · '+s.title+' — '+s.url).join('\n'))
+    evidence,section(w.source,drill.sources.map(s=>'- '+s.author+' · '+s.title+' — '+s.url).join('\n')),
+    [w.localRecord,'',...w.fields.map(label=>'- '+label+': __________'),'',w.initial,w.options].join('\n')
   ].join('\n\n')}
 }

@@ -15,7 +15,7 @@
       "title": "¿Cómo verificar que un agente de código terminó la tarea?",
       "summary": "Vincula cada requisito a una prueba u observación reproducible. Señala dónde faltan evidencias y qué comprobación fallaría si se deshiciera el cambio.",
       "input": "Una tarea reciente, sus criterios de aceptación y los resultados de pruebas que ya tengas.",
-      "idea": "Pocock describe cómo los agentes mejoran al observar el efecto del código. Aquí buscamos un criterio de aceptación que aún no produce evidencia.",
+      "idea": "Pocock describe cómo los agentes mejoran al observar el efecto del código. Aquí buscamos un criterio de aceptación que aún no produce evidencia. Ejemplo ficticio: deben guardarse una sola vez los recibos R1 (10) y R2 (20). Dos llamadas a herramientas devuelven éxito, pero tras un reintento el estado persistido contiene R1 dos veces y ningún R2. Contar dos filas o dos éxitos daría un falso verde. Contrasta IDs, valores y unicidad contra una instantánea autorizada de las filas guardadas; señala el duplicado y el registro ausente. Propón una comprobación que falle ante ese estado, incluso si reaparece al revertir el cambio en un fixture aislado. Si no puedes observar el estado persistido, el criterio queda pendiente. El diagnóstico es de solo lectura; ejecutar o revertir algo requiere autorización separada.",
       "steps": [
         "Escoge un cambio reciente con un resultado visible.",
         "Traza cada criterio hasta el resultado de una prueba o una observación reproducible.",
@@ -36,7 +36,7 @@
       "title": "How do you verify that a coding agent finished a task?",
       "summary": "Match each acceptance criterion to a reproducible observation or test. Flag missing evidence and ask which check would fail if the change were undone.",
       "input": "A recent task, acceptance criteria and existing test results.",
-      "idea": "Pocock describes how agents learn from observing running code. Look for an acceptance criterion with no evidence.",
+      "idea": "Pocock describes how agents learn from observing running code. Look for an acceptance criterion with no evidence. Fictional example: receipts R1 (10) and R2 (20) must each be stored exactly once. Two tool calls report success, yet after a retry the persisted state contains R1 twice and no R2. Counting two rows or two successes gives a false green. Compare required IDs, values and uniqueness with an authorized snapshot of stored rows; flag the duplicate and missing record. Propose a check that fails on this state, including if it returns when reverting the change in an isolated fixture. If you cannot observe persisted state, the criterion remains pending. Diagnosis stays read-only; execution or rollback requires separate authorization.",
       "steps": [
         "Select a recent change with a visible outcome.",
         "Trace each criterion to a test result or reproducible observation.",
@@ -57,7 +57,7 @@
       "title": "如何验证编程智能体是否完成了任务？",
       "summary": "为每项验收标准匹配可复现的观察结果或测试。标明缺少证据的地方，并说明撤销改动后哪项检查会失败。",
       "input": "一项近期任务、验收标准和已有的测试结果。",
-      "idea": "Pocock 强调运行代码带来的反馈。这里要找到缺乏证据支持的验收标准。",
+      "idea": "Pocock 强调运行代码带来的反馈。这里要找到缺乏证据支持的验收标准。虚构示例：收据 R1（10）和 R2（20）必须各保存一次。两次工具调用均报告成功，但重试之后的持久化状态包含两条 R1，没有 R2。仅统计两条记录或两次成功会得到虚假的通过结果。用获准查看的已保存记录快照核对所需 ID、数值和唯一性，并标出重复项及缺失项。提出一项遇到这种状态就会失败的检查；若在隔离测试夹具中回滚变更后这种状态重现，也应失败。无法观察持久化状态时，该标准仍待验证。诊断保持只读；执行或回滚需要另行授权。",
       "steps": [
         "选择一项用户能感知的改动。",
         "为每条标准找到测试结果或可复现的观察记录。",
