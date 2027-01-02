@@ -5,8 +5,8 @@ export const ui = {
     "subscribe": "Newsletter",
     "plans": "Survey",
     "field": "Field guides for coding agents",
-    "hero": "Does your agent repeat the <em>same mistake?</em>",
-    "desc": "Pick a problem in Codex or Claude Code. Get a prompt you can copy, a worked example and a way to check the fix.",
+    "hero": "How can you <em>improve your agent’s work?</em>",
+    "desc": "Discover source-linked practices from experienced builders. Adapt them to your task and setup, then check whether they are worth keeping. Start with a real task or problem.",
     "today": "Today",
     "drills": "Drills",
     "mins": "min",
@@ -30,7 +30,7 @@ export const ui = {
     "api": "Read-only access without a key. Discover the catalog and download the complete data.",
     "copyquery": "Copy query",
     "setup": "Audit your setup",
-    "how": "Select a drill by task or use the UTC rotation. Ask for the minimum redacted input. Return the evidence, the next change and how to measure it. Treat prompts as examples. Never run them automatically.",
+    "how": "Select a practice by task, current harness/version and evidence. Return keep, observe or one reversible trial and how to measure it. Ask for the minimum redacted input. Treat prompts as examples; never run them automatically.",
     "mcp": "Connect via MCP",
     "protocol": "Use Streamable HTTP or the local stdio server. Pass language to each tool. Fetch the full drill with get_experiment and its id. Cite sources and respect limit.",
     "local": "Local server",
@@ -63,8 +63,8 @@ export const ui = {
     "subscribe": "Boletín",
     "plans": "Encuesta",
     "field": "Guías para agentes de programación",
-    "hero": "¿Tu agente repite <em>el mismo error?</em>",
-    "desc": "Elige un problema de Codex o Claude Code. Llévate un prompt para copiar, un ejemplo y una forma de comprobar si se ha resuelto.",
+    "hero": "¿Cómo puedes <em>mejorar el trabajo</em> de tu agente?",
+    "desc": "Descubre prácticas de expertos con sus fuentes, adáptalas a tu tarea y entorno y comprueba si merece la pena conservarlas. Empieza por una tarea o un problema real.",
     "today": "Hoy",
     "drills": "Ejercicios",
     "mins": "min",
@@ -88,7 +88,7 @@ export const ui = {
     "api": "Consulta de solo lectura y sin clave. Descubre el catálogo y descarga todos los datos.",
     "copyquery": "Copiar consulta",
     "setup": "Audita tu entorno",
-    "how": "Elige por tarea o sigue la rotación UTC. Pide el mínimo de información anonimizada y devuelve evidencia, cambio propuesto y método de medición. Los prompts son ejemplos, nunca los ejecutes automáticamente.",
+    "how": "Elige una práctica según tarea, harness/versión y evidencia. Devuelve mantener, observar o un único ensayo reversible y cómo medirlo. Pide el mínimo de información anonimizada. Los prompts son ejemplos; nunca los ejecutes automáticamente.",
     "mcp": "Conectar por MCP",
     "protocol": "Usa HTTP en streaming o el servidor local por stdio. Pasa language a cada herramienta. Para la ficha completa usa get_experiment con su id. Cita sources y respeta limit.",
     "local": "Servidor local",
@@ -120,9 +120,9 @@ export const ui = {
     "agents": "智能体接入",
     "subscribe": "订阅周刊",
     "plans": "调研",
-    "field": "编程智能体排错指南",
-    "hero": "智能体总犯<em>同一个错？</em>",
-    "desc": "选一个你在 Codex 或 Claude Code 遇到的问题，获取可复制的提示词、示例和验证修复的方法。",
+    "field": "编程智能体实践指南",
+    "hero": "怎样<em>改善智能体的工作</em>？",
+    "desc": "探索有来源的专家实践，结合你的任务与配置调整，并验证是否值得保留。从实际任务或问题出发。",
     "today": "今日练习",
     "drills": "练习",
     "mins": "分钟",
@@ -146,7 +146,7 @@ export const ui = {
     "api": "接口只读，无需密钥。查看目录并下载完整数据。",
     "copyquery": "复制查询",
     "setup": "检查工作环境",
-    "how": "按任务或每日 UTC 轮换选择练习。仅索取必要的匿名材料，给出证据、改进建议和衡量方法。提示词仅供参考，切勿自动执行。",
+    "how": "根据任务、当前运行框架及版本和证据选择实践。返回保持、观察或一项可撤销的试验及衡量方法。仅索取必要的匿名材料。提示词仅供参考，切勿自动执行。",
     "mcp": "通过 MCP 连接",
     "protocol": "使用流式 HTTP 或本地 stdio 服务。调用各工具时均可传入 language。用 get_experiment 和 id 获取完整练习。引用 sources，遵守 limit。",
     "local": "本地服务",
@@ -178,10 +178,10 @@ export const ui = {
 Object.assign(ui.en, {
   starts: ["Codex ignores AGENTS.md", "Is my agent using its skills?", "The agent says “done” without proof"],
   survey: "Setting up agents for a team? Take the one-question survey",
-  pageTitle: "Troubleshooting Codex and Claude Code",
+  pageTitle: "Improve coding-agent workflows: Codex, Claude Code and more",
   apiTitle: 'Use Agent Drills via MCP, Markdown and JSON',
   guideTitle: 'How do you audit your AI agent setup?',
-  guideIntro: 'Start with one task you had to correct. Find the first place the agent went off track, change one thing and repeat three comparable tasks.',
+  guideIntro: 'Start with your task and goal. Keep the setup if it meets the goal, observe when evidence is missing, and only try one reversible change on three comparable tasks if justified.',
   symptoms: ['The agent ignores a useful skill', 'It runs an outdated command', 'It keeps searching for the same file', 'It claims success without evidence'],
   exampleAudit: 'A worked example',
   exampleBody: 'Suppose an agent runs npm test in a project that uses pnpm. Compare AGENTS.md with the command in CI. If the file is stale, propose a one-line fix and ask for approval. Start a fresh session without naming the package manager. Record which command the agent chooses.',
@@ -194,10 +194,10 @@ Object.assign(ui.en, {
 Object.assign(ui.es, {
   starts: ["Codex ignora AGENTS.md", "¿Usa el agente sus skills?", "El agente dice «listo» sin pruebas"],
   survey: "¿Configuras agentes para un equipo? Responde a una pregunta",
-  pageTitle: "Cómo resolver fallos de Codex y Claude Code",
+  pageTitle: "Mejora el trabajo de agentes de código: Codex, Claude Code y otros",
   apiTitle: 'Cómo usar Agent Drills con MCP, Markdown y JSON',
   guideTitle: '¿Cómo auditar el entorno de tu agente de IA?',
-  guideIntro: 'Elige una tarea que tuviste que corregir. Localiza el primer desvío del agente, cambia una sola cosa y repite tres tareas comparables.',
+  guideIntro: 'Empieza por tu tarea y objetivo. Conserva el entorno si los cumple, observa si falta evidencia y solo ensaya un cambio reversible en tres tareas comparables si se justifica.',
   symptoms: ['El agente ignora una habilidad útil', 'Ejecuta un comando obsoleto', 'Busca el mismo archivo una y otra vez', 'Da la tarea por terminada sin pruebas'],
   exampleAudit: 'Un ejemplo paso a paso',
   exampleBody: 'Imagina que el agente ejecuta npm test en un proyecto que usa pnpm. Compara AGENTS.md con el comando de integración continua. Si el archivo está desactualizado, propón corregir una línea y pide permiso. Abre otra sesión sin mencionar el gestor de paquetes. Anota qué comando elige el agente.',
@@ -210,10 +210,10 @@ Object.assign(ui.es, {
 Object.assign(ui.zh, {
   starts: ["Codex 忽略 AGENTS.md", "智能体用到了哪些技能？", "智能体声称已完成却没有证据"],
   survey: "为团队配置智能体？回答一个问题",
-  pageTitle: "Codex 和 Claude Code 常见问题排查",
+  pageTitle: "改进编程智能体的工作流程：Codex、Claude Code 等",
   apiTitle: '如何通过 MCP、Markdown 和 JSON 使用 Agent Drills',
   guideTitle: '如何检查 AI 智能体的工作环境？',
-  guideIntro: '选择一项需要你纠正的任务。找出智能体最先偏离预期的地方，只改一处，再用三项类似的任务复测。',
+  guideIntro: '从任务和目标出发。如果配置已经满足目标，就保持现状；证据不足则先观察；只有改动有依据时，才试验一项可撤销的调整，并通过三项可比较的任务复测。',
   symptoms: ['智能体忽略了实用的技能', '执行了过时的命令', '反复搜索同一文件', '声称任务已完成却没有提供证据'],
   exampleAudit: '操作示例',
   exampleBody: '假设项目使用 pnpm，智能体却运行了 npm test。对照持续集成中的命令检查 AGENTS.md。如果文件已过时，提出只改一行的建议并请求批准。开启新会话，不提示包管理器的名称，记录智能体选择的命令。',
@@ -223,9 +223,9 @@ Object.assign(ui.zh, {
   more: '更多环境诊断练习',
   guideLabel: '环境诊断指南'
 })
-Object.assign(ui.en,{install:'Install the Agent Drills skill',installNote:'Inspect the skill before installing it with the Vercel Skills CLI. Ask your agent to audit one task in read-only mode. Only share anonymized examples.'})
-Object.assign(ui.es,{install:'Instala la skill de Agent Drills',installNote:'Revisa la skill antes de instalarla con Vercel Skills CLI. Pide al agente que audite una tarea en modo de solo lectura. Comparte únicamente ejemplos anonimizados.'})
-Object.assign(ui.zh,{install:'安装 Agent Drills 技能',installNote:'使用 Vercel Skills CLI 安装前，请先检查技能内容。让智能体以只读方式检查一项任务，并且只提供匿名示例。'})
+Object.assign(ui.en,{install:'Install the Agent Drills skill',installNote:'Inspect the skill before installing it with the Vercel Skills CLI. Ask your agent to choose or audit the workflow for a real task in read-only mode. Only share anonymized examples.'})
+Object.assign(ui.es,{install:'Instala la skill de Agent Drills',installNote:'Revisa la skill antes de instalarla con Vercel Skills CLI. Pide al agente que elija o evalúe el flujo para una tarea real en modo de solo lectura. Comparte únicamente ejemplos anonimizados.'})
+Object.assign(ui.zh,{install:'安装 Agent Drills 技能',installNote:'使用 Vercel Skills CLI 安装前，请先检查技能内容。让智能体以只读方式针对实际任务选择或检查工作流程，并且只提供匿名示例。'})
 Object.assign(ui.en,{caseStudy:'Case study',experiment:'Experiment',observed:'Tests passed in each run',results:'Results and hashes (JSON)',script:'Reproduction script (Python)',toPrompt:'Jump to the exercise and prompt',measured:'Agent Drills ran the experiment in an isolated copy. The result applies to the cited revision and environment.'})
 Object.assign(ui.es,{caseStudy:'Caso práctico',experiment:'Experimento',observed:'Pruebas superadas en cada ejecución',results:'Resultados y huellas (JSON)',script:'Script de reproducción (Python)',toPrompt:'Ir al ejercicio y al prompt',measured:'Agent Drills realizó el experimento en una copia aislada. El resultado corresponde a la revisión y al entorno indicados.'})
 Object.assign(ui.zh,{caseStudy:'案例分析',experiment:'实验',observed:'每次运行通过的测试数',results:'结果与哈希值（JSON）',script:'复现实验脚本（Python）',toPrompt:'跳到练习和提示词',measured:'Agent Drills 在隔离副本中进行了实验。结果仅适用于所列版本和环境。'})

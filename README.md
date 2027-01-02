@@ -1,8 +1,8 @@
 # Agent Drills
 
-**Troubleshooting guides for Codex and Claude Code** · [Español](#español) · [简体中文](#简体中文)
+**Source-linked practices for choosing and improving coding-agent workflows** · [Español](#español) · [简体中文](#简体中文)
 
-Start with the mistake you keep correcting. Each guide includes a prompt and a way to check the fix.
+Start with a task you want to improve, not a tool you want to install. Explore a relevant practice, adapt it to your harness and evidence, and check whether it helps. The right decision can be to keep your current setup.
 
 | English | Español | 简体中文 |
 |---|---|---|
@@ -66,7 +66,7 @@ jobs:
 
 [Library](https://agentdrills.vercel.app/en/) · [Agents](https://agentdrills.vercel.app/en/agents/) · [RSS](https://agentdrills.vercel.app/en/feed.xml) · [Labs](https://agentdrills.vercel.app/en/labs/)
 
-15-minute drills to improve a human or AI agent’s workflow. Select a task, share only the requested anonymized input, run the exercise in a safe environment and compare results. The setup audits are read-only.
+15-minute drills to improve a human or AI agent’s workflow. For a setup recommendation, tell the agent your task, goal, current harness/version, constraints and minimum anonymized evidence. It can advise keeping your setup, observing missing evidence or planning one reversible trial. Setup audits are read-only; implement only with separate approval. These source-linked practices and [updates](https://agentdrills.vercel.app/en/changes/) do not rank all harnesses or promise compatibility.
 
 Each content file has a stable English id, date, category, duration, original sources and three complete locales. Follow skill-audit.json. Check attribution and translation by hand before adding unverified material. Never publish private notes or credentials.
 
@@ -80,7 +80,7 @@ Vercel Web Analytics measures visits. Short-lived function logs record action ty
 
 [Biblioteca](https://agentdrills.vercel.app/es/) · [Agentes](https://agentdrills.vercel.app/es/agents/) · [RSS](https://agentdrills.vercel.app/es/feed.xml) · [Laboratorio](https://agentdrills.vercel.app/es/labs/)
 
-Ejercicios de 15 minutos para mejorar cómo trabajan las personas y los agentes. Elige una tarea, comparte solo el material anonimizado necesario, prueba en un entorno seguro y compara el resultado. Los diagnósticos son de solo lectura.
+Ejercicios de 15 minutos para mejorar cómo trabajan las personas y los agentes. Para recomendar un entorno, indica tarea, objetivo, harness/versión actuales, restricciones y evidencia anonimizada mínima. El agente puede aconsejar conservarlo, observar evidencia ausente o preparar un único ensayo reversible. Los diagnósticos son de solo lectura; implementa solo con autorización separada. Las prácticas con fuentes y sus [actualizaciones](https://agentdrills.vercel.app/es/changes/) no clasifican todos los harnesses ni garantizan compatibilidad.
 
 Cada fichero tiene un identificador estable en inglés, fecha, categoría, duración, fuentes y tres versiones completas. Sigue el ejemplo de skill-audit.json. Revisa atribución y traducción de las aportaciones dudosas. Nunca publiques notas privadas ni credenciales.
 
@@ -94,7 +94,7 @@ Vercel Web Analytics mide las visitas. Los registros temporales de las funciones
 
 [练习库](https://agentdrills.vercel.app/zh/) · [智能体接入](https://agentdrills.vercel.app/zh/agents/) · [RSS](https://agentdrills.vercel.app/zh/feed.xml) · [实验室](https://agentdrills.vercel.app/zh/labs/)
 
-用 15 分钟的练习改善人与智能体的协作。选择任务，仅提供必要的匿名材料，在安全环境中练习并比较结果。环境诊断均为只读。
+用 15 分钟的练习改善人与智能体的协作。需要配置建议时，请提供任务、目标、当前运行框架及版本、限制和最少的匿名证据。智能体可以建议保留现有配置、先观察缺失证据，或规划一项可撤销的试验。诊断保持只读；实施需要另行授权。这些有来源的实践和[更新记录](https://agentdrills.vercel.app/zh/changes/)不对所有运行框架排名，也不保证兼容性。
 
 每个内容文件包含固定英文标识、日期、分类、时长、原始来源和三种语言的完整版本。请参考 skill-audit.json。遇到存疑内容，人工核实来源和译文。不得公开私人笔记或凭据。
 
