@@ -122,6 +122,70 @@ function caseBody(x,u,markdown=false){
  return parts.join(markdown?'\n\n':'')
 }
 
+const recovery = {
+  en: ['Choose a problem to browse across all topics', 'Edit search', 'Back to problems'],
+  es: ['Elige un problema para explorar todos los temas', 'Editar búsqueda', 'Volver a los problemas'],
+  zh: ['选择一个问题，浏览所有主题下的练习', '修改搜索', '返回问题列表']
+}
+
+// Only group IDs here. Titles, summaries and destinations come from the current catalog.
+const families = [
+  {
+    en: 'My agent ignores instructions or repeats mistakes',
+    es: 'Mi agente ignora instrucciones o repite errores',
+    zh: '智能体忽略指令或重复犯错',
+    ids: ['codex-repeated-mistakes','agent-instructions','agents-md-byte-limit','enforce-rules']
+  },
+  {
+    en: 'I installed a skill but can’t tell if it runs or helps',
+    es: 'Instalé una habilidad y no sé si se usa o si ayuda',
+    zh: '安装了技能，却不知道它是否生效或有用',
+    ids: ['claude-code-skill-not-triggering','skill-audit','does-my-skill-help']
+  },
+  {
+    en: 'I need to check that the work is done and the site works',
+    es: 'Quiero comprobar que el trabajo está hecho y la web funciona',
+    zh: '我想确认任务已完成、网站能正常使用',
+    ids: ['verification-map','stale-build','browser-demo']
+  },
+  {
+    en: 'The agent loses context, misses files or finds conflicting information',
+    es: 'El agente pierde contexto, no encuentra archivos o ve datos contradictorios',
+    zh: '智能体丢失上下文、找不到文件或遇到矛盾信息',
+    ids: ['context-map','qwen-context','living-wiki']
+  },
+  {
+    en: 'A model change or another review may have made things worse',
+    es: 'Tras cambiar de modelo o repetir la revisión, el resultado parece peor',
+    zh: '更换模型或反复审查后，结果似乎变差了',
+    ids: ['model-evals','codex-review-loop']
+  },
+  {
+    en: 'I need to prevent duplicate orders or repeated daily tasks',
+    es: 'Quiero evitar pedidos duplicados o tareas diarias repetidas',
+    zh: '我想避免订单重复或日常任务重复执行',
+    ids: ['duplicate-orders','daily-routines']
+  }
+]
+
+function problemGroups(lang, items, local) {
+  const remaining = new Map(items.map(item => [item.id, item]))
+  const groups = families.map(family => {
+    const links = family.ids.map(id => {
+      const item = remaining.get(id)
+      if (!item) throw new Error('Unknown or repeated practice: ' + id)
+      remaining.delete(id)
+      return `<li>${local(pathOf(item), esc(item.title))}<p>${esc(item.summary)}</p></li>`
+    })
+    return `<details name="problem" class="problem">
+      <summary>${esc(family[lang])} (${links.length})</summary>
+      <ul>${links.join('')}</ul>
+      <button data-back type="button">${recovery[lang][2]}</button>
+    </details>`
+  })
+  if (remaining.size) throw new Error('Missing problem family: ' + [...remaining.keys()].join(', '))
+  return groups.join('')
+}
 const pathOf=x=>'drills/'+x.id+'/'
 const link=(path,label)=>`<a href="${path}">${label}</a>`
 const offers=[['teams','49 €','one'],['batch','9 €','month'],['sponsor','150 €','issue']]
@@ -161,7 +225,12 @@ for(const lang of languages){
  <label><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="${u.search}" placeholder="${u.search}"></label></div>
  <div class="filters">${['',...topics].map(t=>`<button data-filter="${esc(t)}" aria-pressed="${!t}">${esc(t||u.all)}</button>`).join('')}</div>
  ${items.map((x,i)=>`<a href="${home+pathOf(x)}" class="row" data-category="${x.category}" data-topic="${esc(x.topic)}" data-words="${esc([x.id,x.title,x.summary,x.topic,authors(x),...x.sources.map(source=>source.title),...languages.flatMap(l=>catalog(l)[i].tags)].join(' '))}">${art(i)}<div><small>${x.story?`<span class="edition">${format(x)}</span> `:""}${esc(x.topic)} &nbsp; / &nbsp; ${x.minutes} ${u.mins}</small><h3>${esc(x.title)}</h3><span>${esc(x.summary)}</span></div><div class="by">${esc(authors(x))}</div><b><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19 19 3M4 3H19V18"/></svg></b></a>`).join('')}
- ${guideLink} · ${doctorLink}<div id="empty" hidden><p>${u.empty}</p><button id="reset">${u.reset}</button></div></section>`)
+ <div id="empty" hidden>
+   <p><span id="no-match">${u.empty}</span> <button id="edit-search">${recovery[lang][1]}</button> <button id="reset">${u.reset}</button></p>
+   <h3 id="by-problem">${recovery[lang][0]}</h3>
+   ${problemGroups(lang, items, local)}
+ </div>
+ ${guideLink} · ${doctorLink}</section>`)
  const index=lineage(items,root+home)
  save('v1/sources.json',{language:lang,...index})
  save('v1/checkup.json',questionnaire(lang))
